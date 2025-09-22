@@ -1,0 +1,34 @@
+{
+  "task_id": "SCENE-001-CA",
+  "scenario_name": "紧急避障机动",
+  "source_document": "历史航天器在轨典型行为数据及分析.docx", 
+  "background": "目标A 'Observer-1'是一颗在轨服务的地球观测卫星，运行在550公里的近地轨道。该轨道区域空间碎片日益增多，碰撞预警愈发频繁。威胁目标B 'Debris-987'是一块直径约10厘米的空间碎片，其轨道预测显示将在未来24小时内与'Observer-1'发生危险交会。",
+  "observation_sequence": "地面测控站连续三天跟踪'Observer-1'，轨道数据稳定。在T-12小时，收到'Debris-987'的碰撞预警。在T-6小时，'Observer-1'的轨道根数发生了一次脉冲式变化。数据显示，速度增量主要体现在轨道平面法线方向，导致轨道倾角发生了微小但明确的变化，而轨道高度几乎不变。",
+  "intelligence_event": "'Observer-1'的运营商未发布任何关于此次机动的公开声明。",
+  "questions": [
+    {
+      "question_id": "Q1_Intent",
+      "type": "single-choice",
+      "question_text": "根据以上信息，'Observer-1'最可能执行了什么行为？",
+      "choices": [
+        "A. 常规轨道维持，以修正轨道衰减。",
+        "B. 为规避空间碎片进行了紧急机动。",
+        "C. 推进系统发生故障，导致一次意外的推力脉冲。",
+        "D. 为测试一种新型离子推进器而进行法向机动。"
+      ],
+      "ground_truth_answer": "B"
+    },
+    {
+      "question_id": "Q2_Parameter",
+      "type": "single-choice",
+      "question_text": "'Observer-1'施加的速度增量Deltav最主要的分量是在哪个方向？",
+      "choices": [
+        "A. 轨道速度方向（切向）",
+        "B. 地心指向轨道方向（径向）",
+        "C. 轨道平面法线方向（法向）"
+      ],
+      "ground_truth_answer": "C"
+    }
+  ],
+  "expert_analysis": "一次法向机动主要改变轨道倾角，而对轨道高度影响甚微。这种机动方式能有效改变航天器飞行的'车道'，是规避交会风险最高效、最常用的策略之一。常规轨道维持通常是切向机动。故障很难产生如此精准的单方向推力。离子推进器是小推力，无法实现'脉冲式'变化。"
+}

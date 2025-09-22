@@ -1,0 +1,42 @@
+{
+  "scenario_id": "OM_SK_001",
+  "category": "轨道机动事件",
+  "subcategory": "保持位置机动",
+  "scenario_type": "GEO东西位置保持",
+  "scenario_description": "一颗位于东经110°的通信卫星正在执行常规东西位置保持机动，以抵消日月引力摄动导致的经度漂移",
+  "context": {
+    "satellite_name": "CHINASAT-XX",
+    "orbit_type": "GEO",
+    "nominal_longitude": 110.0,
+    "tolerance": 0.05,
+    "perturbation_source": "日月引力摄动"
+  },
+  "known_information": {
+    "initial_epoch": "2025-09-05T00:00:00",
+    "orbital_elements_before": {
+      "semi_major_axis_km": 42164.169,
+      "eccentricity": 0.0001,
+      "inclination_deg": 0.05,
+      "raan_deg": 0.0,
+      "argument_of_perigee_deg": 0.0,
+      "true_anomaly_deg": 110.0
+    },
+    "drift_rate_deg_per_day": 0.012,
+    "maneuver_detection_time": "2025-09-05T12:00:00"
+  },
+  "observed_data": {
+    "orbital_elements_after": {
+      "semi_major_axis_km": 42164.183,
+      "eccentricity": 0.0001,
+      "inclination_deg": 0.05,
+      "raan_deg": 0.0,
+      "argument_of_perigee_deg": 0.0,
+      "true_anomaly_deg": 109.98
+    },
+    "delta_v_estimated_m_s": 0.53,
+    "maneuver_duration_seconds": 120
+  },
+  "question": "根据轨道参数变化和机动特征，判断该航天器执行的是什么类型的轨道机动？",
+  "expected_answer": "保持位置机动 - GEO东西位置保持",
+  "reasoning": "半长轴微小增加（14米）用于调整漂移率，经度变化在±0.05°容差内，符合GEO卫星东西位置保持特征"
+}

@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-024-EN",
+    "version": "1.0",
+    "scenario_name": "Diagnosing a Gyroscope Failure in an ACS Control Loop",
+    "category": "Anomalous Fault Event",
+    "subcategory": "Attitude Control System Fault",
+    "tags": ["ACS", "Fault Diagnosis", "Gyroscope", "IRU", "Reaction Wheel", "Sensor Failure", "Control Loop"]
+  },
+  "scenario_definition": {
+    "background_summary": "A LEO Earth observation satellite, which relies on high-precision pointing for its imaging mission, unexpectedly begins to slowly but persistently drift off its intended target. The Attitude Control System (ACS) appears to be actively commanding its reaction wheels to correct the motion, but this action is paradoxically making the drift worse, causing the corresponding reaction wheel to spin rapidly towards its maximum saturation speed.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Envisat-NextGen",
+        "type": "LEO Earth Observation Satellite",
+        "operator": "European Space Agency",
+        "orbit_regime": "LEO",
+        "known_status": "Operational, experiencing ACS anomaly."
+      }
+    ],
+    "intelligence_context": "This is a classic and extremely dangerous 'sensor-in-the-loop' failure scenario. An analyst who focuses only on the most obvious symptom (the spinning wheel, the drifting satellite) is likely to misdiagnose the problem, blaming the actuator. The challenge is to correctly interpret conflicting data from different attitude sensors to identify the true root cause—the failed sensor that is 'lying' to the flight computer and driving the entire system unstable."
+  },
+  "observation_data": {
+    "summary": "The satellite is observed via its star tracker to be slowly rotating in the positive yaw direction. However, telemetry from the ACS shows that the yaw-axis reaction wheel is being commanded to accelerate continuously in the positive direction as well. This command would normally counteract a NEGATIVE yaw rotation. Digging deeper into the sensor data reveals a stark conflict: the star tracker correctly reports the real positive yaw drift, while the primary yaw gyroscope is reporting a large, persistent, and erroneous negative drift.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-15T04:10:00Z",
+        "event_code": "ATTITUDE_DRIFT_OBSERVED",
+        "description": "The satellite begins a slow, steady drift in the positive yaw direction.",
+        "parameters": { "actual_attitude_rate_dps": "<drift_rate>" }
+      },
+      {
+        "timestamp": "2025-09-15T04:12:00Z",
+        "event_code": "ACTUATOR_RESPONSE_ANOMALOUS",
+        "description": "The yaw reaction wheel is commanded to accelerate in the SAME direction as the drift, making it worse.",
+        "parameters": {
+          "component": "Yaw Reaction Wheel",
+          "speed_rpm": "Increasing towards saturation"
+        }
+      },
+      {
+        "timestamp": "2025-09-15T04:12:00Z",
+        "event_code": "SENSOR_DATA_CONFLICT_DETECTED",
+        "description": "A direct conflict is found between the two primary attitude sensors.",
+        "parameters": {
+          "star_tracker_attitude_report": "Confirms REAL positive yaw drift",
+          "gyroscope_rate_report": "Reports FALSE negative yaw drift"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Root_Cause_ID",
+        "cognitive_skill": "Diagnosing Sensor-in-the-Loop Failures",
+        "question_text": "A satellite is drifting in the positive yaw direction, while its yaw reaction wheel is also being commanded to accelerate in the positive direction (seemingly to counteract a negative drift). Which ACS component is the most likely single point of failure?",
+        "type": "single_choice",
+        "choices": [
+          "A. The yaw reaction wheel has a stuck bearing or motor failure.",
+          "B. The yaw gyroscope (Inertial Reference Unit) has failed and is providing large, erroneous data to the flight computer.",
+          "C. The main flight computer has a critical software bug in its control loop.",
+          "D. The satellite's star tracker has failed and cannot determine the true attitude."
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "Q2_Key_Evidence",
+        "cognitive_skill": "Identifying Critical Conflicting Data",
+        "question_text": "What is the single most critical piece of evidence that definitively pinpoints the gyroscope as the failed component?",
+        "type": "single_choice",
+        "choices": [
+          "A. The fact that the reaction wheel is spinning faster and faster towards saturation.",
+          "B. The direct and irreconcilable contradiction between the attitude solution from the star tracker and the rotation rate from the gyroscope.",
+          "C. The fact that the satellite is in a Low Earth Orbit where the magnetic field is strong.",
+          "D. The fact that the attitude drift is slow and steady, rather than erratic."
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "Q3_Recovery_Action",
+        "cognitive_skill": "Selecting the Correct System-Level Recovery Action",
+        "question_text": "Based on this diagnosis, what is the correct immediate recovery action for the ground control team to command?",
+        "type": "single_choice",
+        "choices": [
+          "A. Command a switch to the redundant (backup) yaw reaction wheel.",
+          "B. Command a full reboot of the satellite's main flight computer in the hopes of clearing a software error.",
+          "C. Command the ACS to de-select the faulty gyroscope from the control loop and switch to the redundant gyroscope.",
+          "D. Immediately begin planning for the satellite's emergency de-orbit, as this type of failure is unrecoverable."
+        ],
+        "ground_truth": ["C"]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This is a classic and dangerous ACS failure mode. The flight computer's control loop is only as good as the sensor data it receives. In this case, the gyroscope is providing deeply flawed data (reporting a phantom negative drift). The control system, trusting the gyro, commands the reaction wheel to spin in a way that *would* correct this phantom negative drift (i.e., by creating positive yaw momentum). However, this action creates a *real* positive drift in the satellite's attitude. The failed gyro sees this new positive drift, but its own internal failure (a large negative bias) is so great that it continues to report a net negative drift to the computer. This creates a vicious positive feedback loop, leading to the satellite spinning out of control and the wheel saturating. The absolute key to diagnosis is comparing the 'relative' rate sensor (gyro) to the 'absolute' attitude sensor (star tracker). When they disagree, the gyro is almost always the component that has failed. The only correct recovery is to take the faulty sensor out of the control loop and replace it with its redundant counterpart.",
+    "key_evidence_summary": [
+      {
+        "finding": "Contradictory Sensor Data",
+        "description": "The direct disagreement between the star tracker (truth) and the gyroscope (lie) is the 'smoking gun' that proves the gyroscope is the source of the problem."
+      },
+      {
+        "finding": "Actuator Response Opposite to Real Motion",
+        "description": "The fact that the reaction wheel is being commanded to correct for a motion that is the opposite of the real motion proves that the computer is acting on false information, further implicating a sensor failure."
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-OT-001",
+    "version": "1.0",
+    "scenario_name": "Low-Thrust Spiral Orbit Transfer",
+    "category": "Orbital Maneuver Event",
+    "subcategory": "Orbit Transfer Maneuver",
+    "tags": ["LEO", "GTO", "Electric Propulsion", "Low-Thrust"]
+  },
+  "scenario_definition": {
+    "background_summary": "A next-generation satellite equipped with electric propulsion was launched into a LEO parking orbit. It is now raising its orbit to its final GEO operational slot.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "NextGen-Com-1",
+        "type": "Communications Satellite",
+        "operator": "Stellar Link Inc.",
+        "orbit_regime": "LEO -> GEO Transfer",
+        "known_status": "Commissioning phase, orbit raising in progress."
+      }
+    ],
+    "intelligence_context": "Unlike traditional chemical rockets that perform impulsive burns at specific points (e.g., Hohmann transfer), this satellite uses a low-thrust engine that operates for extended periods, causing a slow, continuous change in its orbit."
+  },
+  "observation_data": {
+    "summary": "Over a period of 14 days, tracking data shows a steady, non-linear increase in the satellite's semi-major axis and a simultaneous, gradual reduction in its eccentricity, consistent with a spiral trajectory.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-08T00:00:00Z",
+        "event_code": "TRANSFER_START",
+        "description": "Observation start.",
+        "parameters": { "semi_major_axis_km": 10000.0, "eccentricity": 0.250 }
+      },
+      {
+        "timestamp": "2025-09-15T00:00:00Z",
+        "event_code": "TRANSFER_MID",
+        "description": "Mid-point check-in.",
+        "parameters": { "semi_major_axis_km": 15555.9, "eccentricity": 0.165 }
+      },
+      {
+        "timestamp": "2025-09-22T00:00:00Z",
+        "event_code": "TRANSFER_END_OBS",
+        "description": "Observation end.",
+        "parameters": { "semi_major_axis_km": 21107.5, "eccentricity": 0.082 }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Maneuver_Type",
+        "cognitive_skill": "Inferring Propulsion from Trajectory",
+        "question_text": "What type of maneuver is indicated by the slow, continuous change in both semi-major axis and eccentricity over several weeks?",
+        "type": "single_choice",
+        "choices": [
+          "A. A series of precisely timed Hohmann transfer burns.",
+          "B. A sustained propulsion system malfunction causing a continuous leak.",
+          "C. A low-thrust electric propulsion spiral transfer.",
+          "D. An interaction with lunar gravity causing a significant orbital perturbation."
+        ],
+        "ground_truth": ["C"]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "The observed data signature—a slow, weeks-long, continuous increase in semi-major axis accompanied by a reduction in eccentricity—is the classic trajectory of a low-thrust spiral transfer. Impulsive Hohmann transfers would appear as discrete, instantaneous jumps in the orbital parameters. A malfunction is unlikely to produce such a controlled and sustained increase in orbital energy. Lunar perturbations at this altitude would not cause such a rapid, monotonic change.",
+    "key_evidence_summary": [
+      {
+        "finding": "Continuous Change",
+        "description": "The orbital parameters are not changing in discrete steps but are evolving continuously over a long duration, which is characteristic of low-thrust systems."
+      },
+      {
+        "finding": "Energy Increase & Circularization",
+        "description": "The semi-major axis is consistently increasing (adding energy to the orbit) while the eccentricity is decreasing (making the orbit more circular), which is the intended goal of this type of transfer."
+      }
+    ]
+  }
+}

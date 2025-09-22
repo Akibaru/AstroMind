@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-011-EN",
+    "version": "1.0",
+    "scenario_name": "Anomalous High-Energy Satellite Separation",
+    "category": "Structural Deployment Event",
+    "subcategory": "Satellite Separation",
+    "tags": [
+      "Separation",
+      "Deployment",
+      "Anomaly",
+      "Tumbling",
+      "Dispenser",
+      "Root Cause Analysis"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "During a multi-satellite rideshare launch, a dispenser is deploying several identical small satellites into LEO. While most satellites in the sequence separate as expected, one particular satellite (Actor-A) is observed to have a significantly different post-separation trajectory and a high rate of tumble, requiring an immediate root cause analysis.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "SmallSat-17",
+        "type": "Small Satellite",
+        "operator": "SpaceQuest Ltd.",
+        "orbit_regime": "LEO",
+        "known_status": "Undergoing deployment."
+      },
+      {
+        "actor_id": "Dispenser-B",
+        "name": "Rideshare Dispenser-B",
+        "type": "Launch Vehicle Dispenser",
+        "operator": "Launch Provider Inc.",
+        "orbit_regime": "LEO",
+        "known_status": "Deploying satellite sequence."
+      }
+    ],
+    "intelligence_context": "Determining the source of the anomaly is critical. If the satellite's own propulsion system malfunctioned at deployment, the mission is likely lost. If the fault lies with the third-party dispenser, the satellite itself might be perfectly healthy and salvageable, but the dispenser becomes suspect for future missions. The ambiguity arises from interpreting the same observables (a large delta-v and a fast tumble) as either an internal (satellite) or external (dispenser) failure."
+  },
+  "observation_data": {
+    "summary": "At the exact moment of the commanded separation time for Actor-A, tracking data shows it moving away from the dispenser at a much higher velocity than its siblings deployed moments earlier. It was also imparted with a significant and stable rotational velocity (tumble). There was no observable time delay between the separation command and the onset of the anomalous motion.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-08T10:01:00Z",
+        "event_code": "NOMINAL_SEPARATION_OBS",
+        "description": "Sibling satellites (e.g., SmallSat-16) separated cleanly from the dispenser.",
+        "parameters": {
+          "nominal_separation_dv_mps": "1.39"
+        }
+      },
+      {
+        "timestamp": "2025-09-08T10:02:00Z",
+        "event_code": "ANOMALOUS_SEPARATION_OBS",
+        "description": "Actor-A separates from the dispenser with anomalously high energy.",
+        "parameters": {
+          "observed_separation_dv_mps": "7.34",
+          "observed_tumble_rate_dps": "12.14"
+        }
+      },
+      {
+        "timestamp": "2025-09-08T10:02:00Z",
+        "event_code": "TIMING_ANALYSIS",
+        "description": "The onset of the anomalous delta-v and tumble was instantaneous with the separation command.",
+        "parameters": {
+          "delay_from_command_sec": "0.0"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Root_Cause",
+        "cognitive_skill": "Differentiating Failure Sources in Deployment",
+        "question_text": "A satellite separates with a delta-v of 7.34 m/s and is tumbling rapidly, while its identical siblings separated cleanly with 1.39 m/s. The anomaly was observed to be perfectly coincident with the separation command. What is the most probable root cause?",
+        "type": "single_choice",
+        "choices": [
+          "A. A premature and uncontrolled firing of the satellite's own onboard propulsion system.",
+          "B. A malfunction in the dispenser's mechanical separation system (e.g., a stuck spring, pyrotechnic over-pressure).",
+          "C. A random collision with a small, uncatalogued piece of debris at the moment of separation.",
+          "D. A sudden failure of the satellite's attitude control system, causing it to command a thruster burn."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q2_Satellite_Status",
+        "cognitive_skill": "Assessing Mission Viability Post-Anomaly",
+        "question_text": "Based on the most probable root cause, what is the most reasonable initial assessment of the satellite's (Actor-A's) intrinsic health?",
+        "type": "single_choice",
+        "choices": [
+          "A. The satellite is definitively lost, as its propulsion system has clearly failed catastrophically.",
+          "B. The satellite's health is unknown, but it is potentially healthy and salvageable if ground control can detumble it and establish communications.",
+          "C. The satellite has been physically shattered by the anomalous event.",
+          "D. The satellite's software is corrupted, leading to the anomaly."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q3_Confirming_Evidence",
+        "cognitive_skill": "Identifying Critical Information for Disambiguation",
+        "question_text": "What would be the single most valuable piece of data to definitively confirm whether the anomaly was caused by the dispenser or the satellite's own systems?",
+        "type": "single_choice",
+        "choices": [
+          "A. High-resolution imagery of the dispenser taken after the deployment sequence.",
+          "B. Telemetry from the satellite showing the command history and status of its propulsion and attitude control systems right after separation.",
+          "C. A detailed chemical analysis of the venting cloud, if any.",
+          "D. Long-term tracking data of the satellite's orbit over the next 24 hours."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "The key to this difficult problem lies in the timing. An anomaly that is perfectly coincident with a mechanical command (like separation) is most likely caused by the mechanism itself. A satellite's own propulsion system, even in a failure scenario, would almost certainly have a fractional-second delay for system power-up, valve actuation, and thrust build-up. Therefore, the most logical conclusion is that the dispenser 'threw' the satellite improperly. This leads to the second crucial inference: if the satellite was a passive victim of an external force, its own systems may be perfectly healthy. It is in a bad situation (tumbling, off-course), but not necessarily broken. The mission may be salvageable. The 'ground truth' to confirm this would be telemetry from the satellite; if the data shows that it never commanded its thrusters to fire, then the dispenser is unequivocally at fault. An expert could be misled by the dramatic visual of a satellite shooting off-course and tumbling, immediately assuming the satellite itself has failed.",
+    "key_evidence_summary": [
+      {
+        "finding": "Coincident Anomaly Timing",
+        "description": "The instantaneous nature of the anomaly at the moment of mechanical separation strongly implicates the separation mechanism itself as the source of the unexpected energy."
+      },
+      {
+        "finding": "Discrepancy with Sibling Deployments",
+        "description": "The fact that other identical satellites deployed nominally from the same dispenser points to a specific, localized failure in one of the dispenser's mechanisms rather than a systemic issue."
+      }
+    ]
+  }
+}

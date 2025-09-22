@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-CA-002",
+    "version": "1.0",
+    "scenario_name": "Over-Maneuver for Collision Avoidance",
+    "category": "Orbital Maneuver Event",
+    "subcategory": "Collision Avoidance Maneuver",
+    "tags": ["LEO", "Conjunction", "Collision Avoidance", "Dual-Use"]
+  },
+  "scenario_definition": {
+    "background_summary": "An Earth observation satellite receives a high-probability conjunction warning with a piece of debris. The operator plans a risk mitigation maneuver.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Observer-5",
+        "type": "Earth Observation Satellite",
+        "operator": "Commercial Operator",
+        "orbit_regime": "LEO",
+        "known_status": "Operational."
+      },
+      {
+        "actor_id": "Threat-B",
+        "name": "Debris-12345",
+        "type": "Debris",
+        "operator": "N/A",
+        "orbit_regime": "LEO",
+        "known_status": "Uncontrolled object."
+      }
+    ],
+    "intelligence_context": "The conjunction is serious, with a predicted miss distance of only 50 meters. However, the maneuver executed by Observer-5 seems disproportionately large, altering its trajectory more than minimally necessary."
+  },
+  "observation_data": {
+    "summary": "12 hours before the Time of Closest Approach (TCA), the satellite performed a maneuver primarily in the cross-track (normal) direction. The resulting miss distance was over 5 km, far exceeding the typical safety threshold of 1 km. This new trajectory also allowed for a brief, high-quality imaging opportunity of a politically sensitive area.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-08T00:00:00Z",
+        "event_code": "PRE_MANEUVER",
+        "description": "Orbit before maneuver.",
+        "parameters": { "semi_major_axis_km": 6928.1, "inclination_deg": 97.400, "raan_deg": 150.000 }
+      },
+      {
+        "timestamp": "2025-09-08T02:00:00Z",
+        "event_code": "MANEUVER_EXEC",
+        "description": "Orbit after maneuver.",
+        "parameters": { "semi_major_axis_km": 6928.6, "inclination_deg": 97.400, "raan_deg": 150.000 }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Primary_Intent",
+        "cognitive_skill": "Discerning Primary vs. Secondary Objectives",
+        "question_text": "Given the conjunction warning and the nature of the burn, what was the most likely primary purpose of this 'over-maneuver'?",
+        "type": "single_choice",
+        "choices": [
+          "A. The maneuver was purely for the secondary imaging opportunity, ignoring the debris risk.",
+          "B. The propulsion system malfunctioned, resulting in a larger-than-intended burn.",
+          "C. The primary purpose was collision avoidance, with the operator choosing a robust safety margin that also yielded a secondary benefit.",
+          "D. It was a standard orbit maintenance burn that coincidentally helped with the conjunction."
+        ],
+        "ground_truth": ["C"]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "The timing and direction of the maneuver are key. It was executed shortly after a conjunction warning and was primarily normal to the orbital plane (cross-track), which is the most efficient way to mitigate a collision risk without significantly altering the orbital period. While the burn was large, it's common for operators to choose a 'safe side' maneuver that guarantees clearance, rather than a minimal one. The resulting imaging opportunity is a classic example of a secondary, opportunistic benefit. The primary driver, dictated by the immediate threat, remains collision avoidance.",
+    "key_evidence_summary": [
+      {
+        "finding": "Temporal Link",
+        "description": "The maneuver was performed in direct response to, and timed relative to, the TCA of a high-probability collision warning."
+      },
+      {
+        "finding": "Maneuver Direction",
+        "description": "A primarily cross-track burn is the textbook method for collision avoidance, as it efficiently generates miss distance."
+      }
+    ]
+  }
+}

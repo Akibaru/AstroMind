@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-004-EN",
+    "version": "1.0",
+    "scenario_name": "Anomalous Final Approach in Docking Sequence",
+    "category": "In-orbit Interaction Event",
+    "subcategory": "Docking Behavior",
+    "tags": ["Docking", "RPO", "Proximity Operations", "Abort Maneuver", "R-bar Approach"]
+  },
+  "scenario_definition": {
+    "background_summary": "An automated cargo vehicle (Actor-B) is preparing to dock with the International Space Station (Target-A). The flight plan specifies a standard 'R-bar' (radial vector) approach, with the vehicle slowly approaching the docking port from directly below the station.",
+    "actors": [
+      {
+        "actor_id": "Target-A",
+        "name": "International Space Station (ISS)",
+        "type": "Space Station",
+        "operator": "Multi-national",
+        "orbit_regime": "LEO",
+        "known_status": "Operational, crewed, awaiting docking."
+      },
+      {
+        "actor_id": "Actor-B",
+        "name": "Cargo-Dragon-XX",
+        "type": "Automated Cargo Vehicle",
+        "operator": "Commercial Partner",
+        "orbit_regime": "LEO",
+        "known_status": "Executing final approach for docking."
+      }
+    ],
+    "intelligence_context": "This is a public, scheduled resupply mission. The challenge is to accurately interpret telemetry deviations during the terminal approach phase to correctly identify the vehicle's true status and confirm its adherence to pre-planned safety protocols."
+  },
+  "observation_data": {
+    "summary": "Actor-B successfully reached the final hold point 200 meters below the ISS. As planned, it was expected to perform a small radial burn for slow closure at a few centimeters per second. However, ground control observed an unplanned, impulsive burn along the orbital velocity vector (tangential), causing it to rapidly fly past the front of the station.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-11T10:00:00Z",
+        "event_code": "HOLD_POINT_REACHED",
+        "description": "Actor-B is stable at the final hold point directly below the ISS.",
+        "parameters": { "relative_position_LVLH_m": {"x": 0, "y": 0, "z": -200} }
+      },
+      {
+        "timestamp": "2025-09-11T10:05:00Z",
+        "event_code": "ANOMALOUS_MANEUVER",
+        "description": "An unexpected tangential burn is executed instead of the planned radial burn.",
+        "parameters": { "delta_v_mps_tangential": "<dv_tangential_mps>" }
+      },
+      {
+        "timestamp": "2025-09-11T10:15:00Z",
+        "event_code": "PASS_BY_OBSERVED",
+        "description": "Actor-B overshoots the ISS, moving ahead of it along the velocity vector.",
+        "parameters": { "relative_position_LVLH_m": {"x": 500, "y": 20, "z": 50} }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Final_Maneuver_Interpretation",
+        "cognitive_skill": "Identifying Abort Signatures in Proximity Operations",
+        "question_text": "During a planned 'R-bar' (radial) docking, a cargo vehicle at the final hold point executes an unexpected tangential burn of <dv_tangential_mps> m/s instead of the expected slow radial closure. What is the most likely interpretation of this maneuver?",
+        "type": "single_choice",
+        "choices": [
+          "A. A successful, final braking burn to achieve soft docking.",
+          "B. A standard station-keeping maneuver to correct for orbital decay.",
+          "C. A random, uncontrolled firing due to a loss of attitude control.",
+          "D. A contingency 'Docking Abort' maneuver, triggered by an onboard system failure, in accordance with safety protocols."
+        ],
+        "ground_truth": ["D"]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This maneuver is characteristic of a classic Docking Abort or Collision Avoidance Maneuver. For an R-bar approach from below, the safest abort procedure is a tangential burn along the velocity vector. According to orbital mechanics, this burn raises the spacecraft's apogee, causing it to safely 'fly around' the front of the target, eliminating any risk of re-contact. Interpreting it as braking or station-keeping is incorrect, as it caused divergence, not convergence. While a loss of control is possible, this specific, directed burn is highly consistent with a pre-planned safety maneuver, making a contingency abort the most logical explanation.",
+    "key_evidence_summary": [
+      {
+        "finding": "Deviation from R-bar Profile",
+        "description": "The maneuver's direction (tangential) is completely inconsistent with the planned R-bar approach (radial), indicating a departure from the nominal mission profile."
+      },
+      {
+        "finding": "Tangential Burn Safety Signature",
+        "description": "For an R-bar approach, a tangential burn is a standard, well-designed abort procedure that uses orbital mechanics to ensure the chaser vehicle safely and predictably drifts away from the target."
+      }
+    ]
+  }
+}

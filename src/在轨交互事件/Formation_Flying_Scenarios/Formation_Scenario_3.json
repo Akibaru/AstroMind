@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-006-EN",
+    "version": "1.0",
+    "scenario_name": "Tandem Formation-Keeping Maneuver",
+    "category": "In-orbit Interaction Event",
+    "subcategory": "Formation Flying",
+    "tags": [
+      "Formation Flying",
+      "Station-Keeping",
+      "Tandem",
+      "Relative Orbit Control",
+      "Perturbations"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Two high-resolution Earth-imaging satellites (Actor-A and Actor-B) are operating in a precise tandem (leader-follower) formation. This configuration allows for stereoscopic imaging but requires constant, minor orbital corrections to counteract natural perturbations (like Earth's oblateness) that would otherwise cause the formation to drift apart.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Imager-Tandem-Lead",
+        "type": "Earth Observation Satellite",
+        "operator": "Geo-Eye Corp.",
+        "orbit_regime": "LEO",
+        "known_status": "Operational, leader of the formation."
+      },
+      {
+        "actor_id": "Actor-B",
+        "name": "Imager-Tandem-Follow",
+        "type": "Earth Observation Satellite",
+        "operator": "Geo-Eye Corp.",
+        "orbit_regime": "LEO",
+        "known_status": "Operational, follower of the formation."
+      }
+    ],
+    "intelligence_context": "The stability of the formation is paramount for mission success. The analytical challenge is to distinguish routine, high-precision formation maintenance burns, which are often just centimeters-per-second, from other types of maneuvers like collision avoidance or system anomalies."
+  },
+  "observation_data": {
+    "summary": "Actor-B, the designated follower satellite, is observed executing a very brief, low-thrust radial burn. The maneuver occurs after a period of natural drift has slightly altered the inter-satellite distance from its nominal value. The burn's effect is to precisely restore the required separation distance.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-13T04:00:00Z",
+        "event_code": "NOMINAL_STATE",
+        "description": "The formation is at its ideal, nominal separation.",
+        "parameters": {
+          "relative_distance_km": "273.48"
+        }
+      },
+      {
+        "timestamp": "2025-09-14T04:00:00Z",
+        "event_code": "DRIFT_OBSERVED",
+        "description": "Natural orbital perturbations have caused the relative distance to drift.",
+        "parameters": {
+          "relative_distance_km": "274.41"
+        }
+      },
+      {
+        "timestamp": "2025-09-14T05:00:00Z",
+        "event_code": "MANEUVER_EXEC",
+        "description": "Actor-B executes a very small, precise radial burn.",
+        "parameters": {
+          "delta_v_mps": "0.093"
+        }
+      },
+      {
+        "timestamp": "2025-09-14T06:00:00Z",
+        "event_code": "FORMATION_RESTORED",
+        "description": "The maneuver successfully counteracts the drift, restoring the nominal separation.",
+        "parameters": {
+          "relative_distance_km": "273.48"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Maneuver_Classification",
+        "cognitive_skill": "Characterizing Formation Control Maneuvers",
+        "question_text": "A satellite in a tandem formation executes a single, very small radial burn of 0.093 m/s. The maneuver's observed effect is to counteract a recently accumulated orbital drift and restore the nominal inter-satellite spacing. What is the most accurate classification of this maneuver?",
+        "type": "single_choice",
+        "choices": [
+          "A. A Hohmann transfer to enter a new operational orbit.",
+          "B. An emergency docking abort maneuver.",
+          "C. A routine formation-keeping (FK) / station-keeping (SK) burn.",
+          "D. A large separation burn to terminate the formation mission."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "The key indicators are the context (formation flying), the extremely small magnitude of the burn (typically cm/s or mm/s), and its corrective effect. Satellite formations are inherently unstable due to gravitational and atmospheric perturbations. To maintain their precise relative geometry, satellites must perform periodic 'touch-up' burns. The observed small, radial burn is a classic example of a maneuver designed to control the relative eccentricity vector, which finely tunes the in-track separation. It is far too small for a major orbit change and is corrective rather than disruptive, perfectly fitting the profile of routine formation maintenance.",
+    "key_evidence_summary": [
+      {
+        "finding": "Low Delta-V Magnitude",
+        "description": "The delta-v is orders of magnitude smaller than what is required for orbital transfers, but is typical for counteracting small perturbations in formation flying."
+      },
+      {
+        "finding": "Corrective vs. Disruptive Nature",
+        "description": "The maneuver's outcome was the restoration of a pre-existing state (the nominal formation), not the establishment of a new one. This is the definition of a station-keeping action."
+      }
+    ]
+  }
+}

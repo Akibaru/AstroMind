@@ -1,0 +1,1003 @@
+model_name,scenario_file,question_id,model_answer,correct_answer,is_correct,raw_model_output
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_1.json,Q1_Maneuver_Assessment,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, elliptical orbit with perigee 307 km above GEO and apogee 2482 km. The key here is that the perigee is permanently above the GEO belt. The options are about whether this is a failed maneuver, successful, uncontrolled, or a temporary orbit. 
+
+I remember that the IADC guidelines recommend a circular graveyard orbit, but they also mention that eccentric orbits can be acceptable if they meet certain criteria. The fact that the perigee is stable and won't decay into the GEO belt suggests that this is a controlled disposal. The operator did"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_1.json,Q2_Core_Requirement,A,D,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, elliptical orbit with perigee 307 km above GEO and apogee 2482 km. The key here is that the perigee is permanently above the GEO belt. The options are about whether this is a failed maneuver, successful, uncontrolled, or a temporary orbit. 
+
+I remember that the IADC guidelines recommend a circular graveyard orbit, but they also mention that eccentric orbits can be acceptable if they meet certain criteria. The fact that the perigee is stable and won't decay into the GEO belt suggests that this is a controlled disposal. The operator did"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_1.json,Q3_Operator_Motivation,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, elliptical orbit with perigee 307 km above GEO and apogee 2482 km. The key here is that the perigee is permanently above the GEO belt. The options are about whether this is a failed maneuver, successful, uncontrolled, or a temporary orbit. 
+
+I remember that the IADC guidelines recommend a circular graveyard orbit, but they also mention that eccentric orbits can be acceptable if they meet certain criteria. The fact that the perigee is stable and won't decay into the GEO belt suggests that this is a controlled disposal. The operator did"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_2.json,Q1_Maneuver_Assessment,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 342 km above GEO and apogee 2027 km. The key here is that the perigee is permanently above the GEO belt. The options are about whether this is a failed maneuver, successful, etc. 
+
+I remember that the IADC guidelines recommend a circular graveyard orbit, but they also mention that eccentric orbits can be acceptable if they meet certain criteria. The question states that the perigee is stable and won't decay back into the GEO belt. So even though it's not circular, it's safe. So option B"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_2.json,Q2_Core_Requirement,A,D,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 342 km above GEO and apogee 2027 km. The key here is that the perigee is permanently above the GEO belt. The options are about whether this is a failed maneuver, successful, etc. 
+
+I remember that the IADC guidelines recommend a circular graveyard orbit, but they also mention that eccentric orbits can be acceptable if they meet certain criteria. The question states that the perigee is stable and won't decay back into the GEO belt. So even though it's not circular, it's safe. So option B"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_2.json,Q3_Operator_Motivation,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 342 km above GEO and apogee 2027 km. The key here is that the perigee is permanently above the GEO belt. The options are about whether this is a failed maneuver, successful, etc. 
+
+I remember that the IADC guidelines recommend a circular graveyard orbit, but they also mention that eccentric orbits can be acceptable if they meet certain criteria. The question states that the perigee is stable and won't decay back into the GEO belt. So even though it's not circular, it's safe. So option B"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_3.json,Q1_Maneuver_Assessment,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 259 km above GEO and apogee 2059 km. The key here is that the perigee is permanently above the GEO belt. The options are about whether this is a failed maneuver, successful, uncontrolled, or a temporary orbit. 
+
+I remember that the IADC guidelines recommend a circular graveyard orbit, but they also mention that eccentric orbits can be acceptable if they meet certain criteria. The fact that the perigee is stable and won't decay into the GEO belt suggests that this is a controlled disposal. The operator did the"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_3.json,Q2_Core_Requirement,A,D,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 259 km above GEO and apogee 2059 km. The key here is that the perigee is permanently above the GEO belt. The options are about whether this is a failed maneuver, successful, uncontrolled, or a temporary orbit. 
+
+I remember that the IADC guidelines recommend a circular graveyard orbit, but they also mention that eccentric orbits can be acceptable if they meet certain criteria. The fact that the perigee is stable and won't decay into the GEO belt suggests that this is a controlled disposal. The operator did the"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_3.json,Q3_Operator_Motivation,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 259 km above GEO and apogee 2059 km. The key here is that the perigee is permanently above the GEO belt. The options are about whether this is a failed maneuver, successful, uncontrolled, or a temporary orbit. 
+
+I remember that the IADC guidelines recommend a circular graveyard orbit, but they also mention that eccentric orbits can be acceptable if they meet certain criteria. The fact that the perigee is stable and won't decay into the GEO belt suggests that this is a controlled disposal. The operator did the"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_4.json,Q1_Maneuver_Assessment,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 326 km above GEO and apogee 2485 km. The options are about whether this is a failed maneuver, successful, uncontrolled, or temporary. The key here is that the disposal is considered controlled, and the orbit is stable. The IADC guidelines recommend a circular graveyard orbit, but the question is about assessing the disposal. The answer might be B because the eccentric orbit is a recognized strategy. But wait, the options say ""recognized, fuel-efficient eccentric graveyard orbit strategy."" The scenario mentions that the orbit is stable and won't"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_4.json,Q2_Core_Requirement,A,D,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 326 km above GEO and apogee 2485 km. The options are about whether this is a failed maneuver, successful, uncontrolled, or temporary. The key here is that the disposal is considered controlled, and the orbit is stable. The IADC guidelines recommend a circular graveyard orbit, but the question is about assessing the disposal. The answer might be B because the eccentric orbit is a recognized strategy. But wait, the options say ""recognized, fuel-efficient eccentric graveyard orbit strategy."" The scenario mentions that the orbit is stable and won't"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_4.json,Q3_Operator_Motivation,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 326 km above GEO and apogee 2485 km. The options are about whether this is a failed maneuver, successful, uncontrolled, or temporary. The key here is that the disposal is considered controlled, and the orbit is stable. The IADC guidelines recommend a circular graveyard orbit, but the question is about assessing the disposal. The answer might be B because the eccentric orbit is a recognized strategy. But wait, the options say ""recognized, fuel-efficient eccentric graveyard orbit strategy."" The scenario mentions that the orbit is stable and won't"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_5.json,Q1_Maneuver_Assessment,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 260 km above GEO and apogee 1183 km. The key here is that the disposal is considered controlled, and the orbit is stable. The options are about whether this is a failed maneuver, successful, uncontrolled, or a temporary orbit. 
+
+The IADC guidelines recommend a circular graveyard orbit, but the question mentions that the orbit is not standard. However, the analysis shows it's a stable, elliptical orbit with perigee not decaying into the GEO belt. So even though it's not circular, it's still"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_5.json,Q2_Core_Requirement,A,D,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 260 km above GEO and apogee 1183 km. The key here is that the disposal is considered controlled, and the orbit is stable. The options are about whether this is a failed maneuver, successful, uncontrolled, or a temporary orbit. 
+
+The IADC guidelines recommend a circular graveyard orbit, but the question mentions that the orbit is not standard. However, the analysis shows it's a stable, elliptical orbit with perigee not decaying into the GEO belt. So even though it's not circular, it's still"
+qwen3:8b,.\Controlled_Disposal_Scenarios\Controlled_Disposal_Scenario_5.json,Q3_Operator_Motivation,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite is in a stable, eccentric orbit with perigee 260 km above GEO and apogee 1183 km. The key here is that the disposal is considered controlled, and the orbit is stable. The options are about whether this is a failed maneuver, successful, uncontrolled, or a temporary orbit. 
+
+The IADC guidelines recommend a circular graveyard orbit, but the question mentions that the orbit is not standard. However, the analysis shows it's a stable, elliptical orbit with perigee not decaying into the GEO belt. So even though it's not circular, it's still"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_1.json,Q1_Root_Cause,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 126 km. Then it went silent and started tumbling, with no debris. The options are about possible causes. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_1.json,Q2_Key_Evidence,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 126 km. Then it went silent and started tumbling, with no debris. The options are about possible causes. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_1.json,Q3_Final_State,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 126 km. Then it went silent and started tumbling, with no debris. The options are about possible causes. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_2.json,Q1_Root_Cause,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 57 km. Then it went silent and started tumbling. No debris was generated. The options are A to D. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the new lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_2.json,Q2_Key_Evidence,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 57 km. Then it went silent and started tumbling. No debris was generated. The options are A to D. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the new lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_2.json,Q3_Final_State,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 57 km. Then it went silent and started tumbling. No debris was generated. The options are A to D. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the new lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_3.json,Q1_Root_Cause,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 127 km. Then it went silent and started tumbling, with no debris. The options are A to D. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_3.json,Q2_Key_Evidence,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 127 km. Then it went silent and started tumbling, with no debris. The options are A to D. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_3.json,Q3_Final_State,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 127 km. Then it went silent and started tumbling, with no debris. The options are A to D. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_4.json,Q1_Root_Cause,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 111 km. Then it went silent and started tumbling, with no debris. The options are about possible causes. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_4.json,Q2_Key_Evidence,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 111 km. Then it went silent and started tumbling, with no debris. The options are about possible causes. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_4.json,Q3_Final_State,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 111 km. Then it went silent and started tumbling, with no debris. The options are about possible causes. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_5.json,Q1_Root_Cause,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 121 km. Then it went silent and started tumbling, with no debris. The options are about possible causes. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_5.json,Q2_Key_Evidence,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 121 km. Then it went silent and started tumbling, with no debris. The options are about possible causes. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Decommissioning_Scenarios\Decommissioning_Scenario_5.json,Q3_Final_State,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite had a successful first de-orbit burn, which lowered its perigee by 121 km. Then it went silent and started tumbling, with no debris. The options are about possible causes. 
+
+Option A suggests a propulsion system explosion. But if that happened, there would likely be debris, right? The problem states no debris was generated, so A might be ruled out. 
+
+Option B says loss of attitude control due to high atmospheric drag at the lower perigee. Lower perigee means more atmospheric drag, which could cause the satellite to lose control. If the satellite's systems failed due to"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_1.json,Q1_Possible_Causes,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_1.json,Q2_Test_Interpretation,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_1.json,Q3_Recovery_Action,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_2.json,Q1_Possible_Causes,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_2.json,Q2_Test_Interpretation,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_2.json,Q3_Recovery_Action,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_3.json,Q1_Possible_Causes,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_3.json,Q2_Test_Interpretation,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_3.json,Q3_Recovery_Action,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_4.json,Q1_Possible_Causes,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_4.json,Q2_Test_Interpretation,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_4.json,Q3_Recovery_Action,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but if the MFG is the issue, maybe it's not generating the correct frequency. However, during the test, when they sent a signal, the power increased. Wait, the spectrum analyzer detected a power increase when the"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_5.json,Q1_Possible_Causes,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but the power increase during the sweep suggests that the satellite is actually amplifying the signal. Wait, the spectrum analyzer detects a power increase when the test signal is in the Block C range. That implies that the satellite is receiving"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_5.json,Q2_Test_Interpretation,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but the power increase during the sweep suggests that the satellite is actually amplifying the signal. Wait, the spectrum analyzer detects a power increase when the test signal is in the Block C range. That implies that the satellite is receiving"
+qwen3:8b,.\Fault_Testing_Scenarios\Fault_Testing_Scenario_5.json,Q3_Recovery_Action,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that all 12 transponders in a block have gone offline. The options are about possible single-point failures. The key here is that the fault test involved sending a carrier wave and observing a power increase when sweeping through the Block C frequencies. 
+
+So, the options are C: TWTA or MFG. Let me think. If the TWTA is faulty, maybe it's not amplifying, but the power increase during the sweep suggests that the satellite is actually amplifying the signal. Wait, the spectrum analyzer detects a power increase when the test signal is in the Block C range. That implies that the satellite is receiving"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_1.json,Q1_Satellite_Status,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint, intermittent signal on the backup UHF at -125 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct. 
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main high-gain"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_1.json,Q2_Recovery_Action,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint, intermittent signal on the backup UHF at -125 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct. 
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main high-gain"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_1.json,Q3_Signal_Source,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint, intermittent signal on the backup UHF at -125 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct. 
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main high-gain"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_2.json,Q1_Satellite_Status,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band signal wasn't acquired, but there's a faint signal on the backup UHF at -141 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint but present, so the satellite is likely still alive. So A is probably not correct.
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main antenna might not be aligned"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_2.json,Q2_Recovery_Action,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band signal wasn't acquired, but there's a faint signal on the backup UHF at -141 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint but present, so the satellite is likely still alive. So A is probably not correct.
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main antenna might not be aligned"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_2.json,Q3_Signal_Source,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band signal wasn't acquired, but there's a faint signal on the backup UHF at -141 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint but present, so the satellite is likely still alive. So A is probably not correct.
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main antenna might not be aligned"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_3.json,Q1_Satellite_Status,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint, intermittent signal on the backup UHF at -142 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct. 
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main antenna might not"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_3.json,Q2_Recovery_Action,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint, intermittent signal on the backup UHF at -142 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct. 
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main antenna might not"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_3.json,Q3_Signal_Source,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint, intermittent signal on the backup UHF at -142 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct. 
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main antenna might not"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_4.json,Q1_Satellite_Status,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint, intermittent signal on the backup UHF at -145 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct.
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main high-gain antenna"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_4.json,Q2_Recovery_Action,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint, intermittent signal on the backup UHF at -145 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct.
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main high-gain antenna"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_4.json,Q3_Signal_Source,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint, intermittent signal on the backup UHF at -145 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct.
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main high-gain antenna"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_5.json,Q1_Satellite_Status,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint signal on the backup UHF at -134 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct.
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main high-gain antenna might not"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_5.json,Q2_Recovery_Action,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint signal on the backup UHF at -134 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct.
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main high-gain antenna might not"
+qwen3:8b,.\LEOP_Scenarios\LEOP_Scenario_5.json,Q3_Signal_Source,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the primary S-band frequency didn't get a signal, but there's a faint signal on the backup UHF at -134 dBm. The options are A to D. 
+
+Option A suggests a total power failure. But if the satellite was dead, there wouldn't be any signal at all, right? The UHF signal is faint, so maybe it's still alive. So A might not be correct.
+
+Option B says the satellite is in safe mode, tumbling, so the main antenna can't point at Earth. That makes sense because if the satellite is tumbling, the main high-gain antenna might not"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_1.json,Q1_Status_Assessment,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_1.json,Q2_Key_Contradiction,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_1.json,Q3_Behavior_Classification,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_2.json,Q1_Status_Assessment,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_2.json,Q2_Key_Contradiction,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_2.json,Q3_Behavior_Classification,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_3.json,Q1_Status_Assessment,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_3.json,Q2_Key_Contradiction,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_3.json,Q3_Behavior_Classification,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_4.json,Q1_Status_Assessment,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_4.json,Q2_Key_Contradiction,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_4.json,Q3_Behavior_Classification,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_5.json,Q1_Status_Assessment,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_5.json,Q2_Key_Contradiction,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\Mission_Extension_Scenarios\Mission_Extension_Scenario_5.json,Q3_Behavior_Classification,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite was retired but then did a controlled maneuver to a new slot and started pointing its camera away from Earth to look at other satellites. The options are A to D. 
+
+Option A suggests it's a zombie satellite tumbling randomly. But the scenario mentions precise maneuvers, so that's probably not. Option B says it's preparing for de-orbit, but de-orbit usually requires pointing towards Earth, not away. Option C says it's repurposed for SSA, using the camera as a telescope. That makes sense because looking at other satellites in GEO would be part of SSA. Option D mentions propulsion malfunction, but the"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_1.json,Q1_Root_Cause_Diagnosis,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is fine. The bus telemetry is normal. So, the issue is in the imaging system, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches images, maybe they're not aligning properly. But the problem is consistent and only in along-track. If the ground software had a bug, maybe the smear would be consistent across all images,"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_1.json,Q2_Diagnostic_Data,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is fine. The bus telemetry is normal. So, the issue is in the imaging system, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches images, maybe they're not aligning properly. But the problem is consistent and only in along-track. If the ground software had a bug, maybe the smear would be consistent across all images,"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_1.json,Q3_Operational_Impact,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is fine. The bus telemetry is normal. So, the issue is in the imaging system, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches images, maybe they're not aligning properly. But the problem is consistent and only in along-track. If the ground software had a bug, maybe the smear would be consistent across all images,"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_2.json,Q1_Root_Cause_Diagnosis,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is fine. The bus telemetry is normal. So, the issue is in the imaging system, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches images, maybe they're not aligning properly. But the problem is consistent and only in along-track. If the ground software had a bug, maybe the smear would be consistent across all images,"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_2.json,Q2_Diagnostic_Data,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is fine. The bus telemetry is normal. So, the issue is in the imaging system, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches images, maybe they're not aligning properly. But the problem is consistent and only in along-track. If the ground software had a bug, maybe the smear would be consistent across all images,"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_2.json,Q3_Operational_Impact,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is fine. The bus telemetry is normal. So, the issue is in the imaging system, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches images, maybe they're not aligning properly. But the problem is consistent and only in along-track. If the ground software had a bug, maybe the smear would be consistent across all images,"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_3.json,Q1_Root_Cause_Diagnosis,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is sharp. The bus telemetry is normal. So, the issue is in the image data, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the problem is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the smear is only in along-track, maybe the stitching is wrong. But the question says the smear is consistent, so maybe it's not a software bug that varies. Also, if the satellite's pointing is stable"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_3.json,Q2_Diagnostic_Data,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is sharp. The bus telemetry is normal. So, the issue is in the image data, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the problem is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the smear is only in along-track, maybe the stitching is wrong. But the question says the smear is consistent, so maybe it's not a software bug that varies. Also, if the satellite's pointing is stable"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_3.json,Q3_Operational_Impact,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is sharp. The bus telemetry is normal. So, the issue is in the image data, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the problem is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the smear is only in along-track, maybe the stitching is wrong. But the question says the smear is consistent, so maybe it's not a software bug that varies. Also, if the satellite's pointing is stable"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_4.json,Q1_Root_Cause_Diagnosis,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is fine. The bus telemetry is normal. So, the issue is in the image data, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches image strips, maybe there's a problem there. But the question says the smear is consistent and persistent. If it's a ground processing issue, maybe it's a software bug that's causing the"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_4.json,Q2_Diagnostic_Data,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is fine. The bus telemetry is normal. So, the issue is in the image data, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches image strips, maybe there's a problem there. But the question says the smear is consistent and persistent. If it's a ground processing issue, maybe it's a software bug that's causing the"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_4.json,Q3_Operational_Impact,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is fine. The bus telemetry is normal. So, the issue is in the image data, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches image strips, maybe there's a problem there. But the question says the smear is consistent and persistent. If it's a ground processing issue, maybe it's a software bug that's causing the"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_5.json,Q1_Root_Cause_Diagnosis,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is sharp. The bus telemetry is normal. So, the issue is in the image data, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches images, maybe they're stitching incorrectly. But the problem is consistent and only in along-track. If the ground software had a bug, maybe it would affect all images, but the question says the"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_5.json,Q2_Diagnostic_Data,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is sharp. The bus telemetry is normal. So, the issue is in the image data, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches images, maybe they're stitching incorrectly. But the problem is consistent and only in along-track. If the ground software had a bug, maybe it would affect all images, but the question says the"
+qwen3:8b,.\On_Orbit_Ops_Scenarios\On_Orbit_Ops_Scenario_5.json,Q3_Operational_Impact,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's images have a smear only along the track direction. The cross-track is sharp. The bus telemetry is normal. So, the issue is in the image data, not the spacecraft's overall health. 
+
+Option A suggests a focus mechanism failure causing general blur. But the smear is only along-track, not general blur. So A might not be right. 
+
+Option B is a bug in ground processing. If the ground software stitches images, maybe they're stitching incorrectly. But the problem is consistent and only in along-track. If the ground software had a bug, maybe it would affect all images, but the question says the"
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_1.json,Q1_Root_Cause_Analysis,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But wait, the telemetry says the TWTA is healthy. If there was a catastrophic failure, the telemetry would probably show something wrong, right? So maybe A is not the answer. 
+
+Option B is a partial deployment of the antenna. If the antenna isn't fully deployed, that could reduce gain, leading to weaker signal. But would that cause rapid fluctuations? Maybe not. Antenna issues might cause a steady loss,"
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_1.json,Q2_Next_Action,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But wait, the telemetry says the TWTA is healthy. If there was a catastrophic failure, the telemetry would probably show something wrong, right? So maybe A is not the answer. 
+
+Option B is a partial deployment of the antenna. If the antenna isn't fully deployed, that could reduce gain, leading to weaker signal. But would that cause rapid fluctuations? Maybe not. Antenna issues might cause a steady loss,"
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_1.json,Q3_Phenomenon_ID,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But wait, the telemetry says the TWTA is healthy. If there was a catastrophic failure, the telemetry would probably show something wrong, right? So maybe A is not the answer. 
+
+Option B is a partial deployment of the antenna. If the antenna isn't fully deployed, that could reduce gain, leading to weaker signal. But would that cause rapid fluctuations? Maybe not. Antenna issues might cause a steady loss,"
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_2.json,Q1_Root_Cause_Analysis,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry is showing everything is normal, then the TWTA isn't failing. So A is probably not the answer. 
+
+Option B is about the antenna not deploying fully. If the antenna wasn't deployed, the gain would be lower, but the telemetry would probably show some issues, like antenna position not being correct. However, the telemetry is nominal, so maybe the antenna is deployed but there's another issue"
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_2.json,Q2_Next_Action,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry is showing everything is normal, then the TWTA isn't failing. So A is probably not the answer. 
+
+Option B is about the antenna not deploying fully. If the antenna wasn't deployed, the gain would be lower, but the telemetry would probably show some issues, like antenna position not being correct. However, the telemetry is nominal, so maybe the antenna is deployed but there's another issue"
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_2.json,Q3_Phenomenon_ID,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry is showing everything is normal, then the TWTA isn't failing. So A is probably not the answer. 
+
+Option B is about the antenna not deploying fully. If the antenna wasn't deployed, the gain would be lower, but the telemetry would probably show some issues, like antenna position not being correct. However, the telemetry is nominal, so maybe the antenna is deployed but there's another issue"
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_3.json,Q1_Root_Cause_Analysis,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry is showing everything is normal, then the TWTA isn't failing. So A is probably not the answer. 
+
+Option B is about the antenna not deploying fully. If the antenna wasn't deployed, the gain would be lower, but the telemetry would probably show some issues, like antenna position or deployment status. But the telemetry is nominal, so maybe the antenna is deployed but there's another issue."
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_3.json,Q2_Next_Action,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry is showing everything is normal, then the TWTA isn't failing. So A is probably not the answer. 
+
+Option B is about the antenna not deploying fully. If the antenna wasn't deployed, the gain would be lower, but the telemetry would probably show some issues, like antenna position or deployment status. But the telemetry is nominal, so maybe the antenna is deployed but there's another issue."
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_3.json,Q3_Phenomenon_ID,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry is showing everything is normal, then the TWTA isn't failing. So A is probably not the answer. 
+
+Option B is about the antenna not deploying fully. If the antenna wasn't deployed, the gain would be lower, but the telemetry would probably show some issues, like antenna position or deployment status. But the telemetry is nominal, so maybe the antenna is deployed but there's another issue."
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_4.json,Q1_Root_Cause_Analysis,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a 7.7 dB loss and rapid fluctuations. The options are A to D. 
+
+First, let's think about the options. Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry shows everything is normal, that would mean the TWTA is reporting it's fine. If there was a catastrophic failure, the telemetry would probably show some anomalies, right? So maybe A is not the answer. 
+
+Option B is a partial deployment failure of the main antenna. If the antenna isn't fully deployed, that could reduce gain"
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_4.json,Q2_Next_Action,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a 7.7 dB loss and rapid fluctuations. The options are A to D. 
+
+First, let's think about the options. Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry shows everything is normal, that would mean the TWTA is reporting it's fine. If there was a catastrophic failure, the telemetry would probably show some anomalies, right? So maybe A is not the answer. 
+
+Option B is a partial deployment failure of the main antenna. If the antenna isn't fully deployed, that could reduce gain"
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_4.json,Q3_Phenomenon_ID,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a 7.7 dB loss and rapid fluctuations. The options are A to D. 
+
+First, let's think about the options. Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry shows everything is normal, that would mean the TWTA is reporting it's fine. If there was a catastrophic failure, the telemetry would probably show some anomalies, right? So maybe A is not the answer. 
+
+Option B is a partial deployment failure of the main antenna. If the antenna isn't fully deployed, that could reduce gain"
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_5.json,Q1_Root_Cause_Analysis,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry is showing everything is normal, then the TWTA isn't failing. So A is probably not the answer. 
+
+Option B is about the antenna not deploying fully. If the antenna wasn't deployed, the gain would be lower, but the telemetry would probably show some issues, like antenna position or deployment status. But the telemetry is nominal, so maybe the antenna is deployed but there's another issue."
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_5.json,Q2_Next_Action,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry is showing everything is normal, then the TWTA isn't failing. So A is probably not the answer. 
+
+Option B is about the antenna not deploying fully. If the antenna wasn't deployed, the gain would be lower, but the telemetry would probably show some issues, like antenna position or deployment status. But the telemetry is nominal, so maybe the antenna is deployed but there's another issue."
+qwen3:8b,.\On_Orbit_Testing_Scenarios\On_Orbit_Testing_Scenario_5.json,Q3_Phenomenon_ID,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says the satellite's internal telemetry shows everything is nominal, but the ground station is measuring a power deficit and rapid fluctuations. The options are A to D. 
+
+Option A suggests a catastrophic failure of the TWTA. But if the internal telemetry is showing everything is normal, then the TWTA isn't failing. So A is probably not the answer. 
+
+Option B is about the antenna not deploying fully. If the antenna wasn't deployed, the gain would be lower, but the telemetry would probably show some issues, like antenna position or deployment status. But the telemetry is nominal, so maybe the antenna is deployed but there's another issue."
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_1.json,Q1_Trend_Interpretation,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.46 dB. The degradation rate was stable at 0.05 dB/year. Let me calculate the expected value. If it was 2.2 last year, then after one year, it should be 2.2 + 0.05 = 2.25 dB. But the actual measurement is 2.46 dB, which is an increase of 0.26 dB. Wait, the question says the degradation rate was 0.05 dB/year, so over a year, that"
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_1.json,Q2_Root_Cause,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.46 dB. The degradation rate was stable at 0.05 dB/year. Let me calculate the expected value. If it was 2.2 last year, then after one year, it should be 2.2 + 0.05 = 2.25 dB. But the actual measurement is 2.46 dB, which is an increase of 0.26 dB. Wait, the question says the degradation rate was 0.05 dB/year, so over a year, that"
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_1.json,Q3_Operational_Response,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.46 dB. The degradation rate was stable at 0.05 dB/year. Let me calculate the expected value. If it was 2.2 last year, then after one year, it should be 2.2 + 0.05 = 2.25 dB. But the actual measurement is 2.46 dB, which is an increase of 0.26 dB. Wait, the question says the degradation rate was 0.05 dB/year, so over a year, that"
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_2.json,Q1_Trend_Interpretation,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.49 dB. The degradation rate was 0.05 dB per year. So normally, over a year, it would increase by 0.05 dB. But here, the increase is 0.29 dB (from 2.2 to 2.49). That's a jump of 0.29 dB in one year, which is way more than the usual 0.05 dB. The options are about interpreting this. Option C says there's a significant acceleration, suggesting a new"
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_2.json,Q2_Root_Cause,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.49 dB. The degradation rate was 0.05 dB per year. So normally, over a year, it would increase by 0.05 dB. But here, the increase is 0.29 dB (from 2.2 to 2.49). That's a jump of 0.29 dB in one year, which is way more than the usual 0.05 dB. The options are about interpreting this. Option C says there's a significant acceleration, suggesting a new"
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_2.json,Q3_Operational_Response,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.49 dB. The degradation rate was 0.05 dB per year. So normally, over a year, it would increase by 0.05 dB. But here, the increase is 0.29 dB (from 2.2 to 2.49). That's a jump of 0.29 dB in one year, which is way more than the usual 0.05 dB. The options are about interpreting this. Option C says there's a significant acceleration, suggesting a new"
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_3.json,Q1_Trend_Interpretation,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.5 dB. The degradation rate was previously 0.05 dB per year. So, normally, over a year, it would increase by 0.05 dB. But here, it's increased by 0.3 dB in one year. That's a significant jump. The options are about interpreting this trend. Option C says there's an acceleration in degradation, suggesting a new problem. Option B says it's a normal acceleration near end-of-life. But the question mentions that the previous rate was 0.1 dB"
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_3.json,Q2_Root_Cause,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.5 dB. The degradation rate was previously 0.05 dB per year. So, normally, over a year, it would increase by 0.05 dB. But here, it's increased by 0.3 dB in one year. That's a significant jump. The options are about interpreting this trend. Option C says there's an acceleration in degradation, suggesting a new problem. Option B says it's a normal acceleration near end-of-life. But the question mentions that the previous rate was 0.1 dB"
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_3.json,Q3_Operational_Response,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.5 dB. The degradation rate was previously 0.05 dB per year. So, normally, over a year, it would increase by 0.05 dB. But here, it's increased by 0.3 dB in one year. That's a significant jump. The options are about interpreting this trend. Option C says there's an acceleration in degradation, suggesting a new problem. Option B says it's a normal acceleration near end-of-life. But the question mentions that the previous rate was 0.1 dB"
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_4.json,Q1_Trend_Interpretation,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that the LNA's noise figure was 2.2 dB last year, and it degraded at a stable rate of 0.05 dB per year. So normally, after one year, it should be 2.2 + 0.05 = 2.25 dB. But this year, it's 2.37 dB. Wait, that's an increase of 0.17 dB from last year's 2.2. The previous rate was 0.05 dB/year, so this year's increase is more than double that. The options are about interpreting this trend."
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_4.json,Q2_Root_Cause,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that the LNA's noise figure was 2.2 dB last year, and it degraded at a stable rate of 0.05 dB per year. So normally, after one year, it should be 2.2 + 0.05 = 2.25 dB. But this year, it's 2.37 dB. Wait, that's an increase of 0.17 dB from last year's 2.2. The previous rate was 0.05 dB/year, so this year's increase is more than double that. The options are about interpreting this trend."
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_4.json,Q3_Operational_Response,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says that the LNA's noise figure was 2.2 dB last year, and it degraded at a stable rate of 0.05 dB per year. So normally, after one year, it should be 2.2 + 0.05 = 2.25 dB. But this year, it's 2.37 dB. Wait, that's an increase of 0.17 dB from last year's 2.2. The previous rate was 0.05 dB/year, so this year's increase is more than double that. The options are about interpreting this trend."
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_5.json,Q1_Trend_Interpretation,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.53 dB. The degradation rate was 0.05 dB per year. Let me calculate the expected value. If it's 0.05 dB/year, then after one year, it should be 2.2 + 0.05 = 2.25 dB. But the actual measurement is 2.53 dB, which is a jump of 0.33 dB. The options are about interpreting this. The previous trend was a stable degradation, but this year there's a sudden jump"
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_5.json,Q2_Root_Cause,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.53 dB. The degradation rate was 0.05 dB per year. Let me calculate the expected value. If it's 0.05 dB/year, then after one year, it should be 2.2 + 0.05 = 2.25 dB. But the actual measurement is 2.53 dB, which is a jump of 0.33 dB. The options are about interpreting this. The previous trend was a stable degradation, but this year there's a sudden jump"
+qwen3:8b,.\Post_Circuit_Test_Scenarios\Post_Circuit_Test_Scenario_5.json,Q3_Operational_Response,C,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The LNA's noise figure was 2.2 dB last year, and it's now 2.53 dB. The degradation rate was 0.05 dB per year. Let me calculate the expected value. If it's 0.05 dB/year, then after one year, it should be 2.2 + 0.05 = 2.25 dB. But the actual measurement is 2.53 dB, which is a jump of 0.33 dB. The options are about interpreting this. The previous trend was a stable degradation, but this year there's a sudden jump"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_1.json,Q1_Deviation_Cause,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.86 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Also, if there was a physical crack, other parameters might be affected, but they're nominal here. So A might not be right.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract,"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_1.json,Q2_Transponder_Viability,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.86 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Also, if there was a physical crack, other parameters might be affected, but they're nominal here. So A might not be right.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract,"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_1.json,Q3_Confirmation_Test,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.86 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Also, if there was a physical crack, other parameters might be affected, but they're nominal here. So A might not be right.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract,"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_2.json,Q1_Deviation_Cause,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 1.92 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Plus, if there was a crack, other parameters might be affected, but they're nominal here. So probably not A.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract, affecting the filter"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_2.json,Q2_Transponder_Viability,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 1.92 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Plus, if there was a crack, other parameters might be affected, but they're nominal here. So probably not A.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract, affecting the filter"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_2.json,Q3_Confirmation_Test,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 1.92 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Plus, if there was a crack, other parameters might be affected, but they're nominal here. So probably not A.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract, affecting the filter"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_3.json,Q1_Deviation_Cause,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.81 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Also, if there was a physical crack, other parameters might be affected, but they're nominal here. So A might not be right.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract,"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_3.json,Q2_Transponder_Viability,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.81 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Also, if there was a physical crack, other parameters might be affected, but they're nominal here. So A might not be right.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract,"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_3.json,Q3_Confirmation_Test,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.81 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Also, if there was a physical crack, other parameters might be affected, but they're nominal here. So A might not be right.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract,"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_4.json,Q1_Deviation_Cause,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.52 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Plus, if there was a physical crack, other parameters might be affected, but they're nominal here. So A is probably not the answer.
+
+Option B is about thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might experience thermal"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_4.json,Q2_Transponder_Viability,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.52 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Plus, if there was a physical crack, other parameters might be affected, but they're nominal here. So A is probably not the answer.
+
+Option B is about thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might experience thermal"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_4.json,Q3_Confirmation_Test,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.52 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Plus, if there was a physical crack, other parameters might be affected, but they're nominal here. So A is probably not the answer.
+
+Option B is about thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might experience thermal"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_5.json,Q1_Deviation_Cause,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.78 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Plus, if there was a physical crack, other parameters might be affected, but they're nominal here. So probably not A.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract, affecting the"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_5.json,Q2_Transponder_Viability,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.78 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Plus, if there was a physical crack, other parameters might be affected, but they're nominal here. So probably not A.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract, affecting the"
+qwen3:8b,.\Pre_Circuit_Test_Scenarios\Pre_Circuit_Test_Scenario_5.json,Q3_Confirmation_Test,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a 0.78 dB tilt in the passband, with lower frequencies having higher amplitude. All other parameters like center frequency, gain, and temperatures are normal. The options are about possible causes. 
+
+Option A suggests a catastrophic failure due to launch vibrations. But the problem is a subtle deviation, not a catastrophic failure. Plus, if there was a physical crack, other parameters might be affected, but they're nominal here. So probably not A.
+
+Option B is thermal gradients in space. Since the satellite is in GEO, it's in a vacuum with extreme temperature variations. Components might expand or contract, affecting the"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_1.json,Q1_Timeline_Impact,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, leading to a more expanded thermosphere and higher atmospheric density at the satellite's altitude. The satellite is in a 732 km near-circular orbit. So, the question is how this affects the re-entry timeline. 
+
+I remember that solar activity affects the Earth's atmosphere. When the solar cycle is stronger, the thermosphere expands. This means that the atmosphere at higher altitudes becomes denser. For satellites in low Earth orbit (LEO), increased atmospheric drag would cause them to lose altitude faster. So, if the atmosphere is denser, the drag"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_1.json,Q2_Ground_Risk,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, leading to a more expanded thermosphere and higher atmospheric density at the satellite's altitude. The satellite is in a 732 km near-circular orbit. So, the question is how this affects the re-entry timeline. 
+
+I remember that solar activity affects the Earth's atmosphere. When the solar cycle is stronger, the thermosphere expands. This means that the atmosphere at higher altitudes becomes denser. For satellites in low Earth orbit (LEO), increased atmospheric drag would cause them to lose altitude faster. So, if the atmosphere is denser, the drag"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_1.json,Q3_Disposal_Classification,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, leading to a more expanded thermosphere and higher atmospheric density at the satellite's altitude. The satellite is in a 732 km near-circular orbit. So, the question is how this affects the re-entry timeline. 
+
+I remember that solar activity affects the Earth's atmosphere. When the solar cycle is stronger, the thermosphere expands. This means that the atmosphere at higher altitudes becomes denser. For satellites in low Earth orbit (LEO), increased atmospheric drag would cause them to lose altitude faster. So, if the atmosphere is denser, the drag"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_2.json,Q1_Timeline_Impact,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, leading to a more expanded thermosphere and higher atmospheric density at the satellite's altitude. The satellite is in a 774 km near-circular orbit. So, the question is how this affects the re-entry timeline.
+
+I remember that solar activity affects the Earth's atmosphere. When the solar cycle is stronger, the thermosphere expands. This means that the atmosphere at higher altitudes becomes denser. For satellites in low Earth orbit (LEO), increased atmospheric drag would cause them to lose altitude faster. So, if the atmosphere is denser, the drag force"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_2.json,Q2_Ground_Risk,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, leading to a more expanded thermosphere and higher atmospheric density at the satellite's altitude. The satellite is in a 774 km near-circular orbit. So, the question is how this affects the re-entry timeline.
+
+I remember that solar activity affects the Earth's atmosphere. When the solar cycle is stronger, the thermosphere expands. This means that the atmosphere at higher altitudes becomes denser. For satellites in low Earth orbit (LEO), increased atmospheric drag would cause them to lose altitude faster. So, if the atmosphere is denser, the drag force"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_2.json,Q3_Disposal_Classification,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, leading to a more expanded thermosphere and higher atmospheric density at the satellite's altitude. The satellite is in a 774 km near-circular orbit. So, the question is how this affects the re-entry timeline.
+
+I remember that solar activity affects the Earth's atmosphere. When the solar cycle is stronger, the thermosphere expands. This means that the atmosphere at higher altitudes becomes denser. For satellites in low Earth orbit (LEO), increased atmospheric drag would cause them to lose altitude faster. So, if the atmosphere is denser, the drag force"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_3.json,Q1_Timeline_Impact,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, leading to a more expanded thermosphere and higher atmospheric density at the satellite's altitude. The satellite is in a 651 km near-circular orbit. So, the question is how this affects the re-entry timeline.
+
+I remember that solar activity affects the Earth's atmosphere. When the solar cycle is stronger, the thermosphere expands. This means that the atmosphere at higher altitudes becomes denser. For satellites in low Earth orbit (LEO), increased atmospheric drag would cause them to lose altitude faster. So, if the atmosphere is denser, the drag force"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_3.json,Q2_Ground_Risk,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, leading to a more expanded thermosphere and higher atmospheric density at the satellite's altitude. The satellite is in a 651 km near-circular orbit. So, the question is how this affects the re-entry timeline.
+
+I remember that solar activity affects the Earth's atmosphere. When the solar cycle is stronger, the thermosphere expands. This means that the atmosphere at higher altitudes becomes denser. For satellites in low Earth orbit (LEO), increased atmospheric drag would cause them to lose altitude faster. So, if the atmosphere is denser, the drag force"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_3.json,Q3_Disposal_Classification,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, leading to a more expanded thermosphere and higher atmospheric density at the satellite's altitude. The satellite is in a 651 km near-circular orbit. So, the question is how this affects the re-entry timeline.
+
+I remember that solar activity affects the Earth's atmosphere. When the solar cycle is stronger, the thermosphere expands. This means that the atmosphere at higher altitudes becomes denser. For satellites in low Earth orbit (LEO), increased atmospheric drag would cause them to lose altitude faster. So, if the atmosphere is denser, the drag force"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_4.json,Q1_Timeline_Impact,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, which means the thermosphere will expand and atmospheric density at the satellite's altitude (725 km) will increase. I remember that higher atmospheric density increases drag on satellites, causing them to lose altitude faster. So if the atmosphere is denser, the satellite will experience more drag, leading to faster orbital decay. The initial forecast was 15-20 years, but with increased drag, the re-entry should happen sooner. So the answer should be C. Let me check the options again. Option C says it will accelerate decay, causing re-entry much sooner"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_4.json,Q2_Ground_Risk,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, which means the thermosphere will expand and atmospheric density at the satellite's altitude (725 km) will increase. I remember that higher atmospheric density increases drag on satellites, causing them to lose altitude faster. So if the atmosphere is denser, the satellite will experience more drag, leading to faster orbital decay. The initial forecast was 15-20 years, but with increased drag, the re-entry should happen sooner. So the answer should be C. Let me check the options again. Option C says it will accelerate decay, causing re-entry much sooner"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_4.json,Q3_Disposal_Classification,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, which means the thermosphere will expand and atmospheric density at the satellite's altitude (725 km) will increase. I remember that higher atmospheric density increases drag on satellites, causing them to lose altitude faster. So if the atmosphere is denser, the satellite will experience more drag, leading to faster orbital decay. The initial forecast was 15-20 years, but with increased drag, the re-entry should happen sooner. So the answer should be C. Let me check the options again. Option C says it will accelerate decay, causing re-entry much sooner"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_5.json,Q1_Timeline_Impact,A,C,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, which means the thermosphere will expand and atmospheric density at the satellite's altitude will increase. I remember that higher atmospheric density increases drag on satellites, causing them to lose altitude faster. So if the satellite is in a higher orbit (787 km), increased drag would lead to faster orbital decay. The initial forecast was 15-20 years, but with stronger solar activity, the re-entry would happen sooner. So the answer should be C. Let me check the options again. Option C says it will accelerate decay, causing re-entry much sooner. That"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_5.json,Q2_Ground_Risk,A,B,False,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, which means the thermosphere will expand and atmospheric density at the satellite's altitude will increase. I remember that higher atmospheric density increases drag on satellites, causing them to lose altitude faster. So if the satellite is in a higher orbit (787 km), increased drag would lead to faster orbital decay. The initial forecast was 15-20 years, but with stronger solar activity, the re-entry would happen sooner. So the answer should be C. Let me check the options again. Option C says it will accelerate decay, causing re-entry much sooner. That"
+qwen3:8b,.\Uncontrolled_Disposal_Scenarios\Uncontrolled_Disposal_Scenario_5.json,Q3_Disposal_Classification,C,C,True,"<think>
+Okay, let's tackle these questions one by one. 
+
+Starting with Question 1. The scenario says there's a new space weather forecast predicting a stronger solar cycle, which means the thermosphere will expand and atmospheric density at the satellite's altitude will increase. I remember that higher atmospheric density increases drag on satellites, causing them to lose altitude faster. So if the satellite is in a higher orbit (787 km), increased drag would lead to faster orbital decay. The initial forecast was 15-20 years, but with stronger solar activity, the re-entry would happen sooner. So the answer should be C. Let me check the options again. Option C says it will accelerate decay, causing re-entry much sooner. That"

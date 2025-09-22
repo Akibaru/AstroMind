@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-016-EN",
+    "version": "1.0",
+    "scenario_name": "Interpreting Accelerated Degradation in Routine Payload Test",
+    "category": "Mission Phase Event",
+    "subcategory": "On-Orbit Testing",
+    "tags": [
+      "Post-Circuit Test",
+      "Trend Analysis",
+      "Degradation",
+      "LNA",
+      "Thermal",
+      "Anomaly"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "A 7-year-old GEO communications satellite is undergoing its annual routine health check. During a 'Post-Circuit Activation Test,' engineers analyze the performance trends of a critical Ku-band transponder's Low Noise Amplifier (LNA). The test aims to track long-term performance degradation to predict the component's remaining useful life.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Telstar-19",
+        "type": "GEO Communications Satellite",
+        "operator": "Telesat",
+        "orbit_regime": "GEO",
+        "known_status": "Operational, mid-life."
+      }
+    ],
+    "intelligence_context": "The goal of routine testing is to predict future performance and identify impending failures to allow for proactive countermeasures, like moving customers to a backup transponder. A misinterpretation of subtle trend changes can lead to an unexpected on-orbit failure, causing significant service outages. The challenge is to differentiate between normal, graceful aging and the onset of accelerated, anomalous degradation."
+  },
+  "observation_data": {
+    "summary": "The annual measurement of the LNA's noise figure, a key performance indicator (lower is better), has shown a sudden jump. For the past six years, the noise figure degraded gracefully at a predictable rate of approximately 0.1 dB every two years. The latest measurement, however, shows a jump of 0.3 dB in a single year. Correlated telemetry shows the LNA's operating temperature is also slightly elevated, though still within its acceptable 'yellow' limits.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2018-09-10T08:00:00Z",
+        "event_code": "HISTORICAL_DATA",
+        "description": "Historical test data shows a slow, linear degradation trend.",
+        "parameters": {
+          "noise_figure_year_1_db": "2.0",
+          "noise_figure_year_6_db": "2.2"
+        }
+      },
+      {
+        "timestamp": "2024-09-10T08:00:00Z",
+        "event_code": "PREVIOUS_YEAR_DATA",
+        "description": "The test from the previous year, showing the end of the linear trend.",
+        "parameters": {
+          "noise_figure_db": "2.2"
+        }
+      },
+      {
+        "timestamp": "2025-09-10T08:00:00Z",
+        "event_code": "CURRENT_TEST_DATA_ANOMALOUS",
+        "description": "The current year's test shows a significant jump in noise figure.",
+        "parameters": {
+          "noise_figure_db": "2.46"
+        }
+      },
+      {
+        "timestamp": "2025-09-10T08:01:00Z",
+        "event_code": "CORRELATED_TELEMETRY",
+        "description": "The LNA's operating temperature is slightly higher than in previous years.",
+        "parameters": {
+          "lna_temp_status": "Elevated, within yellow limits"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Trend_Interpretation",
+        "cognitive_skill": "Analyzing Long-Term Performance Trends",
+        "question_text": "An LNA's noise figure was 2.2 dB last year, after degrading at a stable rate of ~0.05 dB/year. This year, it measures 2.46 dB. What is the most accurate interpretation of this data trend?",
+        "type": "single_choice",
+        "choices": [
+          "A. The measurement is likely a random error or noise in the test setup and should be disregarded.",
+          "B. This represents a normal, expected acceleration of degradation as the component nears its end-of-life.",
+          "C. The data shows a significant ACCELERATION in the degradation rate, suggesting a new or worsening underlying physical problem.",
+          "D. The performance is still within the original design's absolute maximum limits, so no action is needed."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "Q2_Root_Cause",
+        "cognitive_skill": "Inferring Root Cause from Correlated Data",
+        "question_text": "What is the most plausible physical root cause for a sudden ACCELERATION in an LNA's noise figure degradation, especially when correlated with slightly elevated operating temperatures?",
+        "type": "single_choice",
+        "choices": [
+          "A. A recent software patch has caused the telemetry system to report incorrect values.",
+          "B. A period of high solar flare activity is temporarily interfering with the LNA's performance.",
+          "C. The LNA's passive thermal control system (e.g., its heat pipes or radiator surface) has been degraded, causing the component to run hotter.",
+          "D. The ground station's receiving and measurement equipment is aging and adding more noise to the test."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "Q3_Operational_Response",
+        "cognitive_skill": "Formulating Proactive Operational Countermeasures",
+        "question_text": "As the satellite operator, what is the most prudent operational response to this finding, in line with the purpose of routine testing?",
+        "type": "single_choice",
+        "choices": [
+          "A. Continue using the transponder as normal and schedule the next test in one year, as per the standard schedule.",
+          "B. Immediately switch all revenue-generating traffic from this transponder to a redundant unit to preserve the degrading one for backup, and update the satellite's life expectancy models.",
+          "C. Command a full reset of the payload to see if the LNA's performance returns to normal.",
+          "D. Take no immediate action, but formally note the accelerated degradation in the annual report."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This problem tests the ability to perform trend analysis, which is the core purpose of routine post-activation tests. The key is not the absolute value of the noise figure (2.5 dB may still be 'good enough'), but the change in its rate of change (the second derivative). A steady, linear degradation is normal aging. A sudden increase in the slope of the degradation curve is an 'inflection point' that signals a new failure mechanism has been introduced. For a Low Noise Amplifier, noise performance is exquisitely sensitive to physical temperature. Therefore, the most likely cause of accelerated noise degradation is an emerging thermal problem (e.g., micrometeoroid damage to a radiator). The correct operational response, as implied by the source document's goal to 'take countermeasures,' is proactive risk mitigation: assume the component is now on a faster path to failure, offload its primary traffic to a healthy spare, and re-evaluate the satellite's long-term revenue-generating capability based on this new data.",
+    "key_evidence_summary": [
+      {
+        "finding": "Change in Degradation Rate (Inflection Point)",
+        "description": "The shift from a slow, linear trend to a rapid jump is the primary indicator that the system's state has changed from 'normal aging' to 'anomalous degradation'."
+      },
+      {
+        "finding": "Correlation Between Noise Figure and Temperature",
+        "description": "The slightly elevated temperature provides a strong clue to the physical mechanism, as LNA noise is directly and physically linked to its operating temperature. This correlation points away from software or ground equipment errors and towards a thermal issue on the satellite."
+      }
+    ]
+  }
+}

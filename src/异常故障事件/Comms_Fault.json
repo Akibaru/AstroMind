@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-025-EN",
+    "version": "1.0",
+    "scenario_name": "Diagnosing a Master Frequency Oscillator Drift Fault",
+    "category": "Anomalous Fault Event",
+    "subcategory": "Communication System Fault",
+    "tags": ["Comms Fault", "TT&C", "Oscillator", "USO", "Frequency Drift", "GEO", "Fault Isolation"]
+  },
+  "scenario_definition": {
+    "background_summary": "An operational GEO communications satellite, which had been performing nominally for years, suddenly develops a critical communication problem. Ground controllers find they are unable to send commands (uplink failure), and the telemetry data being received (downlink) is completely corrupted and unusable. However, the satellite's main radio frequency (RF) carrier signal remains strong, creating a puzzling and urgent diagnostic challenge.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "SES-10",
+        "type": "GEO Communications Satellite",
+        "operator": "SES S.A.",
+        "orbit_regime": "GEO",
+        "known_status": "Operational, experiencing critical TT&C link failure."
+      }
+    ],
+    "intelligence_context": "This fault is particularly insidious because it affects both uplink and downlink capabilities, mimicking a catastrophic flight computer crash and threatening to turn the multi-hundred-million-dollar satellite into an uncontrollable 'zombie.' An incorrect diagnosis could lead to the premature abandonment of a recoverable satellite. The challenge is to identify a single-point failure in a common frequency reference component based on subtle radio frequency (RF) characteristics."
+  },
+  "observation_data": {
+    "summary": "Multiple attempts to command the satellite from the ground have failed. Simultaneously, the telemetry downlink has a bit error rate (BER) approaching 100%, rendering it useless for diagnostics. Despite this complete loss of data transfer, ground station spectrum analyzers show the satellite's primary S-band carrier signal is still present and at its expected power level. As a diagnostic measure, engineers perform a manual frequency sweep with the ground station transmitter. They discover that two-way communication (command and telemetry) is successfully re-established, but only when the ground station's uplink and downlink frequencies are both manually offset by +<freq_offset> kHz.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-10T10:00:00Z",
+        "event_code": "INITIAL_ANOMALY",
+        "description": "Command success rate drops to zero; Telemetry bit error rate (BER) spikes to ~100%.",
+        "parameters": { "symptom": "Loss of command and telemetry data links" }
+      },
+      {
+        "timestamp": "2025-09-10T10:01:00Z",
+        "event_code": "RF_ANALYSIS",
+        "description": "The unmodulated carrier signal from the satellite is still being received at nominal power.",
+        "parameters": { "carrier_signal_status": "Present and stable" }
+      },
+      {
+        "timestamp": "2025-09-10T11:00:00Z",
+        "event_code": "FAULT_TEST_ACTION",
+        "description": "Engineers manually adjust the ground station's transmit/receive frequencies to 'hunt' for the satellite.",
+        "parameters": { "test": "Manual frequency sweep performed" }
+      },
+      {
+        "timestamp": "2025-09-10T11:15:00Z",
+        "event_code": "FAULT_TEST_RESULT",
+        "description": "A stable, two-way communication link is re-established at a significant frequency offset.",
+        "parameters": { "result": "Two-way link restored at an offset of +<freq_offset> kHz" }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Root_Cause",
+        "cognitive_skill": "Isolating Failures in Common-Path Systems",
+        "question_text": "A satellite stops responding to commands, and its telemetry data becomes unusable. However, its main RF carrier signal remains strong and stable. What is the most likely single point of failure?",
+        "type": "single_choice",
+        "choices": [
+          "A. The satellite's main on-board flight computer has crashed, halting all processing.",
+          "B. The satellite's command receiver AND its telemetry transmitter have both failed simultaneously in an unlikely coincidence.",
+          "C. The satellite's master frequency reference oscillator (USO) has significantly drifted off its nominal frequency.",
+          "D. The satellite's main antennas have been physically damaged or severely mispointed."
+        ],
+        "ground_truth": ["C"]
+      },
+      {
+        "question_id": "Q2_Test_Interpretation",
+        "cognitive_skill": "Interpreting RF Diagnostic Procedures",
+        "question_text": "The ground team successfully re-establishes communication, but only after offsetting their ground station's frequency by +<freq_offset> kHz. What does this result definitively prove?",
+        "type": "single_choice",
+        "choices": [
+          "A. That the satellite's power amplifier is failing.",
+          "B. That the satellite is healthy and the ground station's equipment was faulty.",
+          "C. That the satellite's own internal frequency reference has drifted by that exact amount, and the ground station had to 'chase' it.",
+          "D. That a software bug was cleared by sending a command on a different frequency."
+        ],
+        "ground_truth": ["C"]
+      },
+      {
+        "question_id": "Q3_Operational_Impact",
+        "cognitive_skill": "Assessing Post-Recovery Operational Status",
+        "question_text": "Given that the link was restored but the satellite's oscillator continues to drift, what is the new operational status of the satellite?",
+        "type": "single_choice",
+        "choices": [
+          "A. The satellite is fully repaired, and the problem has been permanently resolved by the ground station adjustment.",
+          "B. The satellite is fundamentally unrecoverable and must be decommissioned at the earliest opportunity.",
+          "C. The satellite is recoverable but degraded; it will now require continuous, manual frequency adjustments from the ground for all future communications, increasing operational complexity and cost.",
+          "D. The satellite's flight software must be patched to correct the frequency drift in the hardware."
+        ],
+        "ground_truth": ["C"]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This is a classic RF communications fault that tests deep system knowledge. The key is that the carrier signal is still present. This immediately rules out a catastrophic power amplifier or antenna pointing failure. The fact that BOTH the uplink (commanding) and downlink (telemetry) data links failed simultaneously while the carrier remained, strongly points to a component common to both signal paths. The master frequency reference oscillator (USO or TCXO) is that component. Its frequency is the fundamental 'heartbeat' for the receiver's tuning and the transmitter's output frequency generation. If the USO drifts, the receiver is effectively 'listening' on the wrong frequency, and the transmitter is 'talking' on the wrong frequency. Ground station receivers are often wide enough to still detect the raw carrier wave, but the narrow-band demodulators that extract the data will fail, hence the massive bit error rate. The successful recovery via a ground-based frequency offset is definitive proof of this diagnosis. The operational impact is significant: the satellite is now 'drifty' and requires constant ground-based compensation, making operations more difficult and potentially limiting the types of communication it can support.",
+    "key_evidence_summary": [
+      {
+        "finding": "Simultaneous Uplink & Downlink DATA Failure",
+        "description": "A failure in two separate systems at the same instant is highly unlikely. This points to the failure of a single, shared component upstream of both."
+      },
+      {
+        "finding": "Stable Carrier Signal PRESENCE with DATA Absence",
+        "description": "This is the critical RF signature. It proves that the power and transmission hardware is working, but the frequency-dependent data modulation/demodulation process is broken. This isolates the fault to a frequency reference issue."
+      }
+    ]
+  }
+}

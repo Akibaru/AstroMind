@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-027-EN",
+    "version": "1.0",
+    "scenario_name": "CME-Induced 'Zombie' Satellite Failure",
+    "category": "Anomalous Fault Event",
+    "subcategory": "Environmentally Induced Fault",
+    "tags": [
+      "CME",
+      "Single Event Latch-up",
+      "SEL",
+      "Zombie Satellite",
+      "RF Interference",
+      "GEO"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Following the arrival of a severe Coronal Mass Ejection (CME) at Earth, a GEO communications satellite has ceased all communication with its ground controllers. However, spectrum monitoring shows the satellite's main communication payload remains powered on and is actively transmitting. This creates a dangerous and difficult-to-diagnose 'zombie' satellite scenario.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Galaxy-15R",
+        "type": "GEO Communications Satellite",
+        "operator": "Intelsat",
+        "orbit_regime": "GEO",
+        "known_status": "Lost commandability, payload stuck on."
+      }
+    ],
+    "intelligence_context": "This scenario, modeled on the real-world Galaxy 15 failure, is one of the most challenging space weather-induced faults. An analyst must differentiate it from a recoverable software crash or a simple power failure. The key is recognizing the 'stuck-on' state of the payload, which indicates a permanent hardware failure in the command chain, likely a Single Event Latch-up (SEL) caused by the CME's high-energy particles."
+  },
+  "observation_data": {
+    "summary": "Shortly after the onset of a major solar particle event (proton flux > 1000 pfu), all command attempts to the satellite failed. The telemetry link was also lost. However, ground-based RF spectrum monitoring confirms the satellite's Ku-band transponders are still active and broadcasting at full power. The satellite, no longer receiving station-keeping commands, has also begun to slowly drift eastward from its assigned orbital slot.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-11T02:00:00Z",
+        "event_code": "ENVIRONMENTAL_EVENT_ONSET",
+        "description": "A severe solar particle event from a CME begins impacting the GEO belt.",
+        "parameters": {
+          "proton_flux_level_pfu": "8592"
+        }
+      },
+      {
+        "timestamp": "2025-09-11T03:30:00Z",
+        "event_code": "COMMAND_LINK_LOST",
+        "description": "Satellite stops responding to all uplink commands from the ground.",
+        "parameters": {
+          "status": "Loss of Command (Uplink Failure)"
+        }
+      },
+      {
+        "timestamp": "2025-09-11T03:30:00Z",
+        "event_code": "TELEMETRY_LINK_LOST",
+        "description": "Satellite stops sending valid health and status telemetry.",
+        "parameters": {
+          "status": "Loss of Telemetry (Downlink Data Failure)"
+        }
+      },
+      {
+        "timestamp": "2025-09-11T03:31:00Z",
+        "event_code": "PAYLOAD_RF_STATUS_CONFIRMED",
+        "description": "Ground RF monitoring confirms the payload is still actively transmitting.",
+        "parameters": {
+          "status": "Payload transmitters are stuck ON at full power"
+        }
+      },
+      {
+        "timestamp": "2025-09-12T00:00:00Z",
+        "event_code": "ORBITAL_STATE_CHANGE",
+        "description": "The satellite begins to slowly drift from its assigned orbital slot due to lack of station-keeping.",
+        "parameters": {
+          "status": "Uncontrolled orbital drift initiated"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Fault_Diagnosis",
+        "cognitive_skill": "Diagnosing Specific Space Weather Effects",
+        "question_text": "After being hit by a major CME, a GEO satellite stops responding to commands and sending telemetry, but its payload transponders are observed to be 'stuck on' and transmitting continuously. What is the most likely root cause?",
+        "type": "single_choice",
+        "choices": [
+          "A. A total satellite power system failure, causing all systems to shut down.",
+          "B. A recoverable crash of the main flight software, which should trigger an automatic reboot.",
+          "C. A permanent, destructive hardware failure in the command decoder unit, likely a Single Event Latch-up (SEL).",
+          "D. A temporary outage of the primary ground control station due to the CME."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "Q2_Satellite_Classification",
+        "cognitive_skill": "Classifying Anomalous Satellite States",
+        "question_text": "What is the common industry term for a satellite that is uncommandable but has its payload transmitters 'stuck on', causing it to drift through orbit while still broadcasting?",
+        "type": "single_choice",
+        "choices": [
+          "A. A sleeping satellite.",
+          "B. A zombie satellite.",
+          "C. A safe-mode satellite.",
+          "D. A decommissioned satellite."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q3_Primary_Threat",
+        "cognitive_skill": "Assessing RF Interference Risks",
+        "question_text": "What is the most significant and immediate threat this 'zombie' satellite poses to other operational GEO satellites?",
+        "type": "single_choice",
+        "choices": [
+          "A. It will likely explode due to overheating and create a massive cloud of dangerous debris.",
+          "B. Its uncontrolled orbit will rapidly decay, causing it to re-enter the atmosphere within a few weeks.",
+          "C. Its active, high-power transmitters will cause harmful radio frequency (RF) interference to adjacent satellites as it drifts past their orbital slots.",
+          "D. Its solar panels will absorb too much solar power and overload the electrical system."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This is a classic 'zombie satellite' failure, directly analogous to the Galaxy 15 event cited in the source document. The root cause is a Single Event Latch-up (SEL), a destructive, non-recoverable hardware event where a high-energy particle from a CME creates a low-impedance path (a short-circuit) in a microchip, effectively frying it. If this happens in the command decoder, the 'ears' of the satellite are permanently disabled, and it can never receive a command again. The flight computer, no longer receiving new instructions, remains stuck in its last valid state, which was 'payload on.' This is fundamentally different from a software crash, which would likely trigger a watchdog timer and a reboot into a safe 'payload off' mode. The primary threat from a zombie satellite is not collision (space is vast), but RF interference. As its powerful transmitters drift across the GEO arc, they can broadcast over the frequencies of neighboring satellites, disrupting TV, data, and communication services for millions of people.",
+    "key_evidence_summary": [
+      {
+        "finding": "'Stuck-On' Payload Transmitter",
+        "description": "This is the key discriminator. A dead satellite has no power. A satellite in safe mode would have turned its main payload off. A 'stuck-on' state points directly to a failure in the command and control chain."
+      },
+      {
+        "finding": "Coincidence with Major CME Event",
+        "description": "The timing of the failure, immediately following the arrival of a severe solar particle event, provides a strong causal link and points to a radiation-induced hardware failure like an SEL."
+      }
+    ]
+  }
+}

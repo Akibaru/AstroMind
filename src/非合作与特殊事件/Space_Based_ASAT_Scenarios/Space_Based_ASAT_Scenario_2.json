@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-034-EN",
+    "version": "1.0",
+    "scenario_name": "Non-Destructive Test of a Space-Based ASAT Projectile",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Kinetic Anti-satellite Operations",
+    "tags": [
+      "ASAT",
+      "Space-Based Projectile",
+      "Co-orbital",
+      "Weapon Test",
+      "RPO",
+      "Kinetic Kill"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "A known 'inspector' satellite (Actor A), previously observed performing close approaches to other satellites, conducts a new, highly suspicious maneuver. It ejects a small, high-velocity object (Object B) that appears to be an inert projectile. This behavior is inconsistent with a typical satellite deployment and strongly suggests a non-destructive test of a space-based, co-orbital anti-satellite (ASAT) weapon system.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Kosmos-2543",
+        "type": "Suspected ASAT Weapon Bus",
+        "operator": "Russian Aerospace Forces",
+        "orbit_regime": "LEO",
+        "known_status": "Operational, performing special maneuvers."
+      },
+      {
+        "actor_id": "Object-B",
+        "name": "Object-K (Projectile)",
+        "type": "Suspected Kinetic Projectile",
+        "operator": "Russian Aerospace Forces",
+        "orbit_regime": "LEO",
+        "known_status": "Inert, non-maneuvering."
+      }
+    ],
+    "intelligence_context": "This type of event is designed to be ambiguous. It could be argued by the operator that it was a benign deployment of a passive sensor. However, the dynamics of the separation are far more energetic than a standard deployment. A correct interpretation is critical to understanding a rival's development of advanced, in-space weaponry without having to wait for an overtly destructive, debris-creating test."
+  },
+  "observation_data": {
+    "summary": "Following a small targeting maneuver, Actor A ejected a small object (Object B) at a very high relative velocity of 287 m/s. Orbital analysis confirms Object B is inert and non-maneuvering, with no RF emissions detected. The ejection was not aimed at any specific satellite and was clearly a test of the ejection mechanism. Actor A subsequently performed another maneuver to distance itself from the new orbit of Object B.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-10T10:00:00Z",
+        "event_code": "AIMING_MANEUVER",
+        "description": "Actor A performs a small propulsive burn to achieve a specific orientation and velocity vector.",
+        "parameters": {
+          "actor": "Actor A"
+        }
+      },
+      {
+        "timestamp": "2025-09-10T10:05:00Z",
+        "event_code": "PROJECTILE_EJECTION",
+        "description": "Actor A ejects Object B at a very high relative velocity.",
+        "parameters": {
+          "parent": "Actor A",
+          "ejected_object": "Object B",
+          "separation_velocity_mps": "287"
+        }
+      },
+      {
+        "timestamp": "2025-09-10T10:10:00Z",
+        "event_code": "PROJECTILE_STATUS_CONFIRMED",
+        "description": "Object B is confirmed to be a passive, inert object.",
+        "parameters": {
+          "status": "Inert, non-maneuvering, no RF emissions"
+        }
+      },
+      {
+        "timestamp": "2025-09-10T11:00:00Z",
+        "event_code": "POST_TEST_MANEUVER",
+        "description": "Actor A maneuvers to a new orbit, separating itself from the projectile's trajectory.",
+        "parameters": {
+          "actor": "Actor A"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Event_Classification",
+        "cognitive_skill": "Differentiating Deployment vs. Weapon Test",
+        "question_text": "A known inspector satellite maneuvers, 'ejects' a small, inert object at a very high relative velocity of 287 m/s, and then maneuvers away. The object does not hit any target. What is the most likely classification of this event sequence?",
+        "type": "single_choice",
+        "choices": [
+          "A. The routine and benign deployment of a passive scientific sub-satellite.",
+          "B. A non-destructive test of a space-based kinetic ASAT weapon system.",
+          "C. An emergency jettison of a malfunctioning component to save the main satellite.",
+          "D. An accidental structural failure where a piece of the satellite broke off with high energy."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q2_Key_Evidence",
+        "cognitive_skill": "Interpreting Kinematic Data for Intent",
+        "question_text": "What is the single most critical piece of evidence suggesting the ejected object is a mock projectile rather than a normally deployed satellite?",
+        "type": "single_choice",
+        "choices": [
+          "A. The small physical size of the ejected object.",
+          "B. The extremely high separation velocity, which is characteristic of being 'fired' or 'launched' from a weapon, not 'deployed' with a simple spring.",
+          "C. The fact that the parent satellite maneuvered away from the object after the event.",
+          "D. The fact that the event occurred in Low Earth Orbit (LEO)."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q3_Initial_Maneuver_Purpose",
+        "cognitive_skill": "Inferring Tactical Purpose of Maneuvers",
+        "question_text": "What was the most probable military purpose of the small orbital maneuver performed by the parent satellite (Actor A) just BEFORE the high-velocity ejection event?",
+        "type": "single_choice",
+        "choices": [
+          "A. To perform a routine, scheduled station-keeping adjustment for its own orbit.",
+          "B. To quickly dodge a predicted collision with a small piece of space debris.",
+          "C. To precisely aim the 'weapon bus' along the desired trajectory before 'firing' the test projectile.",
+          "D. To re-orient its solar panels towards the sun to maximize power before the test."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This scenario is modeled directly on the observed behavior of Russia's Kosmos-2543 satellite, as cited in the source document. While a benign interpretation is deliberately left possible, the totality of the evidence points to a military weapons test. The key discriminator is the high separation velocity. Satellites are typically 'deployed' using spring mechanisms at very low velocities (often less than 2 m/s) to ensure a safe and gentle separation. An object separating at tens or hundreds of meters per second has been actively 'fired' or 'launched' by a much more energetic mechanism, consistent with a projectile. The sequence of events—'aim' (maneuver), 'fire' (eject), 'reposition' (maneuver away)—is a classic military testing profile. The fact that the projectile is inert and deliberately hits nothing makes this a 'non-destructive' test. This allows a nation to develop and prove a kinetic ASAT capability, testing the launch and targeting sequence, without creating an international incident and a massive debris field that would result from a destructive test.",
+    "key_evidence_summary": [
+      {
+        "finding": "High-Velocity Ejection",
+        "description": "The separation velocity is kinematically inconsistent with a standard satellite deployment mechanism but is fully consistent with the launch of a projectile from a parent body. This is the strongest piece of evidence."
+      },
+      {
+        "finding": "'Aim-Fire-Reposition' Maneuver Sequence",
+        "description": "The sequence of maneuvers performed by the parent satellite is not random but follows a logical pattern identical to a terrestrial weapons test: orient the weapon, conduct the test, then move to a safe follow-on position."
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-023-EN",
+    "version": "1.0",
+    "scenario_name": "Diagnosing an Intermittent Propulsion System Fault",
+    "category": "Anomalous Fault Event",
+    "subcategory": "Propulsion System Fault",
+    "tags": [
+      "Propulsion",
+      "Anomaly",
+      "Thruster",
+      "Station-Keeping",
+      "Hydrazine",
+      "Fault Diagnosis"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "During a routine, planned East-West station-keeping maneuver, a 10-year-old GEO communications satellite experiences a significant propulsion anomaly. The burn is automatically aborted by the on-board flight computer due to off-nominal performance, leaving the satellite in an incorrect, off-nominal orbit and with a slight, uncommanded rotation. Engineers must now perform a difficult root cause analysis to determine the nature of the thruster fault.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Galaxy-18",
+        "type": "GEO Communications Satellite",
+        "operator": "Intelsat",
+        "orbit_regime": "GEO",
+        "known_status": "Mid-life, experiencing propulsion anomaly."
+      }
+    ],
+    "intelligence_context": "A reliable propulsion system is absolutely essential for a GEO satellite to maintain its valuable orbital slot and generate revenue. This type of intermittent, 'sputtering' fault is particularly challenging to diagnose from the ground. A misdiagnosis could lead to a failed recovery attempt (e.g., re-attempting a burn that could damage the satellite further) or the unnecessary early retirement of the satellite. The challenge is to identify a subtle thermal or plumbing issue from the dynamic performance of the thruster during the failed burn."
+  },
+  "observation_data": {
+    "summary": "The planned 60-second station-keeping burn was initiated using Thruster 3B. Ground teams immediately observed that the acceleration profile was unstable, indicating fluctuating thrust levels. The flight computer correctly detected this anomaly and aborted the burn after just 25 seconds. The incomplete burn imparted only a fraction of the intended delta-v and also induced a small, anomalous body rotation. A review of the high-frequency telemetry shows wildly fluctuating chamber pressure and temperature on Thruster 3B during the 25-second burn, but all propulsion system telemetry returned to a normal, quiescent state after the abort command.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-14T02:00:00Z",
+        "event_code": "MANEUVER_START",
+        "description": "The planned 60-second station-keeping burn is initiated.",
+        "parameters": {
+          "planned_burn_duration_sec": 60
+        }
+      },
+      {
+        "timestamp": "2025-09-14T02:00:25Z",
+        "event_code": "MANEUVER_ABORTED",
+        "description": "On-board computer aborts the burn due to unstable performance.",
+        "parameters": {
+          "observation": "Fluctuating thrust levels detected via accelerometers",
+          "actual_burn_duration_sec": 25
+        }
+      },
+      {
+        "timestamp": "2025-09-14T02:10:00Z",
+        "event_code": "POST_MANEUVER_STATE_ASSESSED",
+        "description": "The satellite is in a stable but incorrect orbit with a slight rotation.",
+        "parameters": {
+          "delta_v_achieved_percent": "27",
+          "anomalous_rotation_rate_dps": "0.06"
+        }
+      },
+      {
+        "timestamp": "2025-09-14T02:10:00Z",
+        "event_code": "FAULT_TELEMETRY_REVIEWED",
+        "description": "Detailed telemetry from the burn is analyzed.",
+        "parameters": {
+          "component": "Thruster 3B",
+          "data": "Fluctuating chamber pressure and temperature during burn"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Root_Cause_Hypothesis",
+        "cognitive_skill": "Diagnosing Dynamic System Failures",
+        "question_text": "A station-keeping burn aborts due to 'sputtering' (unstable, fluctuating thrust), leaving the satellite with only 27% of its intended delta-v and a slight spin of 0.06 deg/sec. What is the most likely root cause?",
+        "type_choice": "single_choice",
+        "choices": [
+          "A. A bug in the flight software that sent an incorrect burn duration command of 25 seconds.",
+          "B. A catastrophic structural failure of the thruster nozzle, causing it to break off during the burn.",
+          "C. A propellant flow restriction issue to the thruster, such as a partial line blockage, a stuck valve, or a frozen propellant plug.",
+          "D. The satellite's primary star tracker failed mid-burn, providing bad attitude information to the flight computer and triggering an abort."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "Q2_Diagnostic_Data",
+        "cognitive_skill": "Identifying Critical Diagnostic Telemetry",
+        "question_text": "Which specific piece of historical telemetry would be the most critical for diagnosing a 'frozen propellant line' as the specific cause of the propellant flow issue?",
+        "type_choice": "single_choice",
+        "choices": [
+          "A. The voltage level of the satellite's main power bus over the last 24 hours.",
+          "B. The pre-burn temperature readings from the heaters and sensors on the specific propellant lines leading to Thruster 3B.",
+          "C. The full data log from the ground station's command uplink system for the past week.",
+          "D. The bit error rate of the satellite's primary telemetry downlink during the maneuver."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q3_Mission_Impact",
+        "cognitive_skill": "Assessing Long-Term Mission Impact of Subsystem Failure",
+        "question_text": "What is the most significant long-term impact of this type of recurring, intermittent propulsion fault for a GEO communications satellite?",
+        "type_choice": "single_choice",
+        "choices": [
+          "A. It will cause the satellite's primary communication antennas to go permanently and severely out of focus.",
+          "B. The satellite may be unable to reliably perform future station-keeping maneuvers, leading to an inability to hold its valuable orbital slot and a premature end to its revenue-generating mission.",
+          "C. It will cause the onboard flight computer to require a hard reboot after every future maneuver attempt, delaying operations.",
+          "D. It will have no long-term impact, as the incomplete burn can just be re-attempted with a different thruster until it works."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This is a classic propulsion system diagnostic problem. The key signature is the 'sputtering' or fluctuating performance, which is visible in both the unstable acceleration and the fluctuating chamber pressure telemetry. A software error would likely result in a clean but simply wrong-duration burn. A catastrophic structural failure would look very different and likely result in a total loss of control. The sputtering points directly to an inconsistent flow of propellant to the combustion chamber. This can be caused by several things, but a common culprit on aging satellites with potentially degraded thermal blankets or heaters is the formation of a frozen plug of hydrazine propellant in a line. When the valve opens, the flow is initially blocked or restricted, causing the sputter. The uneven thrust from this sputtering would also impart an off-axis torque, explaining the final induced spin. The critical diagnostic data is therefore the temperature of the line *before* the burn; if it was below its minimum required temperature, that is a 'smoking gun' for a thermal-induced propellant flow problem. The operational impact of an unreliable thruster is severe, as the satellite's ability to stay on station—the very source of its economic value—is now fundamentally compromised.",
+    "key_evidence_summary": [
+      {
+        "finding": "Fluctuating Thrust ('Sputtering') Signature",
+        "description": "The unstable performance, confirmed by both external observation (acceleration) and internal telemetry (chamber pressure), is the classic sign of an inconsistent propellant flow, not a clean software error or a simple break."
+      },
+      {
+        "finding": "Incomplete Maneuver with Induced Spin",
+        "description": "The fact that the aborted burn also resulted in a slight tumble is a key indicator. It confirms the thrust was not only unstable in magnitude but also likely in its vector, which is consistent with an uneven combustion process from a poor fuel mixture."
+      }
+    ]
+  }
+}

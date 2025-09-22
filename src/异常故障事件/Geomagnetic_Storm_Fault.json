@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-026-EN",
+    "version": "1.0",
+    "scenario_name": "Geomagnetic Storm Induced Momentum Wheel Failure",
+    "category": "Anomalous Fault Event",
+    "subcategory": "Environmentally Induced Fault",
+    "tags": ["Geomagnetic Storm", "Electrostatic Discharge", "ESD", "ACS Fault", "Momentum Wheel", "GEO"]
+  },
+  "scenario_definition": {
+    "background_summary": "An aging 20-year-old GEO communications satellite, operating long past its 15-year design life, suddenly loses attitude control and enters an uncontrolled spin. This event occurs at the exact peak of a severe, well-documented G4-class geomagnetic storm, creating a diagnostic challenge to determine if the storm was the direct root cause or merely a coincidence with an age-related component failure.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Anik-E2R",
+        "type": "Aging GEO Communications Satellite",
+        "operator": "Telesat Canada",
+        "orbit_regime": "GEO",
+        "known_status": "Operational, well past design life, experiencing ACS failure."
+      }
+    ],
+    "intelligence_context": "Distinguishing between a random age-related component failure and a specific environmentally-induced failure is critical for understanding fleet-wide vulnerabilities. If the storm is the confirmed cause, other similar (especially older) satellites in the fleet could be at immediate risk and may require preventative measures. An analyst might be tempted to attribute the failure solely to the satellite's advanced age, overlooking the critical environmental trigger."
+  },
+  "observation_data": {
+    "summary": "Coincident with the peak intensity of a G<storm_level>-class geomagnetic storm, the satellite's yaw-axis Momentum Wheel Assembly (MWA) experienced a critical failure. This immediately caused the satellite to lose yaw control and enter a rapid, unrecoverable flat spin. The final telemetry packets received just before total loss of the communications link (due to mispointing) confirmed multiple, unrecoverable error flags originating from the MWA's control electronics. All other satellite subsystems (power, thermal, etc.) were reporting nominal status in that final data frame.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-10T14:00:00Z",
+        "event_code": "ENVIRONMENTAL_EVENT_PEAK",
+        "description": "NOAA Space Weather Prediction Center reports the peak of a G<storm_level> Geomagnetic Storm.",
+        "parameters": { "kp_index": "8" }
+      },
+      {
+        "timestamp": "2025-09-10T14:01:00Z",
+        "event_code": "SATELLITE_ANOMALY_DETECTED",
+        "description": "Satellite begins a rapid, uncontrolled spin around its yaw axis.",
+        "parameters": { "symptom": "Uncontrolled spin detected" }
+      },
+      {
+        "timestamp": "2025-09-10T14:02:00Z",
+        "event_code": "FINAL_TELEMETRY_RECEIVED",
+        "description": "The last valid telemetry frame is received before link loss.",
+        "parameters": {
+          "failed_component": "Yaw Momentum Wheel Assembly (MWA) Control Electronics",
+          "status": "Multiple critical, unrecoverable error flags"
+        }
+      },
+      {
+        "timestamp": "2025-09-10T14:02:00Z",
+        "event_code": "CORRELATION_ANALYSIS",
+        "description": "The satellite anomaly onset was perfectly coincident with the storm's peak.",
+        "parameters": { "timing": "Coincident" }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Root_Cause_Analysis",
+        "cognitive_skill": "Differentiating Coincidence from Causation",
+        "question_text": "An aging satellite's momentum wheel electronics fail, causing a catastrophic spin. The failure occurs at the exact moment a severe G<storm_level> geomagnetic storm is peaking. What is the most likely primary cause of this failure?",
+        "type": "single_choice",
+        "choices": [
+          "A. A simple, age-related wear-out failure of the 20-year-old electronics that just happened to coincide with the storm.",
+          "B. An internal electrostatic discharge (ESD) event, induced by the severe geomagnetic storm, which lethally damaged the sensitive control electronics.",
+          "C. The main flight software crashed due to a single-event upset (SEU) caused by a high-energy particle from the storm, corrupting its memory.",
+          "D. The ground station sent an incorrect command to the satellite due to atmospheric interference from the storm affecting the uplink."
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "Q2_Component_Function",
+        "cognitive_skill": "Identifying Subsystem Component Functions",
+        "question_text": "What is the primary function of the Momentum Wheel Assembly (MWA) Control Electronics that failed in this scenario?",
+        "type": "single_choice",
+        "choices": [
+          "A. To physically generate electrical power for the satellite from its spin.",
+          "B. To precisely manage the speed and torque of the momentum wheel to maintain the satellite's attitude stability.",
+          "C. To provide the master reference frequency for the satellite's entire communication system payload.",
+          "D. To measure the satellite's precise position in orbit using GPS signals."
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "Q3_Age_Factor",
+        "cognitive_skill": "Assessing Compounding Risk Factors",
+        "question_text": "In this context, how did the satellite's advanced age (20+ years) most likely contribute to this environmentally-induced failure?",
+        "type": "single_choice",
+        "choices": [
+          "A. The satellite's age had no bearing on the failure; a brand new satellite would have failed in exactly the same way.",
+          "B. The satellite's orbit had decayed significantly over 20 years, bringing it closer to the most intense effects of the storm.",
+          "C. The satellite was built to older electronic shielding and component standards, and long-term degradation of its thermal blankets and coatings, making it more vulnerable to the electrostatic discharge event.",
+          "D. The satellite's software was too outdated to have a 'safe mode' to respond to the storm."
+        ],
+        "ground_truth": ["C"]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This is a classic environmental failure scenario modeled directly on the real-world Anik-E1 and E2 failures.  While age is a significant contributing factor, the direct root cause is the environmental event. The perfect timing is the key piece of evidence that moves the diagnosis from 'coincidence' to 'causation.' Severe geomagnetic storms energize particles in the magnetosphere, leading to a phenomenon called 'deep dielectric charging' on GEO satellites. When this charge builds up to a sufficient potential, it can arc and discharge internally (an ESD event), creating a voltage spike that is lethal to sensitive electronics. Momentum wheel control units are a historically known vulnerability.  An expert analyst would recognize this historical pattern and correctly identify the storm as the trigger for the failure. The satellite's age is a critical compounding factor because older designs had less robust ESD protection, and the degradation of materials like thermal blankets over 20 years could have exposed the electronics to a greater charging risk than when they were new.",
+    "key_evidence_summary": [
+      {
+        "finding": "Perfect Coincidence of Failure and Storm Peak",
+        "description": "The simultaneous timing of a specific hardware failure with a known environmental event that is physically capable of causing that exact failure is the strongest possible evidence of a causal link."
+      },
+      {
+        "finding": "Known Vulnerability of Component",
+        "description": "The failure occurred in a subsystem (momentum wheel electronics) with a documented history of vulnerability to electrostatic discharge events caused by geomagnetic storms, as seen in the Anik-E failures. "
+      }
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-010-EN",
+    "version": "1.0",
+    "scenario_name": "Distinguishing Momentum Dump from Station-Keeping",
+    "category": "Attitude Adjustment Event",
+    "subcategory": "Momentum Management",
+    "tags": [
+      "Momentum Dump",
+      "Reaction Wheels",
+      "Station-Keeping",
+      "GEO",
+      "Thrusters",
+      "Ambiguous Intent"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "A large geosynchronous (GEO) communications satellite, which requires exceptionally high pointing stability for its mission, is observed undergoing a minor disturbance. The event involves both a tiny, anomalous orbital perturbation and a transient attitude wobble. This ambiguity creates a challenge in distinguishing between a routine orbital station-keeping (SK) correction and an attitude control system (ACS) maintenance procedure.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "ComSat-Prime-2",
+        "type": "GEO Communications Satellite",
+        "operator": "IntelliSat Corp.",
+        "orbit_regime": "GEO",
+        "known_status": "Operational, expected to be highly stable."
+      }
+    ],
+    "intelligence_context": "While GEO satellites regularly perform station-keeping burns to correct orbital drift [cite: 6], they also must periodically manage the momentum accumulated in their internal reaction wheels to prevent saturation[cite: 63]. Misinterpreting a momentum dump as a station-keeping maneuver can lead to incorrect predictions of the satellite's future orbital position. The challenge is to differentiate these events based on their very subtle signatures."
+  },
+  "observation_data": {
+    "summary": "The satellite experienced a brief attitude disturbance lasting for about a minute, after which its pointing returned to nominal stability. Concurrently, highly sensitive orbital tracking detected a minuscule but definite delta-v. The magnitude of this delta-v is approximately an order of magnitude smaller than what is typically associated with this satellite's known station-keeping thruster firings.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-17T01:00:00Z",
+        "event_code": "PRE_EVENT_STATE",
+        "description": "Satellite is in a highly stable, mission-normal state.",
+        "parameters": {
+          "attitude_stability_deg": "0.001",
+          "orbital_drift_deg_day": "Nominal"
+        }
+      },
+      {
+        "timestamp": "2025-09-17T01:05:00Z",
+        "event_code": "DISTURBANCE_DETECTED",
+        "description": "A brief, transient attitude wobble is observed.",
+        "parameters": {
+          "attitude_wobble_deg": "0.028",
+          "duration_sec": "22"
+        }
+      },
+      {
+        "timestamp": "2025-09-17T01:15:00Z",
+        "event_code": "ORBITAL_PERTURBATION_DETECTED",
+        "description": "A very small change in the satellite's velocity is confirmed after data processing.",
+        "parameters": {
+          "delta_v_detected_mps": "0.0141"
+        }
+      },
+      {
+        "timestamp": "2025-09-17T01:30:00Z",
+        "event_code": "POST_EVENT_STATE",
+        "description": "Attitude stability is restored.",
+        "parameters": {
+          "attitude_stability_deg": "0.001"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Event_Classification",
+        "cognitive_skill": "Interpreting Ambiguous Thrust Signatures",
+        "question_text": "A GEO satellite exhibits a brief attitude wobble and a simultaneous, very small delta-v of 0.0141 m/s. This delta-v is noted to be ~10 times smaller than the satellite's typical station-keeping burns. What is the most likely classification of this event?",
+        "type": "single_choice",
+        "choices": [
+          "A. A standard East-West station-keeping maneuver.",
+          "B. An emergency collision avoidance maneuver with a piece of debris.",
+          "C. A thruster-based momentum management (wheel desaturation) maneuver.",
+          "D. A malfunction in the thermal control system causing outgassing."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "Q2_Primary_Indicator",
+        "cognitive_skill": "Evaluating Maneuver Efficiency",
+        "question_text": "What is the strongest piece of evidence that this event was for momentum management rather than a planned orbital station-keeping maneuver?",
+        "type": "single_choice",
+        "choices": [
+          "A. The event happened while the satellite was in Earth's shadow.",
+          "B. The extreme inefficiency and low magnitude of the observed delta-v for achieving any meaningful orbital correction.",
+          "C. The fact that the satellite is a modern communications satellite.",
+          "D. The accompanying attitude wobble, which is undesirable during a primary station-keeping burn."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q3_Actuator_Identification",
+        "cognitive_skill": "Deducing Actuator Type from Observables",
+        "question_text": "Given that a small but non-zero delta-v was definitively detected, what type of actuator was most likely used for this momentum management task?",
+        "type": "single_choice",
+        "choices": [
+          "A. Magnetic torquers.",
+          "B. Internal reaction wheels.",
+          "C. Propulsive thrusters.",
+          "D. A Control Moment Gyroscope (CMG)."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "The key to solving this problem is understanding maneuver efficiency. A planned station-keeping burn is designed to impart a delta-v as efficiently as possible in a specific direction. The observed delta-v in this scenario is so small that it is practically useless for orbital correction, making it an extremely inefficient station-keeping burn. However, thruster-based momentum dumps are designed to create a net TORQUE to desaturate reaction wheels, not a translational force. The small, 'wasteful' delta-v is an unavoidable side effect of imperfectly paired thruster firings[cite: 63, 65]. The concurrent attitude wobble is also a signature of thrusters firing to impart a torque. Therefore, the combination of an 'inefficient' delta-v and an attitude disturbance strongly points to a thruster-based momentum dump. Magnetic torquers would be used for the same purpose but would produce zero delta-v[cite: 64].",
+    "key_evidence_summary": [
+      {
+        "finding": "Anomalously Small & Inefficient Delta-V",
+        "description": "The change in velocity is too small to be a primary station-keeping maneuver, suggesting it is a secondary artifact of an action whose primary purpose was not orbital change."
+      },
+      {
+        "finding": "Concurrent Attitude Disturbance",
+        "description": "The wobble is a direct indicator of an external torque being applied to the spacecraft body, which is the exact goal of a momentum dump."
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-008-EN",
+    "version": "1.0",
+    "scenario_name": "Interpreting Orbital Period-Matched Rotation",
+    "category": "Attitude Adjustment Event",
+    "subcategory": "Inertial Pointing",
+    "tags": [
+      "Attitude Control",
+      "Inertial Pointing",
+      "Tumbling",
+      "LEO",
+      "Calibration"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "A newly launched technology demonstration satellite in a Low Earth Orbit (LEO) is observed to be rotating. The nature of this rotation needs to be characterized to determine if the satellite is healthy and under control, or if it has suffered a critical attitude control system (ACS) failure.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "TechSat-3",
+        "type": "Technology Demonstration Satellite",
+        "operator": "University Research Lab",
+        "orbit_regime": "LEO",
+        "known_status": "Newly launched, limited telemetry."
+      }
+    ],
+    "intelligence_context": "Uncontrolled tumbles can indicate a mission failure and pose a long-term debris risk. However, certain planned pointing modes can appear as a tumble to ground-based observers. The key to differentiation is a precise analysis of the rotation's period and its correlation with the satellite's orbital period."
+  },
+  "observation_data": {
+    "summary": "Photometric light curve and radar cross-section data show that Actor-A is rotating about one of its principal axes with a highly stable period. This rotation period is observed to be nearly identical to the satellite's orbital period, which was precisely calculated from tracking data. The satellite is only transmitting a basic 'safe mode' beacon, providing no detailed attitude telemetry.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-08T14:00:00Z",
+        "event_code": "ORBIT_DETERMINATION",
+        "description": "The satellite's mean orbital period is accurately determined from ground-based tracking.",
+        "parameters": {
+          "orbital_period_min": "99.85"
+        }
+      },
+      {
+        "timestamp": "2025-09-08T14:30:00Z",
+        "event_code": "ROTATION_ANALYSIS",
+        "description": "Analysis of the satellite's brightness variation over time reveals a stable, periodic rotation.",
+        "parameters": {
+          "rotation_period_min": "99.81"
+        }
+      },
+      {
+        "timestamp": "2025-09-08T15:00:00Z",
+        "event_code": "TELEMETRY_STATUS",
+        "description": "The satellite is not broadcasting standard health and status telemetry, only a simple beacon.",
+        "parameters": {
+          "status": "Safe mode beacon only"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Rotation_Interpretation",
+        "cognitive_skill": "Differentiating Controlled vs. Uncontrolled Attitude States",
+        "question_text": "A LEO satellite with an orbital period of 99.85 minutes is observed to have a stable body rotation with a period of 99.81 minutes, which is almost identical. What is the most likely cause of this observed rotation?",
+        "type": "single_choice",
+        "choices": [
+          "A. An uncontrolled, post-launch tumble due to a critical attitude control system failure.",
+          "B. The satellite is performing a standard 'Earth-pointing' maneuver.",
+          "C. The satellite is in a stable 'Inertial Pointing' mode, likely for sensor calibration or astronomical observation.",
+          "D. The rotation is being induced by atmospheric drag in a low-altitude orbit."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "The crucial piece of evidence is the near-perfect match between the satellite's rotation period and its orbital period. This is the classic signature of a satellite maintaining an inertially-fixed pointing direction. As the satellite orbits the Earth, it must rotate exactly once per orbit relative to its own ground track to keep an instrument pointed at a distant, fixed celestial object (e.g., a star). An uncontrolled tumble would not be stable or synchronized with the orbit. A stable Earth-pointing satellite would not rotate relative to its own body axes. This behavior is intentional and characteristic of modes used for astronomical science or calibrating sensors against a known celestial source.",
+    "key_evidence_summary": [
+      {
+        "finding": "Period Match (Rotation ≈ Orbit)",
+        "description": "The synchronization of the rotation and orbital periods is the definitive characteristic of an inertially pointing object in orbit. This is not a coincidence but a requirement of the pointing mode."
+      },
+      {
+        "finding": "Rotation Stability",
+        "description": "The observation that the rotation is stable over time is inconsistent with a chaotic or decaying tumble, further supporting the conclusion that this is a controlled, intentional state."
+      }
+    ]
+  }
+}

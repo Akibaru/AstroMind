@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-CD-001_VAR_4",
+    "version": "1.0",
+    "scenario_name": "Counter-Intuitive Constellation Phasing Maneuver",
+    "category": "Orbital Maneuver Event",
+    "subcategory": "Constellation Deployment/Phasing",
+    "tags": [
+      "LEO",
+      "Constellation",
+      "Phasing",
+      "Orbital Mechanics"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "A batch of satellites for a large LEO constellation was recently deployed into a 'parking' orbit. Each satellite must now maneuver into its specific operational slot within the orbital plane.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Constella-B54",
+        "type": "LEO Communications Satellite",
+        "operator": "GlobalNet",
+        "orbit_regime": "LEO",
+        "known_status": "Deployment phase, maneuvering to operational slot."
+      }
+    ],
+    "intelligence_context": "The satellite needs to move to an operational slot that is currently 20 degrees ahead of it in the same orbital plane. To catch up, it must increase its relative orbital speed."
+  },
+  "observation_data": {
+    "summary": "Instead of boosting to a higher orbit, the satellite was observed executing a retrograde burn, which slightly lowered its semi-major axis and orbital altitude.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-09T10:20:18.220163Z",
+        "event_code": "PRE_MANEUVER",
+        "description": "Initial parking orbit.",
+        "parameters": {
+          "semi_major_axis_km": 6933.6
+        }
+      },
+      {
+        "timestamp": "2025-09-09T12:20:18.220163Z",
+        "event_code": "MANEUVER_EXEC",
+        "description": "Orbit immediately after maneuver.",
+        "parameters": {
+          "semi_major_axis_km": 6927.1
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Strategy_Inference",
+        "cognitive_skill": "Inferring long-term strategy from initial action",
+        "question_text": "What is the most logical reason for a satellite to lower its orbit when its goal is to 'catch up' to a position ahead of it?",
+        "type": "single_choice",
+        "choices": [
+          "A. The satellite is malfunctioning and has initiated an unplanned de-orbit burn.",
+          "B. By entering a lower orbit, its orbital period decreases, allowing it to complete orbits faster and catch up to the target slot.",
+          "C. This is the first burn of a bi-elliptic transfer to a much higher orbit.",
+          "D. The satellite is attempting to reduce its radar cross-section by flying at a lower altitude."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This is a classic orbital mechanics problem. To move faster and catch up with something in the same orbital plane, a satellite must enter a lower orbit. A lower orbit has a shorter period, meaning the satellite travels around the Earth faster. The satellite will remain in this lower, faster 'phasing orbit' until it catches up to the desired longitude, at which point it will perform a second, prograde burn to raise its orbit back to the operational altitude and rendezvous with its slot. The initial retrograde burn is the correct first step for this phasing strategy.",
+    "key_evidence_summary": [
+      {
+        "finding": "Orbit Lowering",
+        "description": "A deliberate decrease in the semi-major axis was observed."
+      },
+      {
+        "finding": "Context of Constellation Phasing",
+        "description": "The satellite is known to be in the process of moving to a specific slot within a constellation, which requires precise adjustments to its in-plane position."
+      }
+    ]
+  }
+}

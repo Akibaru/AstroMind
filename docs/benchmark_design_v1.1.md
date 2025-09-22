@@ -43,3 +43,20 @@ v1.1 - 改进链式思考提示 (Enhanced Chain-of-Thought Prompting)
 6. 得出最终结论：基于前述步骤，选择最可能的行为或参数（如果不确定，列出前2-3个选项及其概率）。解释你的最终判断，包括关键假设、潜在不确定性（如数据噪声）和为什么它优于其他选项。
 
 现在，请根据以上步骤，回答这个问题：[此处插入问题]
+
+1. Follow the reasoning steps below, ensuring each step logically follows from the previous one and cites relevant evidence (such as background information, observation sequences, or intelligence events). If the question involves quantitative parameters (e.g., velocity increment), include estimation logic in the appropriate step. If the evidence is insufficient to draw a single conclusion, discuss the uncertainty in Step 5.
+
+2. Analyze the Initial State: Summarize the initial orbits, statuses, and background environment of Target A and Target B, including orbital altitude, inclination, potential threats, etc. Explain how these states might influence subsequent possible events (e.g., orbital congestion could increase collision risk).
+
+3. Identify Key Events: Based on observation sequences and intelligence/events, describe any unusual changes or events that occurred, including the time, changes in orbital parameters (such as the direction of velocity increment), and any external factors (like warnings). Link back to the initial state to explain how these events deviated from expectations.
+
+4. Assess Possible Causes: Based on the information from Steps 1 and 2, as well as general space knowledge (such as principles of orbital dynamics), list at least 3-5 possible causes for the behavior. For each cause, briefly explain the supporting evidence and assign a preliminary confidence level (High/Medium/Low). Use a table format for clarity, for example:
+
+Possible Cause	Supporting Evidence	Preliminary Confidence
+Example: Routine Orbit Maintenance	Orbital decay is common	Medium
+
+5. Conduct Logical Elimination: Systematically eliminate implausible options based on principles of astrodynamics (e.g., tangential maneuvers affect altitude, normal maneuvers affect inclination) and common sense. Explain the reasoning for each elimination and discuss the strength of the evidence for the remaining options. If the question requires parameter prediction (such as Δv direction or magnitude), use basic formulas in this step for estimation (e.g., Δv≈(change in inclination×orbital velocity)/sin(inclination)) and state your assumptions. If multiple options cannot be fully ruled out, prioritize the remaining options.
+
+6. Draw a Final Conclusion: Based on the preceding steps, select the most probable behavior or parameter (if uncertain, list the top 2-3 options with their probabilities). Explain your final judgment, including key assumptions, potential uncertainties (such as data noise), and why it is superior to other options.
+
+Now, please answer the question following the steps above.

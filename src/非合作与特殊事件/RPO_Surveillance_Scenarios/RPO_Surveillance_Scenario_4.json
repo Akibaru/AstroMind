@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-030-EN",
+    "version": "1.0",
+    "scenario_name": "Identifying Covert RPO via Relative Drift Reversal",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Close-in Surveillance RPO",
+    "tags": [
+      "RPO",
+      "Surveillance",
+      "Trailing",
+      "Co-orbital",
+      "Maneuver",
+      "Intent Assessment"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "A new, highly maneuverable satellite (Actor B) from a rival nation has been placed in a nearly co-orbital position with a critical national security satellite (Actor A). For several weeks, the two satellites have been slowly drifting apart, suggesting the proximity might be coincidental. However, a subtle maneuver by Actor B requires an urgent re-assessment of its true mission and intent.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "NROL-101",
+        "type": "National Security Satellite (Target)",
+        "operator": "NRO",
+        "orbit_regime": "LEO",
+        "known_status": "Operational, position-stable."
+      },
+      {
+        "actor_id": "Actor-B",
+        "name": "Kosmos-XXXX",
+        "type": "Suspected Inspector/RPO Satellite",
+        "operator": "Rival Nation",
+        "orbit_regime": "LEO",
+        "known_status": "Operational, highly maneuverable."
+      }
+    ],
+    "intelligence_context": "This scenario is extremely challenging because it lacks an immediate, overt threat like a direct intercept course. The maneuver executed by Actor B is small and does not create an urgent collision risk. The difficulty lies in distinguishing a deliberate, sophisticated 'shadowing' tactic from a routine, harmless orbital maintenance burn. A correct interpretation is key to understanding the rival's undisclosed on-orbit capabilities and long-term intentions towards a high-value asset."
+  },
+  "observation_data": {
+    "summary": "For three weeks, Actor B was observed to be slowly drifting away from (increasing its distance to) Actor A at a steady rate of 0.074 degrees per day. This was assessed as a low-threat, coincidental situation. Then, Actor B executed a small, two-burn phasing maneuver with a total delta-v of 0.124 m/s. Post-maneuver analysis confirms the maneuver's sole observable effect was to perfectly reverse the relative drift. Actor B is now slowly drifting back towards Actor A at a rate of -0.105 degrees per day, ensuring it will remain in the general vicinity of Actor A for an extended period.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-01T00:00:00Z",
+        "event_code": "INITIAL_STATE_OBSERVED",
+        "description": "Actor B is in a near-co-orbital position but is slowly drifting away from Actor A.",
+        "parameters": {
+          "relative_motion": "Drifting away",
+          "rate_deg_per_day": "0.074"
+        }
+      },
+      {
+        "timestamp": "2025-09-22T06:00:00Z",
+        "event_code": "MANEUVER_EXEC",
+        "description": "Actor B executes a small, precise phasing maneuver.",
+        "parameters": {
+          "type": "Two-burn phasing maneuver",
+          "delta_v_mps": "0.124"
+        }
+      },
+      {
+        "timestamp": "2025-09-22T12:00:00Z",
+        "event_code": "FINAL_STATE_ASSESSED",
+        "description": "The maneuver has reversed the relative drift, and Actor B is now drifting back towards Actor A.",
+        "parameters": {
+          "relative_motion": "Drifting towards",
+          "rate_deg_per_day": "-0.105"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Intent_Analysis",
+        "cognitive_skill": "Inferring Intent from Relative Orbital Maneuvers",
+        "question_text": "A foreign satellite first drifts away from a sensitive national asset for weeks, then executes a small, precise burn that perfectly reverses this relative drift, causing it to drift back. How is this behavior best interpreted?",
+        "type": "single_choice",
+        "choices": [
+          "A. A series of random, coincidental orbital events combined with a routine station-keeping maneuver to maintain its own mission orbit.",
+          "B. A deliberate, non-cooperative RPO maneuver designed to maintain a loose co-orbital position for long-term surveillance or shadowing.",
+          "C. A failed initial orbit insertion by the foreign satellite, and the maneuver was a long-delayed attempt to correct its own orbit, unrelated to the asset.",
+          "D. The maneuver was likely an emergency collision avoidance burn to avoid a small, uncatalogued piece of debris that happened to be between the two satellites."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q2_Key_Indicator",
+        "cognitive_skill": "Identifying Indicators of Intent",
+        "question_text": "What is the single most significant indicator of deliberate, non-cooperative intent in this scenario?",
+        "type": "single_choice",
+        "choices": [
+          "A. The fact that the two satellites were in a similar orbit in the first place.",
+          "B. The fact that the foreign satellite (Actor B) is known to be highly maneuverable.",
+          "C. The specific nature of the maneuver, which was perfectly calculated to reverse the drift *relative to Actor A*, rather than to maintain an absolute ground track or orbital slot.",
+          "D. The initial rate of drift of the foreign satellite after its launch."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "Q3_Actor_Classification",
+        "cognitive_skill": "Classifying Missions Based on Behavior",
+        "question_text": "This specific pattern of patient, long-term, relative orbital maintenance is most characteristic of what type of satellite mission?",
+        "type": "single_choice",
+        "choices": [
+          "A. A civilian weather satellite that requires a sun-synchronous orbit.",
+          "B. A commercial communications satellite that needs to maintain a fixed longitude.",
+          "C. A dedicated space surveillance or 'inspector' satellite tasked with monitoring another space object.",
+          "D. A satellite that is part of a global navigation satellite system (GNSS) like GPS."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This scenario showcases a sophisticated and patient form of non-cooperative RPO that is much harder to definitively characterize than a direct approach. The 'smoking gun' is the nature of the maneuver itself. A normal station-keeping maneuver is designed to maintain an *absolute* orbit (e.g., a specific ground track, repeat cycle, or GEO longitude). The maneuver executed here was purely *relative*; its size, timing, and direction were calculated for the sole purpose of reversing its drift *relative to another specific object*. This proves that Actor B's mission and position are inextricably linked to Actor A. The 'drift away and then drift back' tactic is a fuel-efficient way to maintain a long-term, loose surveillance station without needing constant burns, thus making the intent to 'linger' or 'shadow' clear without ever posing an immediate, aggressive threat that would trigger alarms. It is a classic covert shadowing tactic.",
+    "key_evidence_summary": [
+      {
+        "finding": "Relative Orbit Maintenance Maneuver",
+        "description": "The maneuver was not intended to keep Actor B in a fixed orbit relative to the Earth, but rather to keep it in a fixed *region relative to Actor A*. This demonstrates clear intent focused on the target asset."
+      },
+      {
+        "finding": "Lack of an Absolute Station-Keeping Goal",
+        "description": "The maneuver does not correlate with any known requirement for an independent mission (like maintaining a ground track). Its only logical purpose is relative positioning, which is the definition of a RPO mission."
+      }
+    ]
+  }
+}

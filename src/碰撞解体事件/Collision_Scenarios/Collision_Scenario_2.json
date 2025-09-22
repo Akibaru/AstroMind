@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-028-EN",
+    "version": "1.0",
+    "scenario_name": "Interpreting a Failed Collision Avoidance Maneuver",
+    "category": "Collision/Disintegration Event",
+    "subcategory": "Collision Event",
+    "tags": [
+      "Collision Avoidance",
+      "Conjunction",
+      "LEO",
+      "Space Traffic Management",
+      "Maneuver Coordination"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Two large, operational LEO satellites from different operators are experiencing a high-probability conjunction. The operator for Satellite A, known as a responsible space actor, announces and performs a planned collision avoidance maneuver. However, post-maneuver analysis from the Space Surveillance Network shows the risk of collision has unexpectedly and drastically increased, creating a critical and confusing situation that requires immediate explanation.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "ESA Sentinel-R",
+        "type": "Operational Earth Observation Satellite",
+        "operator": "ESA (Responsible Operator)",
+        "orbit_regime": "LEO",
+        "known_status": "Maneuvering to avoid collision."
+      },
+      {
+        "actor_id": "Actor-B",
+        "name": "Star-Net 5512",
+        "type": "Operational Communications Satellite",
+        "operator": "Mega-Constellation Inc. (Non-communicative)",
+        "orbit_regime": "LEO",
+        "known_status": "On collision course."
+      }
+    ],
+    "intelligence_context": "A maneuver that actively increases collision risk is a serious event that could be perceived as reckless. An analyst might immediately blame the maneuvering operator (Operator A) for incompetence or a technical failure. The challenge is to reconstruct the complex interaction between two potentially maneuvering bodies, especially when one is non-cooperative, to determine the true root cause of the failed avoidance attempt. This highlights a major challenge in modern space traffic management."
+  },
+  "observation_data": {
+    "summary": "Initial Conjunction Data Messages (CDMs) showed a high Probability of Collision (PoC) of 1.5E-03. Operator A announced and executed a standard 5 cm/s risk-mitigation burn. New tracking data available after this burn shows the PoC has now increased to a critical level of 2.5E-01, and the predicted miss distance has shrunk from 75 meters to just 10 meters. A forensic 'history of states' analysis of tracking data from the minutes just BEFORE Operator A's burn reveals a slight but definite, unannounced orbital change from Satellite B, consistent with a small, recent maneuver.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-10T10:00:00Z",
+        "event_code": "INITIAL_CONJUNCTION_DATA",
+        "description": "Initial high-risk conjunction is identified.",
+        "parameters": {
+          "probability_of_collision": "5.36E-03"
+        }
+      },
+      {
+        "timestamp": "2025-09-10T11:00:00Z",
+        "event_code": "MANEUVER_BY_A",
+        "description": "Operator A announces and executes a planned collision avoidance burn.",
+        "parameters": {
+          "actor": "Satellite A"
+        }
+      },
+      {
+        "timestamp": "2025-09-10T12:00:00Z",
+        "event_code": "FINAL_CONJUNCTION_DATA",
+        "description": "Post-maneuver tracking shows the situation has worsened.",
+        "parameters": {
+          "probability_of_collision": "2.72E-01"
+        }
+      },
+      {
+        "timestamp": "2025-09-10T12:30:00Z",
+        "event_code": "FORENSIC_ANALYSIS_COMPLETE",
+        "description": "Analysis of historical tracking data reveals a hidden maneuver.",
+        "parameters": {
+          "finding": "A small, unannounced maneuver by Satellite B was detected just prior to Satellite A's burn"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Root_Cause_Analysis",
+        "cognitive_skill": "Analyzing Multi-Actor Maneuver Sequences",
+        "question_text": "After the responsible Operator A performed a planned avoidance maneuver, the collision risk increased from 5.36E-03 to a critical 2.72E-01. What is the most likely explanation for this dangerous outcome?",
+        "type": "single_choice",
+        "choices": [
+          "A. Satellite A's propulsion system catastrophically failed, firing in the wrong direction and for too long.",
+          "B. The initial conjunction warning was a false alarm based on completely wrong data.",
+          "C. An unannounced, uncoordinated maneuver by Satellite B shortly before Operator A's burn altered the geometry of the encounter and rendered Satellite A's well-planned maneuver counter-productive.",
+          "D. The burn executed by Satellite A was ten times larger than planned due to a critical software error, over-correcting the trajectory."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "Q2_Responsibility",
+        "cognitive_skill": "Assigning Responsibility in Uncoordinated Scenarios",
+        "question_text": "Given the forensic analysis revealing Satellite B's hidden maneuver, which party bears the primary responsibility for creating this critically high-risk situation?",
+        "type": "single_choice",
+        "choices": [
+          "A. Operator A, because their maneuver was the final action that directly resulted in the smaller miss distance.",
+          "B. Operator B, because their unannounced and uncoordinated maneuver injected uncertainty into a known high-risk event, making the situation unpredictable and dangerous.",
+          "C. Both operators are equally responsible for failing to deconflict their maneuvers.",
+          "D. The space surveillance agency that generated the conjunction data, as it was clearly not updated in time."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q3_Standard_Practice",
+        "cognitive_skill": "Identifying Best Practices for Space Safety",
+        "question_text": "What is the single most critical standard practice for satellite operators to prevent this exact type of dangerous outcome during a high-risk conjunction?",
+        "type": "single_choice",
+        "choices": [
+          "A. Immediately turning off all satellite transmitters to prevent any RF interference.",
+          "B. Both operators maneuvering in opposite, pre-determined directions at exactly the same time.",
+          "C. Openly publishing, announcing, and coordinating all planned maneuvers with other affected parties and space traffic coordinators.",
+          "D. Trusting that on-board, fully autonomous AI-driven collision avoidance systems will automatically resolve any conflict."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This is a classic 'space traffic management' nightmare scenario, where the actions of one uncooperative or non-communicative actor can endanger others. Operator A acted responsibly and correctly based on the best available public information at the time. Their maneuver, in isolation, would have been successful in mitigating the risk. However, the unannounced maneuver by Operator B completely changed the starting conditions of the problem, making Operator A's pre-calculated solution dangerously incorrect. This is analogous to two cars approaching an intersection; if one car makes a sudden, un-signaled turn, the other car's defensive driving may be rendered useless or even actively harmful. In the shared domain of space, the primary responsibility falls on the actor who fails to communicate their actions, especially during a known period of high risk. This scenario highlights the absolute necessity for transparent communication and data sharing for the future of space traffic management.",
+    "key_evidence_summary": [
+      {
+        "finding": "Unannounced Maneuver by Non-Cooperative Actor",
+        "description": "The forensic discovery of Operator B's maneuver is the 'smoking gun.' It proves that the initial conditions for Operator A's maneuver were not what they appeared to be."
+      },
+      {
+        "finding": "Timing of Maneuvers",
+        "description": "The fact that Operator B's maneuver occurred just before Operator A's is the key to the causal chain. It was this action that changed the game and set Operator A up for an unintentional failure."
+      }
+    ]
+  }
+}

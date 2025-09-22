@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-013-EN",
+    "version": "1.0",
+    "scenario_name": "Ambiguous First Acquisition in LEOP",
+    "category": "Mission Phase Event",
+    "subcategory": "Launch and Early Orbit Phase",
+    "tags": [
+      "LEOP",
+      "AOS",
+      "Contingency",
+      "Safe Mode",
+      "Tumbling",
+      "Anomaly"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "A new satellite has just been deployed from its launch vehicle into LEO. The mission control team is anxiously awaiting the critical 'first acquisition of signal' (AOS) over the primary ground station. However, the initial telemetry results are ambiguous and contradictory, creating an urgent and high-stakes diagnostic challenge.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Pathfinder-2",
+        "type": "Technology Demonstration Satellite",
+        "operator": "Advanced Space Research Agency",
+        "orbit_regime": "LEO",
+        "known_status": "Awaiting first contact after launch."
+      }
+    ],
+    "intelligence_context": "Failure to acquire a signal during the first pass is often indicative of a catastrophic failure (e.g., no power, failed transmitter). An analyst might prematurely declare the multi-million dollar mission a loss. The challenge is to correctly interpret faint, intermittent, or off-nominal signals in the context of common LEOP anomalies (like post-separation tumble) to deduce the satellite's true, recoverable state."
+  },
+  "observation_data": {
+    "summary": "The primary ground station in Hawaii failed to acquire any signal from the satellite on its main high-gain S-band frequency at the predicted time. This immediately triggered a contingency plan. A secondary station in Australia, part of the deep space network, reported detecting a very faint, unstable signal on the satellite's designated backup UHF frequency. Independent radar tracking confirms the satellite is in the correct initial orbit.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-09T06:15:00Z",
+        "event_code": "EXPECTED_AOS",
+        "description": "Satellite was expected to rise above the horizon for the Primary Ground Station.",
+        "parameters": {
+          "ground_station": "Hawaii (Primary)",
+          "frequency_band": "S-Band"
+        }
+      },
+      {
+        "timestamp": "2025-09-09T06:25:00Z",
+        "event_code": "AOS_RESULT_PRIMARY",
+        "description": "The pass completed with no signal ever detected on the primary channel.",
+        "parameters": {
+          "signal_detected": "No"
+        }
+      },
+      {
+        "timestamp": "2025-09-09T06:28:00Z",
+        "event_code": "AOS_RESULT_SECONDARY",
+        "description": "A secondary station reports a faint, intermittent signal on the backup frequency.",
+        "parameters": {
+          "ground_station": "Canberra (Secondary)",
+          "frequency_band": "UHF",
+          "signal_strength_dBm": "-142",
+          "signal_stability": "Intermittent"
+        }
+      },
+      {
+        "timestamp": "2025-09-09T06:30:00Z",
+        "event_code": "ORBITAL_CONFIRMATION",
+        "description": "NORAD tracking data confirms the object is in the correct nominal orbit.",
+        "parameters": {
+          "orbit_status": "Nominal"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Satellite_Status",
+        "cognitive_skill": "Synthesizing Contradictory Telemetry",
+        "question_text": "With no signal on the primary S-band channel but a faint, intermittent signal at -142 dBm on the backup UHF channel, what is the most likely status of the newly launched satellite?",
+        "type": "single_choice",
+        "choices": [
+          "A. The satellite suffered a total power failure after separation and is dead.",
+          "B. The satellite is in a contingency safe mode; it is alive but likely tumbling, preventing its main antenna from pointing at Earth.",
+          "C. The satellite is fully operational, and the primary ground station's main receiver has failed.",
+          "D. The launch vehicle placed the satellite in a significantly off-nominal orbit, so it was not visible to the primary station."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q2_Recovery_Action",
+        "cognitive_skill": "Prioritizing Contingency Operations",
+        "question_text": "Given this high-stakes situation, what is the single highest priority action for the mission control team?",
+        "type": "single_choice",
+        "choices": [
+          "A. Declare the mission a loss to initiate insurance proceedings as soon as possible.",
+          "B. Wait for the next scheduled pass over the primary station in 90 minutes to see if the problem resolves itself.",
+          "C. Immediately task a global network of powerful ground stations to lock onto the faint UHF signal and attempt to transmit emergency stabilization commands.",
+          "D. Command the launch provider to begin a formal investigation into a potential rocket deployment failure."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "Q3_Signal_Source",
+        "cognitive_skill": "Inferring Hardware State from Signal Characteristics",
+        "question_text": "What is the most probable physical antenna source of the faint, intermittent UHF signal?",
+        "type": "single_choice",
+        "choices": [
+          "A. The satellite's main high-gain S-band dish antenna, which has suffered a major power failure.",
+          "B. Random signal leakage from the satellite's unpowered primary transmitter.",
+          "C. A low-power, omnidirectional backup antenna that is part of the satellite's safe-mode system.",
+          "D. A reflected signal from the primary antenna bouncing off the recently separated launch vehicle upper stage."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This scenario preys on the natural bias that 'no signal equals a dead satellite.' An experienced mission controller, however, knows to immediately look for contingency signals. The combination of a confirmed nominal orbit (ruling out a launch vehicle error) and a weak backup signal strongly points to a classic LEOP anomaly: a post-separation tumble. The tumble causes the satellite's directional high-gain antenna (HGA) to point away from Earth, resulting in no primary signal. However, the satellite's autonomous fault detection system correctly identifies the tumble and places the satellite into a pre-programmed 'safe mode.' This mode typically activates a low-power, omnidirectional antenna designed to transmit a basic health beacon regardless of the satellite's orientation. This signal is weak and can be intermittent as the satellite rotates. [cite_start]The correct operational response is an all-out emergency effort to communicate over this fragile backup link to detumble the spacecraft and save the mission[cite: 81, 83].",
+    "key_evidence_summary": [
+      {
+        "finding": "Signal Absence on Primary, Presence on Secondary",
+        "description": "This contradictory evidence is the strongest clue that the issue is with the satellite's pointing (a recoverable attitude problem), not its fundamental ability to generate power or transmit (a catastrophic failure)[cite: 83]."
+      },
+      {
+        "finding": "Confirmed Nominal Orbit",
+        "description": "This critical piece of external data rules out a launch vehicle malfunction as the root cause, forcing analysts to focus on the satellite itself as the source of the anomaly[cite: 82]."
+      }
+    ]
+  }
+}

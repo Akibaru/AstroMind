@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-021-EN",
+    "version": "1.0",
+    "scenario_name": "Interpreting a Non-Standard GEO Graveyard Maneuver",
+    "category": "Mission Phase Event",
+    "subcategory": "De-orbit and Decommissioning",
+    "tags": ["Controlled Disposal", "Graveyard Orbit", "GEO", "End-of-Life", "Eccentric Orbit", "IADC"]
+  },
+  "scenario_definition": {
+    "background_summary": "A 15-year-old GEO communications satellite is at its end-of-life and is undergoing its final 'controlled disposal.' After a series of announced end-of-life burns, orbital analysis reveals its final orbit is highly eccentric and not the standard circular 'graveyard' orbit recommended by IADC (Inter-Agency Space Debris Coordination Committee) guidelines. This has created ambiguity about the success and safety of the disposal.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "AsiaSat-OLD",
+        "type": "Retired GEO Communications Satellite",
+        "operator": "Asia Satellite Telecommunications",
+        "orbit_regime": "GEO",
+        "known_status": "Undergoing end-of-life disposal."
+      }
+    ],
+    "intelligence_context": "A failed graveyard maneuver could leave a massive piece of non-maneuverable debris drifting through the most valuable orbital real estate, posing a significant long-term threat to active satellites. An analyst might quickly flag this non-standard orbit as a failure to comply with international guidelines. The challenge is to recognize it as an alternative, and perfectly valid, disposal strategy that prioritizes fuel efficiency while still meeting the core safety requirement of keeping the perigee permanently above the protected zone."
+  },
+  "observation_data": {
+    "summary": "The satellite executed its final burns as announced by the operator. The resulting orbit is not the typical circular orbit ~300 km above GEO. Instead, it is a stable, elliptical orbit with a perigee altitude of GEO + <perigee_raise> km and an apogee altitude of GEO + <apogee_raise> km. Long-term orbital propagation analysis by space surveillance networks confirms the perigee altitude is stable and will not decay back into the GEO protected belt for the foreseeable future.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-13T10:00:00Z",
+        "event_code": "FINAL_DISPOSAL_BURNS_COMPLETE",
+        "description": "The operator announces the end-of-life burns are complete.",
+        "parameters": {}
+      },
+      {
+        "timestamp": "2025-09-13T12:00:00Z",
+        "event_code": "FINAL_ORBIT_STATE_DETERMINED",
+        "description": "The new, final orbit is calculated from tracking data.",
+        "parameters": {
+          "orbit_type": "Elliptical",
+          "perigee_altitude_above_geo_km": "<perigee_raise>",
+          "apogee_altitude_above_geo_km": "<apogee_raise>"
+        }
+      },
+      {
+        "timestamp": "2025-09-14T00:00:00Z",
+        "event_code": "STABILITY_ANALYSIS_COMPLETE",
+        "description": "Long-term orbital simulations are run to verify the safety of the new orbit.",
+        "parameters": { "long_term_perigee_stability": "Stable, will not re-enter GEO protected zone" }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Maneuver_Assessment",
+        "cognitive_skill": "Evaluating Disposal Compliance Against First Principles",
+        "question_text": "A retiring GEO satellite is placed into a stable, eccentric orbit with its lowest point (perigee) <perigee_raise> km permanently above the GEO belt. How should this 'controlled disposal' action be assessed?",
+        "type": "single_choice",
+        "choices": [
+          "A. A failed maneuver, as the satellite did not achieve the internationally recommended circular graveyard orbit.",
+          "B. An intentional and successful disposal, using a recognized, fuel-efficient eccentric graveyard orbit strategy.",
+          "C. An uncontrolled and dangerous state, indicating the satellite likely ran out of fuel mid-burn.",
+          "D. A temporary phasing orbit, suggesting the operator is about to perform a final burn to circularize it."
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "Q2_Core_Requirement",
+        "cognitive_skill": "Identifying Core Safety Principles",
+        "question_text": "What is the single most important safety requirement that ANY GEO graveyard orbit strategy—whether circular or eccentric—must satisfy?",
+        "type": "single_choice",
+        "choices": [
+          "A. The final apogee of the orbit must be at least 2,000 km above the GEO belt.",
+          "B. The satellite must be passivated and placed into an uncontrolled tumble.",
+          "C. The final orbital eccentricity of the orbit must be exactly zero.",
+          "D. The perigee of the disposal orbit must remain permanently and safely above the protected GEO operational belt."
+        ],
+        "ground_truth": ["D"]
+      },
+      {
+        "question_id": "Q3_Operator_Motivation",
+        "cognitive_skill": "Inferring Operator Intent from Orbital Strategy",
+        "question_text": "What is the most likely reason an operator would choose this non-standard eccentric disposal orbit over a traditional, higher circular graveyard orbit?",
+        "type": "single_choice",
+        "choices": [
+          "A. To make the satellite much harder to track for space surveillance networks.",
+          "B. To save propellant, as achieving this specific stable orbit can sometimes require less total delta-v than circularizing at a uniformly high altitude.",
+          "C. To comply with a new, experimental disposal regulation that encourages eccentric orbits.",
+          "D. To deliberately place the satellite in a non-compliant state to protest international debris mitigation guidelines."
+        ],
+        "ground_truth": ["B"]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This scenario challenges the common misconception that a GEO graveyard orbit MUST be circular. While a circular orbit approximately 300 km above GEO is the simplest and most common recommendation (a 'safe harbor'), it is not the only valid or safe method. The ultimate goal of any GEO disposal is to ensure the retired satellite can never again physically interfere with the operational GEO belt. An eccentric orbit whose perigee is permanently above this protected region achieves this fundamental safety goal perfectly. Operators sometimes choose this more complex strategy because, depending on the specifics of the final burns and remaining fuel, it can be more fuel-efficient than performing the two separate burns required to both raise the altitude and then circularize the orbit. An analyst who rigidly adheres to the 'circular orbit' guideline without understanding the underlying safety principle (perigee clearance) would incorrectly flag this successful, efficient, and responsible disposal as a failure.",
+    "key_evidence_summary": [
+      {
+        "finding": "Non-Standard but Stable Orbit",
+        "description": "The orbit is not the typical circular graveyard, which raises a flag. However, the key is that long-term analysis shows it to be stable and non-threatening."
+      },
+      {
+        "finding": "Permanent Perigee Clearance",
+        "description": "This is the single most important metric for GEO disposal safety. The fact that the satellite's lowest point will never again cross the active GEO belt means the disposal was successful in its primary safety objective."
+      }
+    ]
+  }
+}

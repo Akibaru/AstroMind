@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-015-EN",
+    "version": "1.0",
+    "scenario_name": "Interpreting Filter Response Deviation in Pre-Circuit Test",
+    "category": "Mission Phase Event",
+    "subcategory": "On-Orbit Testing",
+    "tags": [
+      "Pre-Circuit Test",
+      "Payload Testing",
+      "Filter Response",
+      "Thermal Effects",
+      "GEO"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "During the critical pre-circuit activation test of a new GEO communications satellite, engineers are comparing the on-orbit frequency response of a Ku-band transponder filter against its pristine pre-launch ground test data. A subtle but distinct deviation is detected, creating uncertainty about the health and viability of this high-value payload.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Galaxy-NextGen-1",
+        "type": "GEO Communications Satellite",
+        "operator": "Global Crossing Satellites",
+        "orbit_regime": "GEO",
+        "known_status": "Undergoing payload commissioning."
+      }
+    ],
+    "intelligence_context": "This 'Pre-Circuit Activation Test' is the final gate before the multi-million dollar transponder can be activated for commercial service. An incorrect interpretation of this subtle deviation could either lead to commissioning a faulty unit that will degrade over time, or unnecessarily disabling a perfectly good one. The challenge is to differentiate a true hardware failure from a predictable, and potentially correctable, environmental effect."
+  },
+  "observation_data": {
+    "summary": "The pre-launch ground test data for the transponder filter showed a near-perfectly flat frequency response across its passband. However, the initial on-orbit test reveals a consistent, linear 'tilt' across the passband. The amplitude at the lower end of the frequency band is slightly higher than at the upper end. All other parameters like center frequency, overall gain, and internal temperatures are perfectly nominal.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-10T11:00:00Z",
+        "event_code": "PRE_LAUNCH_DATA_BASELINE",
+        "description": "Pre-launch data shows a flat passband, as per design specification.",
+        "parameters": {
+          "passband_tilt_db": "0.1"
+        }
+      },
+      {
+        "timestamp": "2025-09-10T12:00:00Z",
+        "event_code": "ON_ORBIT_TEST_DATA_ACQUIRED",
+        "description": "On-orbit test reveals a consistent, linear tilt across the same passband.",
+        "parameters": {
+          "passband_tilt_db": "0.78"
+        }
+      },
+      {
+        "timestamp": "2025-09-10T12:05:00Z",
+        "event_code": "SATELLITE_HEALTH_TELEMETRY",
+        "description": "All other satellite health telemetry for the payload is nominal.",
+        "parameters": {
+          "transponder_temp_celsius": "Nominal",
+          "power_bus_voltage": "Nominal"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Deviation_Cause",
+        "cognitive_skill": "Differentiating Environmental Effects vs. Hardware Failure",
+        "question_text": "The on-orbit test of a transponder filter shows a 0.78 dB linear tilt across its passband, a deviation from ground tests. All other internal telemetry is normal. What is the most likely cause?",
+        "type": "single_choice",
+        "choices": [
+          "A. A catastrophic failure (e.g., a physical crack) in the filter microwave cavity due to launch vibrations.",
+          "B. A predictable, non-damaging performance change caused by the extreme thermal gradients the satellite experiences in the vacuum of space.",
+          "C. The satellite's on-board master frequency oscillator is failing, causing frequency drift.",
+          "D. The ground station's uplink signal was heavily distorted by local weather."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q2_Transponder_Viability",
+        "cognitive_skill": "Assessing Operational Impact of Test Results",
+        "question_text": "What is the most likely operational status of this transponder, given this specific anomaly?",
+        "type": "single_choice",
+        "choices": [
+          "A. The transponder has a fundamental hardware flaw and is unusable for any commercial service.",
+          "B. The transponder is likely healthy, but the passband tilt will need to be corrected using on-board adjustable equalizers before it can be commissioned.",
+          "C. The transponder can only be used at 50% of its designated power to prevent further damage.",
+          "D. The transponder must be shut down immediately as it poses a risk to the entire satellite payload."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q3_Confirmation_Test",
+        "cognitive_skill": "Designing a Follow-on Diagnostic Test",
+        "question_text": "What follow-on test would be most effective in definitively confirming the diagnosis of a thermally-induced effect?",
+        "type": "single_choice",
+        "choices": [
+          "A. Immediately power cycle the transponder off and on to see if the tilt resets.",
+          "B. Intentionally command the transponder to maximum power to try and force a complete failure.",
+          "C. Monitor the passband tilt over a full 24-hour period to see if the tilt's magnitude correlates with the changing sun angle on the satellite.",
+          "D. Switch to the redundant transponder to see if it has the same problem."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This is a classic real-world problem in satellite commissioning. A catastrophic hardware failure (like a crack) would produce a far more dramatic and non-linear result than a subtle, smooth, linear tilt. The most plausible cause for such a change from the ground environment to the orbit environment is the new, extreme thermal conditions. Large temperature differences across the satellite's structure can cause minute physical warping of microwave components like filters and waveguides, leading to performance changes like passband tilt. This is a known phenomenon, and it's why many advanced satellites are equipped with on-board adjustable equalizers to correct for these predictable on-orbit effects. The definitive way to confirm a thermal diagnosis is to conduct a thermal characterization test: as the sun's heating angle on the satellite changes over a 24-hour GEO orbit, the thermal gradients change, and the tilt should change in a predictable, correlated manner.",
+    "key_evidence_summary": [
+      {
+        "finding": "Subtle, Non-Catastrophic Deviation",
+        "description": "The smooth, linear nature of the tilt is more indicative of a bulk material property change (like thermal expansion) rather than a discrete, catastrophic break."
+      },
+      {
+        "finding": "Absence of Other Alarms",
+        "description": "The fact that all other health telemetry is nominal strongly suggests the core hardware is not broken, pointing towards an external or environmental influence as the root cause."
+      }
+    ]
+  }
+}

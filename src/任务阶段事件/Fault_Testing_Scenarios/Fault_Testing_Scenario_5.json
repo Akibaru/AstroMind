@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-017-EN",
+    "version": "1.0",
+    "scenario_name": "Isolating a Multi-Transponder Failure via Fault Testing",
+    "category": "Mission Phase Event",
+    "subcategory": "On-Orbit Testing",
+    "tags": [
+      "Fault Testing",
+      "Anomaly Resolution",
+      "TWTA",
+      "Frequency Generator",
+      "GEO",
+      "Fault Isolation"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "An entire block of 12 Ku-band transponders on an operational GEO communications satellite has simultaneously gone offline. The ground control team must conduct a specific 'Fault Test' to precisely locate the single point of failure before attempting any high-risk recovery actions, as multiple critical components in the signal path could be responsible for the exact same symptom.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Intelsat-35e",
+        "type": "GEO Communications Satellite",
+        "operator": "Intelsat",
+        "orbit_regime": "GEO",
+        "known_status": "Operational but experiencing a major payload anomaly."
+      }
+    ],
+    "intelligence_context": "The symptom—a block of dead transponders—could be caused by a failure in the final high-power amplifier (a TWTA) or the upstream master frequency generator (MFG) that feeds the entire block. Commanding a switch to the redundant unit for the wrong component would be an ineffective and potentially risky operation that uses up limited command cycles. This scenario tests the ability to design and correctly interpret a diagnostic test to isolate the fault."
+  },
+  "observation_data": {
+    "summary": "All 12 transponders in the Ku-band 'Block C' are unresponsive to normal signals. Both the primary and redundant TWTAs and MFGs for this block are available for command. Before swapping any hardware, a fault isolation test is performed: a ground station transmits a simple, unmodulated carrier wave (a pure tone) and slowly sweeps it across the entire Block C frequency range. During this sweep, a ground-based spectrum analyzer monitoring the satellite's total RF power output detects a distinct power increase whenever the sweep signal passes through the Block C bandwidth.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-09-11T09:00:00Z",
+        "event_code": "INITIAL_ANOMALY",
+        "description": "All 12 transponders in Block C are unresponsive to normal traffic.",
+        "parameters": {
+          "symptom": "No signal output from Block C"
+        }
+      },
+      {
+        "timestamp": "2025-09-11T10:00:00Z",
+        "event_code": "FAULT_TEST_SETUP",
+        "description": "A ground station begins transmitting a continuous wave (CW) carrier and sweeping its frequency across the entire Block C bandwidth.",
+        "parameters": {
+          "test_signal": "CW sweep"
+        }
+      },
+      {
+        "timestamp": "2025-09-11T10:05:00Z",
+        "event_code": "FAULT_TEST_RESULT",
+        "description": "A clear increase in the satellite's total RF power output is detected on the ground when the swept signal is within the Block C passband.",
+        "parameters": {
+          "observation": "Increase of 1.09 dB in total downlink power"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Possible_Causes",
+        "cognitive_skill": "Formulating Competing Hypotheses",
+        "question_text": "An entire block of satellite transponders has simultaneously failed. Which of the following lists the two most probable, competing single-point failure hypotheses?",
+        "type": "single_choice",
+        "choices": [
+          "A. The satellite's main solar panels and its primary battery system.",
+          "B. The satellite's main command decoder and its telemetry encoder.",
+          "C. The final Traveling-Wave Tube Amplifier (TWTA) for that block, OR the Master Frequency Generator (MFG) for that block.",
+          "D. A failure in the flight software AND a failure in the ground control software."
+        ],
+        "ground_truth": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "Q2_Test_Interpretation",
+        "cognitive_skill": "Interpreting Diagnostic Test Results",
+        "question_text": "During the fault test, a ground station sweeps a test signal across the failed block's frequencies and observes a 1.09 dB increase in the satellite's total power output. What does this result strongly indicate?",
+        "type": "single_choice",
+        "choices": [
+          "A. The Traveling-Wave Tube Amplifier (TWTA) has definitively failed and is not amplifying.",
+          "B. The TWTA is healthy and is successfully amplifying the test signal, meaning the Master Frequency Generator (MFG) is the likely source of the failure.",
+          "C. The satellite's main receive antenna is mispointed and not receiving commands properly.",
+          "D. The ground station's transmitter is faulty and not sending a powerful enough signal."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q3_Recovery_Action",
+        "cognitive_skill": "Selecting the Correct Recovery Procedure",
+        "question_text": "Based on the conclusive results of this fault test, what is the most logical and effective next step to recover service?",
+        "type": "single_choice",
+        "choices": [
+          "A. Command a switch to the redundant Traveling-Wave Tube Amplifier (TWTA).",
+          "B. Command a switch to the redundant Master Frequency Generator (MFG).",
+          "C. Command a full reboot of the satellite's main flight computer to clear any software errors.",
+          "D. Decommission the entire block of transponders as unrecoverable due to the complex nature of the fault."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This is a classic fault isolation problem that tests deep knowledge of a transponder chain. The symptom (dead channels) is ambiguous. The fault test is specifically designed to break this ambiguity. A TWTA is fundamentally a power amplifier; if it is powered on and healthy, it will amplify any signal within its passband, regardless of whether that signal is modulated with data or is just a simple carrier wave. The test result—seeing a power increase when the carrier wave is present—is definitive proof that the TWTA is 'alive' and functional. Therefore, the problem must lie 'upstream' of the amplifier in the signal path. The most likely upstream single-point-of-failure for an entire block of channels is the Master Frequency Generator that provides the reference frequency for all of them to lock onto. With the fault now precisely isolated to the MFG, the correct recovery action is to command a switch to the redundant MFG. Switching to the redundant TWTA would have been the wrong call, wasting time and resources.",
+    "key_evidence_summary": [
+      {
+        "finding": "Ambiguous Initial Symptom",
+        "description": "The failure of an entire block of transponders simultaneously points to a shared resource, with both the TWTA and MFG being primary candidates."
+      },
+      {
+        "finding": "Positive Power Response During Sweep Test",
+        "description": "The successful amplification of a 'dumb' carrier wave is the critical piece of evidence that exonerates the amplifier (TWTA) and implicates the 'smart' frequency-setting component (MFG)."
+      }
+    ]
+  }
+}

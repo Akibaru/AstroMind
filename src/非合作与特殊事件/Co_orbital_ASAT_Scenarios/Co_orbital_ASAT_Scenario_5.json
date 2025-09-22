@@ -1,0 +1,149 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-035-EN",
+    "version": "1.0",
+    "scenario_name": "Staged Co-orbital ASAT with Plausible Deniability",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Kinetic Anti-satellite Operations",
+    "tags": [
+      "ASAT",
+      "Co-orbital Collision",
+      "Kinetic Kill",
+      "Plausible Deniability",
+      "Space Mine"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "A rival nation launches a new 'inspector' satellite (Actor C), with the officially stated mission of inspecting one of its own, older, defunct satellites (Object B). However, Actor C performs a series of unusual orbital maneuvers, placing it on a future, high-velocity collision course with a critical national security asset (Actor A). After its final maneuver, Actor C ceases all transmissions and becomes inert, perfectly mimicking a failed satellite drifting into an accidental collision.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "NROL-87 (Target)",
+        "type": "Critical National Security Satellite",
+        "operator": "National Operator",
+        "orbit_regime": "LEO",
+        "known_status": "Operational."
+      },
+      {
+        "actor_id": "Object-B",
+        "name": "Cosmos-1234 (Decoy)",
+        "type": "Defunct, older satellite",
+        "operator": "Rival Nation",
+        "orbit_regime": "LEO",
+        "known_status": "Derelict, tumbling."
+      },
+      {
+        "actor_id": "Actor-C",
+        "name": "Kosmos-25XX (Weapon)",
+        "type": "Suspected Kinetic Kill Vehicle",
+        "operator": "Rival Nation",
+        "orbit_regime": "LEO",
+        "known_status": "Maneuvering, now inert on a collision course."
+      }
+    ],
+    "intelligence_context": "This is a potential 'false flag' or 'plausible deniability' ASAT attack. The challenge is to prove hostile intent from a series of orbital maneuvers that the aggressor can claim were failures. A correct analysis requires detailed trajectory forensics to distinguish between a 'failed rendezvous' with the decoy and a 'successful, deliberate intercept trajectory' targeting the high-value asset."
+  },
+  "observation_data": {
+    "summary": "Actor C was launched, and its stated mission was to inspect the defunct Object B. However, a forensic analysis of its maneuvers showed they were not consistent with a fuel-efficient rendezvous with B. Instead, the sequence of burns precisely and efficiently placed Actor C into a stable orbit that would result in a high-velocity, 122-degree conjunction with Actor A in 27 days. Immediately after its final maneuver, Actor C ceased all transmissions and became inert ('went dead').",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2025-08-10T00:00:00Z",
+        "event_code": "LAUNCH_AND_STATED_MISSION",
+        "description": "Actor C is launched, with a stated mission to inspect Object B.",
+        "parameters": {
+          "actor": "Actor C",
+          "stated_target": "Object B"
+        }
+      },
+      {
+        "timestamp": "2025-08-25T00:00:00Z",
+        "event_code": "MANEUVER_ANALYSIS",
+        "description": "Trajectory forensics show Actor C's maneuvers are not optimal for reaching Object B.",
+        "parameters": {
+          "finding": "Maneuvers are inconsistent with stated mission."
+        }
+      },
+      {
+        "timestamp": "2025-08-25T04:00:00Z",
+        "event_code": "FINAL_ORBIT_ACHIEVED",
+        "description": "The final maneuver places Actor C on a collision course with Actor A.",
+        "parameters": {
+          "actor": "Actor C",
+          "final_state": "Placed on a 27-day intercept course with Actor A",
+          "conjunction_angle_deg": "122"
+        }
+      },
+      {
+        "timestamp": "2025-08-25T04:05:00Z",
+        "event_code": "ACTOR_C_STATUS_CHANGE",
+        "description": "Actor C ceases all transmissions and becomes inert.",
+        "parameters": {
+          "status": "Inert ('Zombie' state)"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Scenario_Interpretation",
+        "cognitive_skill": "Inferring Intent Under Deception",
+        "question_text": "An 'inspector' satellite maneuvers onto a long-term, high-velocity collision course with a foreign asset, then 'goes dead', making the future collision appear to be a tragic accident. What is the most likely interpretation of this entire sequence of events?",
+        "type": "single_choice",
+        "choices": [
+          "A. A catastrophic series of malfunctions on the inspector satellite (Actor C) led to it becoming a derelict that will unfortunately collide with Actor A.",
+          "B. This is a deliberate and covertly-staged co-orbital ASAT attack, where the weapon was disguised as an inspector and its final state is designed to provide plausible deniability.",
+          "C. The inspector satellite is attempting a new type of long-distance passive sensor inspection and the final state is a power-saving hibernation mode.",
+          "D. The inspector satellite was hit by a small piece of debris which damaged its propulsion and communication systems, sending it onto a random, uncontrolled trajectory."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q2_Key_Evidence",
+        "cognitive_skill": "Conducting Trajectory Forensics",
+        "question_text": "What is the most powerful piece of forensic evidence that would be needed to prove hostile intent and undermine the 'accidental failure' claim?",
+        "type": "single_choice",
+        "choices": [
+          "A. The public statements made by the rival nation about Actor C's original inspection mission.",
+          "B. A detailed astrodynamic analysis proving that Actor C's sequence of maneuvers was a fuel-optimal trajectory to achieve the collision course with Actor A, not to rendezvous with its stated target (Object B).",
+          "C. The physical color and shape of the inspector satellite as observed by ground telescopes.",
+          "D. The fact that the inspector satellite ceased all transmissions after its final maneuver."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q3_Decoy_Purpose",
+        "cognitive_skill": "Identifying Strategic Deception",
+        "question_text": "In this sophisticated attack plan, what was the most likely strategic purpose of the old, defunct satellite (Object B)?",
+        "type": "single_choice",
+        "choices": [
+          "A. It was the original intended target, but the inspector satellite (Actor C) missed its approach and failed.",
+          "B. It served as a legitimate-sounding 'cover story' or 'pretext' for launching and operating the ASAT weapon in that specific region of space without raising immediate alarms.",
+          "C. It was intended to be a secondary target for the ASAT weapon after the primary attack on Actor A was complete.",
+          "D. It had no purpose in the plan and its proximity was a complete coincidence."
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "This scenario describes one of the most sophisticated and dangerous potential ASAT threats: a 'space mine' deployed with a built-in cover story for plausible deniability. The aggressor can claim their 'inspector' satellite suffered a propulsion failure during its approach to their own defunct asset, followed by a total bus failure, leaving it dead in a random orbit that unfortunately and tragically happens to intersect with the target satellite weeks later. However, the forensic trajectory analysis is the key to exposing the truth. A true series of failures is highly unlikely to result in a perfect, fuel-optimal intercept course with a high-value target. Proving that the sequence of burns was, in fact, the perfect path to the intercept is a strong indication of deliberate, calculated intent. The defunct satellite (Object B) serves as the perfect pretext, allowing the aggressor to justify launching and operating their weapon in the vicinity of the target under the benign guise of an 'inspection' or 'debris removal' test mission. This makes detection of hostile intent before the final, irreversible maneuver extremely difficult.",
+    "key_evidence_summary": [
+      {
+        "finding": "Mismatched Trajectory vs. Stated Mission",
+        "description": "The fact that the maneuvers performed by the 'inspector' were not logical for approaching its declared target, but were logical for intercepting the actual target, is the primary evidence of deception."
+      },
+      {
+        "finding": "Use of Pretextual Target (Decoy)",
+        "description": "The presence of a legitimate-sounding, but false, objective (inspecting their own satellite) is a key element of the strategic deception used to mask the weapon's deployment and positioning."
+      }
+    ]
+  }
+}
