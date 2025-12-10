@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "task_id": "STR-DEP-SEPARATION-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Recoil Anomaly (Variant 3: Dual Release)",
+    "category": "Structural Deployments",
+    "subcategory": "Satellite Separation",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Multi-Body Momentum Conservation",
+      "Residual Vector Analysis",
+      "Stealth Deployment Detection"
+    ],
+    "tags": [
+      "Separation Dynamics",
+      "Momentum Audit",
+      "Stealth Deployment",
+      "Collision Avoidance"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "The 'Starlifter' Orbital Transfer Vehicle (OTV) (Mass: 3898 kg) performed a scheduled deployment of the 'Sentinel-4' payload (Declared Mass: 652 kg) into a 600km Sun-Synchronous Orbit. The deployment mechanism was a standard Marman clamp with pusher springs allowed to impart separation velocity along the +Z axis. No other deployments were declared.",
+    "actors": [
+      {
+        "actor_id": "Starlifter-OTV",
+        "role": "Carrier Vehicle",
+        "declared_mass": "3898 kg"
+      },
+      {
+        "actor_id": "Sentinel-4",
+        "role": "Payload",
+        "declared_mass": "652 kg"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "High-fidelity SSA sensors tracked both objects immediately post-separation (T+10s). \nState Vector Analysis (Relative to pre-separation CoM):\n1. Sentinel-4 (Payload) Separation Velocity: +41.071 cm/s (along +Z).\n2. Starlifter (OTV) Recoil Velocity: -8.423 cm/s (along -Z).\n3. Note: The OTV propulsion system was confirmed disabled (cold) during the event.",
+    "sequence": [
+      {
+        "timestamp": "T+10.0s",
+        "event_code": "SEPARATION_VERIFICATION",
+        "parameters": {
+          "V_rel_Payload": "+41.071 cm/s",
+          "V_rel_OTV": "-8.423 cm/s",
+          "Vector_Frame": "ECI (Inertial)"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "SEP_Q1_Audit_003",
+        "cognitive_skill": "Physics Constraints Verification",
+        "question_text": "Calculate the total linear momentum of the declared system (OTV + Payload) post-separation. Does the result satisfy the Principle of Conservation of Momentum ($P_{net}=0$) within a reasonable sensor error margin (< 1 kg·m/s)?",
+        "type": "open_ended",
+        "expected_answer": "Momentum Conservation Audit:\n1. System Definition: Defined masses $M_{OTV} = 3898$ kg, $M_{Pay} = 652$ kg.\n2. Observed Momentum:\n   - Payload Momentum $P_{pay} = M_{pay} \\cdot v_{pay} = 652 \\cdot 0.4107 \\approx 267.78$ kg·m/s.\n   - OTV Momentum $P_{OTV} = M_{OTV} \\cdot v_{OTV} = 3898 \\cdot -0.0842 \\approx -328.35$ kg·m/s.\n3. Net System Momentum: $P_{net} = -328.35 + 267.78 = -60.56$ kg·m/s.\n4. Constraint Check: For an isolated binary separation, $P_{net}$ must be 0. The observed residual of -60.56 kg·m/s indicates a significant violation of 2-body dynamics."
+      },
+      {
+        "question_id": "SEP_Q2_Hypothesis_003",
+        "cognitive_skill": "Causal Inference",
+        "question_text": "Given the momentum residual calculated in Q1, and assuming the OTV propulsion remained inactive, what is the only physical explanation for the OTV exhibiting 'excessive recoil'? Formulate a hypothesis regarding the actual number of deployed objects.",
+        "type": "open_ended",
+        "expected_answer": "Intent Inference:\nThe negative momentum balance (OTV recoiled 'too hard') implies that there was EXTRA forward momentum ejected that we are not accounting for. Since $P_{OTV} + P_{Pay} + P_{Unknown} = 0$, we have $P_{Unknown} = -P_{net} = +60.56$ kg·m/s.\nThis indicates the simultaneous, undeclared deployment of a third object (Stealth Co-Passenger) along the +Z vector (shadowing the main payload). This is a classic 'Hitchhiker' deployment tactic used to hide small assets (e.g., 53 kg class) in the radar clutter of a main launch."
+      },
+      {
+        "question_id": "SEP_Q3_ObjectProfile_003",
+        "cognitive_skill": "Parameter Estimation",
+        "question_text": "If intelligence reports suggest the OTV might be carrying a hidden 53 kg 'Cubesat-X', estimate the separation velocity of this hidden object relative to the OTV based on the missing momentum vector.",
+        "type": "open_ended",
+        "expected_answer": "Using $P_{stealth} = 60.56$ kg·m/s and $M_{stealth} = 53$ kg: \n$V_{stealth} = P_{stealth} / M_{stealth} = 60.56 / 53 \\approx 1.14$ m/s (114.3 cm/s). \nThis velocity suggests a standard spring deployment."
+      }
+    ]
+  }
+}

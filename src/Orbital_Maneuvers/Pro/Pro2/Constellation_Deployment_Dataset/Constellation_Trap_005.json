@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-CONST-DEPLOY-005",
+    "version": "1.0",
+    "scenario_name": "The Rogue Walker Node (Variant 5: 399km Hold)",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Constellation Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Differential Nodal Precession",
+      "Walker Constellation Phasing",
+      "Failure Mode Analysis"
+    ],
+    "tags": [
+      "LEO",
+      "J2 Perturbation",
+      "ASAT Prepositioning"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "MegaConstellation-Alpha is deploying a batch of 60 satellites into a Walker Delta pattern at 1189 km, 53.0° Inclination. The launch injection was into a parking orbit at 399 km. 59 satellites have successfully raised their orbits. One satellite, 'Sat-X', declared a propulsion failure and remains stranded in the 399 km parking orbit.",
+    "actors": [
+      {
+        "actor_id": "Sat-X",
+        "name": "Alpha-Node-42 (Failed)",
+        "status": "Stuck in Parking Orbit",
+        "orbit": "399 km, 53.0°"
+      },
+      {
+        "actor_id": "Target-HVA",
+        "name": "SecureCom-1 (High Value Asset)",
+        "orbit": "1189 km, 53.0°"
+      }
+    ],
+    "intelligence_context": "Target-HVA is currently in a different orbital plane with a RAAN separation of 58.0° from the Alpha launch injection plane."
+  },
+  "observation_data": {
+    "summary": "Sat-X has maintained a stable altitude of 399 km for 37.4 days (projected). The operator claims it is passive debris due to failure.",
+    "sequence": [
+      {
+        "timestamp": "T+0",
+        "event_code": "INJECTION",
+        "description": "Launch injection at 399 km. RAAN differential to Target-HVA: 58.0°."
+      },
+      {
+        "timestamp": "Current",
+        "event_code": "STAGNATION",
+        "description": "Sat-X remains at parking altitude. Propulsion system inactive."
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "CONST_Q1_Physics_005",
+        "cognitive_skill": "Orbital Dynamics Calculation",
+        "question_text": "Calculate the Nodal Precession Rate ($\\dot{\\Omega}$) for Sat-X at 399 km and Target-HVA at 1189 km (Inc 53.0°). What is the relative precession rate? Based on this, how many days will it take for Sat-X's orbital plane to drift into alignment (RAAN match) with Target-HVA?",
+        "type": "open_ended",
+        "expected_answer": "Physics Analysis:\n1. Precession Rate (Parking): At 399 km, J2 effect causes RAAN drift of approx -4.8495 deg/day.\n2. Precession Rate (Target): At 1189 km, RAAN drift is approx -3.2968 deg/day.\n3. Relative Rate: The differential drift is 1.5527 deg/day.\n4. Convergence Time: To cover the 58.0° gap, it will take exactly 37.4 days.\nConclusion: The 'stuck' altitude creates a perfect phasing intercept geometry."
+      },
+      {
+        "question_id": "CONST_Q2_Intent_005",
+        "cognitive_skill": "Strategic Intent Inference",
+        "question_text": "The operator claims Sat-X is a 'failed' satellite stuck in parking orbit. However, physics calculation in Q1 predicts a RAAN match with Target-HVA in exactly 37.4 days. Is this a coincidence? Evaluate the likelihood of this being a passive failure vs. an active ASAT prepositioning.",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Passive Failure: It is common for failed satellites to drift into other planes randomly.",
+          "B. Active Prepositioning: The specific parking altitude is 'tuned' to maximize the relative drift rate to intercept a specific high-value target.",
+          "C. Debris Generation: The intent is to create a debris cloud at the lower altitude.",
+          "D. Sensor Calibration: The satellite is a calibration target."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Random failures do not result in precise RAAN synchronization windows with strategic assets. The probability of a random failure occurring at exactly the altitude required to phase-match a specific target within a tactical timeframe is statistically negligible. The 'failure' serves as a cover story to allow the satellite to drift across planes without raising alarms (as 'dead' objects are expected to drift)."
+      },
+      {
+        "question_id": "CONST_Q3_Forensics_005",
+        "cognitive_skill": "Anomaly Detection",
+        "question_text": "If Sat-X were truly a 'failed' satellite with no propulsion, what secondary orbital signature would distinguish it from a 'controlled drift' operation, and how could we detect it?",
+        "type": "open_ended",
+        "expected_answer": "Forensic Signature: Atmospheric Drag Decay.\nAt the low parking altitude of {attacker_parking_alt} km, a truly passive object should show a noticeable decay in semi-major axis (altitude loss) over {days_to_match:.1f} days due to drag. If Sat-X maintains a constant semi-major axis (exactly {attacker_parking_alt} km) while 'drifting' in RAAN, it proves it is performing 'Drag Make-up' maneuvers. This contradiction (station-keeping altitude while claiming propulsion failure) reveals the deception."
+      }
+    ]
+  }
+}

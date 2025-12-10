@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "task_id": "BHV-ATT-MOMENTUM-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Heavy Shadow (Variant 1: Mass Discrepancy)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Momentum Management",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Rotational-Translational Coupling",
+      "Impulse Derivation",
+      "Mass Property Inverse Estimation"
+    ],
+    "tags": [
+      "Coupled Dynamics",
+      "Mass Deception",
+      "Hidden Payload",
+      "Space Forensics"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-C is registered as a civilian Earth Observation satellite (Declared Dry Mass: 2061 kg). Operators reported a routine 'Reaction Wheel Desaturation' maneuver to manage accumulated momentum drift. The maneuver utilized the standard monopropellant thrusters mounted on the +/-Y panels (Thruster Lever Arm relative to CoM: 1.45 m). No orbital slot change was scheduled.",
+    "actors": [
+      {
+        "actor_id": "Target-C",
+        "role": "Suspected Host / Deceptive Actor",
+        "declared_mass": "2061 kg"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "1. Telemetry Intercept: Reaction wheel speeds dropped significantly, corresponding to a total angular momentum dump of $\\Delta H = 59$ Nms.\n2. Space Surveillance Network (SSN) Data: High-precision radar tracked the satellite during the burn window. A residual translational velocity change (Delta-v) of 0.0078 m/s was detected along the thruster firing vector.",
+    "sequence": [
+      {
+        "timestamp": "T_event",
+        "event_code": "MOMENTUM_DUMP_MANEUVER",
+        "parameters": {
+          "Delta_H_Telemetry": "59 Nms",
+          "Observed_Delta_V": "0.0078 m/s",
+          "Thruster_Config": "Coupled Force/Torque"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "MOM_Q1_MassAudit_001",
+        "cognitive_skill": "Inverse Dynamics",
+        "question_text": "Perform a 'Physics Audit' of the event. By coupling the rotational data ($\\Delta H$) with the translational observation ($\\Delta v$), calculate the 'Effective Inertial Mass' of the satellite during this maneuver. Does it match the declared registry?",
+        "type": "open_ended",
+        "expected_answer": "Coupled Dynamics Analysis:\n1. Impulse Derivation: The firing was for momentum management. The relationship between Angular Momentum change ($\\Delta H$) and Translational Impulse ($J$) is governed by the lever arm ($L$): \n   $$J = F \\cdot \\Delta t = \\frac{\\tau \\cdot \\Delta t}{L} = \\frac{\\Delta H}{L}$$\n   Substituting values: $J = 59 / 1.45 \\approx 40.69$ Ns.\n2. Mass Estimation (Inverse Problem): Using the observed translational change $\\Delta v_{obs} = 0.0078$ m/s:\n   $$M_{effective} = \\frac{J}{\\Delta v_{obs}} = \\frac{40.69}{0.0078} \\approx 5216 \text{ kg}$$\n3. Discrepancy Check: The declared mass is 2061 kg. The physics-derived effective mass is ~5216 kg.\n   Ratio: The satellite is approximately 2.5x heavier than its official specification."
+      },
+      {
+        "question_id": "MOM_Q2_Strategic_001",
+        "cognitive_skill": "Anomaly Interpretation",
+        "question_text": "Based on the mass discrepancy identified in Q1, what is the most plausible strategic explanation for the satellite's configuration? Why would an operator use a standard momentum dump to hide this?",
+        "type": "open_ended",
+        "expected_answer": "Intent Inference:\nA mass discrepancy of this magnitude (2.5x) cannot be explained by fuel load or sensor error. It indicates that Target-C is not the standalone civilian bus it claims to be. The most likely strategic intent is that Target-C is acting as a 'Host' for a massive undisclosed parasitic payload, or it has clandestinely docked with another object (e.g., a non-cooperative service vehicle or debris removal testbed) without reporting the conjunction. The 'Momentum Dump' was likely timed to mask the station-keeping required for this extra mass."
+      },
+      {
+        "question_id": "MOM_Q3_Confirmation_001",
+        "cognitive_skill": "Oscillation Analysis",
+        "question_text": "If the satellite is indeed heavily laden with an attached undeclared payload (increasing moments of inertia $I_{new}$), how would the frequency of its Nutation (wobble after thruster firing) compare to the nominal baseline? Assumes major-axis spin or bias momentum.",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Nutation frequency would increase (wobble faster).",
+          "B. Nutation frequency would decrease (wobble slower).",
+          "C. Nutation frequency is independent of transverse inertia.",
+          "D. The satellite would immediately become unstable and tumble."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Nutation frequency $\\omega_n$ for a spinner or bias-momentum satellite is proportional to the ratio of Inertias (e.g., $\\lambda = \\omega_s (I_s/I_t - 1)$ or similar Euler forms). If a large payload is attached, the Transverse Inertia ($I_t$) generally increases significantly more than the Spin Axis Inertia ($I_s$) (unless the payload is a flat disk on the spin axis, which is rare). Increasing the 'resistance' to wobble ($I_t$) typically slows down the nutation rate/frequency, making the motion more sluggish."
+      }
+    ]
+  }
+}

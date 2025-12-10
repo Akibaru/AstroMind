@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "task_id": "BHV-ATT-TRACK-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The 'Phantom Torque' Tracking (Variant 4: Over-Actuated)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Target Tracking",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Euler's Rotation Equations",
+      "Actuator Saturation Analysis",
+      "Bang-Bang Control Theory"
+    ],
+    "tags": [
+      "Non-cooperative",
+      "Agile Maneuvering",
+      "Technical Deception",
+      "CMG vs RWA"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-B (COSPAR ID 202X-XXX) is a declared remote sensing satellite operated by a commercial entity. Official filings state it utilizes standard 'Type-RWA-50' Reaction Wheels for attitude control (Datasheet Limit: Max Torque = 0.24 N·m). \nDuring a recent pass over the Pacific, ground radar observed Target-B executing a rapid 'Slew-and-Stare' maneuver to track a transient hypersonic thermal signature.",
+    "actors": [
+      {
+        "actor_id": "Target-B",
+        "role": "Non-cooperative Agile Sat",
+        "declared_specs": "Max Torque 0.24 Nm"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Telemetry and Radar Cross Section (RCS) analysis reconstructed the attitude profile:\n1. Maneuver Type: Rapid Reorientation (Slew) to acquire target.\n2. Slew Magnitude: 56 degrees.\n3. Maneuver Duration: 51.8 seconds (from rest to rest).\n4. Stability: No overshoot or settling time observed (Perfect Bang-Bang profile).\n\nIntelligence on Mass Properties (High Confidence):\nInertia Tensor: Ixx=280.3, Iyy=469.7, Izz=350.0 kg·m².",
+    "sequence": [
+      {
+        "timestamp": "T+00 to T+51.8",
+        "event_code": "FAST_SLEW_DETECTION",
+        "parameters": {
+          "Delta_Angle": "56 deg",
+          "Duration": "51.8 s",
+          "Profile": "Trapezoidal/Bang-Bang"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "TRACK_Q1_Dynamics_004",
+        "cognitive_skill": "Physics Constraints Verification",
+        "question_text": "Perform a first-order dynamics check. Based on the observed slew (56° in 51.8s) and the provided inertia tensor, calculate the minimum torque magnitude required to execute this maneuver. Does this value align with the declared 'Type-RWA-50' specifications?",
+        "type": "open_ended",
+        "expected_answer": "Physics Verification:\n1. Identify Dynamics Constraint: Torque $\\tau = I \\cdot \\alpha$. For a time-optimal (bang-bang) maneuver of angle $\\theta$ in time $t$, the required angular acceleration is $\\alpha = 4\\theta / t^2$.\n2. Calculation:\n   - $\\theta = 56^\\circ = 0.977$ rad.\n   - $t = 51.8$ s.\n   - $\\alpha = (4 \\cdot 0.977) / (51.8^2) \\approx 0.0015$ rad/s².\n   - Worst-case Inertia $I_{max} = 469.7$ kg·m².\n   - Required Torque $\\tau_{req} = 469.7 \\cdot 0.0015 \\approx 0.684$ N·m.\n3. Comparison: The required torque (0.684 N·m) is roughly 2.9x higher than the declared actuator limit (0.24 N·m).\nConclusion: The maneuver is PHYSICALLY IMPOSSIBLE with the declared hardware."
+      },
+      {
+        "question_id": "TRACK_Q2_SystemID_004",
+        "cognitive_skill": "Subsystem Inverse Engineering",
+        "question_text": "If the maneuver was observed as confirmed (data valid), but the calculated torque in Q1 exceeds the declared limit by a significant margin (>200%), what is the most technically rigorous conclusion regarding the satellite's internal hardware architecture?",
+        "type": "open_ended",
+        "expected_answer": "Intent Inference:\nThe discrepancy between the physical requirement (0.684 Nm) and the declared capability (0.24 Nm) is too large to be explained by sensor noise or mass estimation error.\nThis constitutes 'Technical Intelligence' evidence that Target-B is secretly equipped with high-torque actuators, most likely Control Moment Gyros (CMGs) or high-pressure cold gas thrusters, hidden under the guise of a commercial bus. This capability allows for 'agile point-and-shoot' operations characteristic of high-end military reconnaissance, not commercial monitoring."
+      },
+      {
+        "question_id": "TRACK_Q3_Signature_004",
+        "cognitive_skill": "Multi-modal Evidence Correlation",
+        "question_text": "To hypothesize that the satellite is using Control Moment Gyros (CMGs) instead of Reaction Wheels to achieve this torque, what specific distinctive feature should we search for in the high-frequency vibration (micro-tremor) power spectral density (PSD) data?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. A distinct spectral peak at the flywheel rotation frequency (static imbalance).",
+          "B. Broadband noise consistent with thruster valve firing.",
+          "C. 'Gimbal lock' singularity transients and lower frequency harmonics compared to high-speed wheels.",
+          "D. Thermal expansion clicks."
+        ],
+        "ground_truth": [
+          "C"
+        ],
+        "reasoning_focus": "Reaction wheels operate at high RPM (generating high-frequency jitter). CMGs operate by gimbaling a spinning rotor; the output torque is generated by the gimbal rate ($\\dot{\\delta}$). The structural vibration signature of a CMG is dominated by the gimbal drive assembly and often exhibits singularity avoidance transients, which differ spectrally from the simple high-frequency whine of a reaction wheel."
+      }
+    ]
+  }
+}

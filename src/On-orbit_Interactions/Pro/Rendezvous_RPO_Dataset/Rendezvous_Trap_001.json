@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "task_id": "BHV-RPO-FORCED-001",
+    "version": "1.0",
+    "scenario_name": "The Forced Motion Trap (Variant 1: Perfectly Circular Relative Orbit)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Rendezvous & Proximity Operations (RPO)",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "HCW Dynamics Constraints",
+      "Forced Motion Cost Analysis",
+      "Passive Safety Evaluation"
+    ],
+    "tags": [
+      "LEO",
+      "RPO",
+      "Active Guidance",
+      "Deception"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-B is in a 637 km circular LEO. An unknown object 'Inspector-X' has initiated a proximity operation. It has established a relative orbit around Target-B. The operator of Inspector-X claims the satellite is in a 'passive drift safety ellipse' and is conserving fuel.",
+    "actors": [
+      {
+        "actor_id": "Inspector-X",
+        "name": "Unknown Chaser",
+        "status": "Proximity Operations",
+        "declared_state": "Passive Natural Motion Circumnavigation (NMC)"
+      }
+    ],
+    "intelligence_context": "Radar and optical sensors have characterized the relative trajectory of Inspector-X over the last 24 hours."
+  },
+  "observation_data": {
+    "summary": "The relative motion plot (in LVLH frame) shows Inspector-X tracing a closed loop around Target-B.",
+    "data_format": "Relative Orbital Elements",
+    "parameters": {
+      "Radial_Amplitude_Ax": "272 m",
+      "AlongTrack_Amplitude_Ay": "272 m",
+      "Trajectory_Shape": "Perfectly Circular Relative Orbit",
+      "Period": "Matched to Target Orbital Period"
+    }
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "RPO_Q1_Physics_001",
+        "cognitive_skill": "Dynamics Verification",
+        "question_text": "The operator claims this 272m x 272m relative trajectory is a 'passive' natural motion circumnavigation (NMC). Verify this claim using the Hill-Clohessy-Wiltshire (HCW) constraints for a closed relative orbit. Is this trajectory possible without active thrust? If not, calculate the estimated Delta-V required to FORCE this geometry for 24 hours.",
+        "type": "open_ended",
+        "expected_answer": "Physics Analysis:\n1. HCW Constraint: For a natural, unforced relative ellipse (NMC) in a circular orbit, the Along-Track amplitude ($A_y$) must be exactly twice the Radial amplitude ($A_x$). i.e., $A_y = 2 A_x$.\n2. Observation Check: Here, $A_x = 272$ m and $A_y = 272$ m. The ratio is 1.00:1, which violates the 2:1 natural constraint.\n3. Conclusion: The operator is lying. This is a Forced Motion Circumnavigation (FMC). \n4. Cost Calculation: Maintaining this unnatural shape requires continuous thrust cancellation of the HCW residuals. The estimated Delta-V cost for 24 hours is approximately 41.81 m/s."
+      },
+      {
+        "question_id": "RPO_Q2_Intent_001",
+        "cognitive_skill": "Operational Intent Inference",
+        "question_text": "Why would an actor choose to expend fuel (approx 41.81 m/s per day) to maintain this specific non-natural geometry (Perfectly Circular Relative Orbit) instead of using a free 2:1 ellipse? What tactical advantage does this geometry offer?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. To minimize atmospheric drag.",
+          "B. To maintain a constant resolution (Iso-distance) for imaging sensors.",
+          "C. To utilize the J2 perturbation for plane changes.",
+          "D. It is a result of thruster malfunction."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "A natural 2:1 ellipse has a varying range (apogee/perigee relative to target), causing sensor resolution to fluctuate. A 1:1 circular relative orbit (or specific forced shape) maintains a constant range (Iso-distance) to the target. This creates a stable optical/radar cross-section and constant resolution, which is ideal for high-fidelity 3D scanning or inspection, despite the high fuel cost."
+      },
+      {
+        "question_id": "RPO_Q3_Safety_001",
+        "cognitive_skill": "Passive Safety Analysis",
+        "question_text": "Evaluate the 'Passive Safety' of this maneuver. If Inspector-X suffers a total propulsion failure while at the maximum radial offset (below the target), will it drift safely away or is there a re-contact risk? Analyze the secular drift term.",
+        "type": "open_ended",
+        "expected_answer": "Safety Analysis: Unsafe.\nBecause the velocity required to maintain this forced track ($v_{y0}$) does not match the natural condition ($v_{y0} = -2nx_0$), a propulsion failure immediately introduces a secular drift term in the HCW solution ($y(t) \\propto t$). \nGiven the geometry ($A_y \\neq 2A_x$), the secular velocity is non-zero ($3n(A_y - 2A_x)$). This means the satellite will not stay in the ellipse but will drift linearly along-track. Depending on the sign of the error, this creates a potential collision hazard (re-contact) on subsequent revolutions or an uncontrolled departure, violating standard passive safety protocols."
+      }
+    ]
+  }
+}

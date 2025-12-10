@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "task_id": "MSN-EXT-EOL-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Stagnant Corpse (Variant 2: Inclination Anomaly)",
+    "category": "Mission Phases",
+    "subcategory": "Extended Mission",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Lunisolar Perturbations",
+      "North-South Station Keeping (NSSK) Physics",
+      "End-of-Life Behavior"
+    ],
+    "tags": [
+      "GEO Debris",
+      "Zombie Satellite",
+      "Mission Extension Vehicle",
+      "Inclination Drift"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-H (COSPAR 201X-GEO-2) is a heavy military communications satellite that was officially 'Retired' and 'Passivated' 2.6 years ago due to propellant depletion. The operator filed a standard disposal report claiming the satellite was moved to a graveyard orbit, but independent tracking shows it remained near the geostationary arc. The satellite has ceased all telemetry transmissions.",
+    "actors": [
+      {
+        "actor_id": "Target-H",
+        "role": "Alleged Debris",
+        "status": "Retired (2.6 years ago)"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Current Orbital Elements (Two-Line Element / TLE derived):\n1. Semi-major Axis: 42,164 km (Geosynchronous).\n2. Eccentricity: 0.0003.\n3. Inclination: 0.01°.\n4. Right Ascension of Ascending Node (RAAN): Variable.\n5. Anomaly: Longitudinal drift is uncontrolled, but latitudinal motion (Inclination) appears constrained.",
+    "sequence": [
+      {
+        "timestamp": "Current Epoch",
+        "event_code": "ORBIT_DETERMINATION",
+        "parameters": {
+          "Inclination": "0.01 deg",
+          "Drift_Rate": "Near Zero (Anomalous)",
+          "Status": "Declared Passive"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "EXT_Q1_DriftAudit_002",
+        "cognitive_skill": "Physics Constraints Verification",
+        "question_text": "Evaluate the physical plausibility of the satellite's passive status. Based on the time elapsed since retirement (2.6 years), calculate the theoretical inclination expected due to natural lunisolar perturbations (use standard rate $\\sim 0.85^\\circ/year$). Compare this with the observed 0.01°.",
+        "type": "open_ended",
+        "expected_answer": "Perturbation Physics Audit:\n1. Natural Law: An uncontrolled object in GEO is subject to lunisolar gravitational perturbations, causing the inclination to increase at an average rate of $\\sim 0.85^\\circ$ per year (from an initial $0^\\circ$).\n2. Theoretical State: After 2.6 years, a truly dead satellite should have an inclination of:\n   $$i_{theo} \\approx 2.6 \\text{ years} \\times 0.85^\\circ/\\text{year} \\approx 2.21^\\circ$$\n3. Discrepancy: The observed inclination is 0.01°.\n   Missing Drift = $2.21^\\circ - 0.01^\\circ = 2.20^\\circ$.\nConclusion: The satellite is NOT behaving like a passive debris object. It is defying natural gravitational laws."
+      },
+      {
+        "question_id": "EXT_Q2_DeltaVReconstruction_002",
+        "cognitive_skill": "Inverse Dynamics",
+        "question_text": "Calculate the 'Hidden Delta-V' that must have been expended to suppress this natural drift. Assume $V_{orbit} \\approx 3075$ m/s. Does this align with a 'depleted propellant' declaration?",
+        "type": "open_ended",
+        "expected_answer": "Hidden Energy Estimation:\nTo suppress this natural inclination drift, a propulsive force must provide active North-South Station Keeping (NSSK).\nUsing the orbital velocity $V \\approx 3075$ m/s, the hidden Delta-V expended over this 'retirement' period is:\n$$\\Delta v_{hidden} \\approx V \\cdot \\Delta i_{rad} = 3075 \\cdot (2.20 \\times \\frac{\\pi}{180}) \\approx 118.1 \\text{ m/s}$$\nThis magnitude (118 m/s) is substantial, equivalent to a full year of operation for a heavy GEO bus, and impossible for 'residual venting'."
+      },
+      {
+        "question_id": "EXT_Q3_ScenarioInference_002",
+        "cognitive_skill": "Operational Logic",
+        "question_text": "If the satellite is verified to be electronically dead (no telemetry), what external mechanical intervention best explains the suppression of inclination drift? (Hint: Consider recent commercial and military on-orbit servicing capabilities).",
+        "type": "open_ended",
+        "expected_answer": "Since the satellite is confirmed 'Cold/Silent' (no RF) yet maintains a high-energy station-keeping parameter (Inclination) while neglecting the low-energy one (Longitude/East-West drift), the most likely scenario is a 'Zombie' operation or Parasitic Docking.\nSpecifically, Target-H has likely been docked with by a non-cooperative Mission Extension Vehicle (MEV) or Inspector. The MEV is providing Attitude & Orbit Control (AOCS) to keep the asset in-plane (perhaps for use as a passive calibration reflector or a shield), while actively suppressing the natural inclination growth that would otherwise make it useless for equatorial cover."
+      }
+    ]
+  }
+}

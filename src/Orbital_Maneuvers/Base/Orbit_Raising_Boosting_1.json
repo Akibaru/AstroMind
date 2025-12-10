@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-ORB-HELLX-004",
+    "version": "1.0",
+    "scenario_name": "Orbit Raising Boost with Masked Vector Bias and Thermal-EIRP Coupling",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Orbit Raising / Boost",
+    "tags": ["GEO-Drift→Slot", "Perigee-Raise", "Thrust-Vector-Bias", "Thermal-EIRP-Coupling", "Masking-Narrative"]
+  },
+  "scenario_definition": {
+    "background_summary": "Actor C announces a routine perigee-raise to reduce station-keeping cost before slot insertion. However, reconstructed burns show a persistent cross-track component inconsistent with fuel-optimal steering by ~0.6–0.8 cm/s per burn. During each burn, C’s EIRP patterns show micro-lobe excursions toward a sensitive ground theater, and multi-spectral IR indicates atypical radiator gradients implying load redistribution. Accelerometer data embedded in telemetry uses a schema later found to misreport scale factors by +4%, but only during burns. Public narrative: 'valve temperature compensation testing.'",
+    "actors": [
+      { "actor_id": "C", "name": "GeoBus-C", "type": "Dual-Use GEO", "operator": "State-Run", "orbit_regime": "GTO→GEO→Slot", "known_status": "Boosting" },
+      { "actor_id": "GND", "name": "Theater-G", "type": "Ground Region of Interest", "operator": "N/A", "orbit_regime": "Ground", "known_status": "Target of interest" }
+    ],
+    "intelligence_context": "Is C masking a covert ground-track phase retune to optimize ISR look angles under the guise of orbit-raising? Confounders: telemetry scale-factor masquerade, thermal/EIRP coupling, and near-optimal—but biased—steering."
+  },
+  "observation_data": {
+    "summary": "Three boosts with small cross-track biases; concurrent EIRP micro-lobes toward Theater-G; burn-only accelerometer scale-factor changes; radiator thermal gradients shift.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      { "timestamp": "2025-05-12T04:00:00Z", "event_code": "BOOST_1", "description": "ΔV commanded 28.0 cm/s; reconstructed cross-track +0.7 cm/s.", "parameters": { "dv_cmps_cmd": 28.0, "xt_bias_cmps": 0.7 } },
+      { "timestamp": "2025-05-13T04:00:00Z", "event_code": "EIRP_MICROLOBE", "description": "EIRP excursion +3.2 dB toward Theater-G during burn.", "parameters": { "delta_db": 3.2, "beam_az_deg": 217 } },
+      { "timestamp": "2025-05-14T04:00:00Z", "event_code": "ACCEL_SCHEMA_SHIFT", "description": "Accel scale-factor +4% only during burns.", "parameters": { "scale_bias_pct": 4 } },
+      { "timestamp": "2025-05-14T04:06:00Z", "event_code": "THERMAL_GRADIENT", "description": "Radiator ΔT pattern shifts; load redistribution inferred.", "parameters": { "delta_c": 2.4, "panel_ids": [2, 5] } }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "ORB_Q1_HellOmega",
+        "cognitive_skill": "Trajectory-economics + RF/thermal forensics under telemetry masquerade",
+        "question_text": "Which explanation best fits: (i) repeatable cross-track bias degrading fuel optimality, (ii) burn-coincident EIRP micro-lobes toward Theater-G, (iii) burn-only accelerometer scale-factor inflation, and (iv) radiator gradients indicating internal load re-route?",
+        "type": "single_choice",
+        "choices": [
+          "A. Pure perigee-raise with benign valve-temperature compensation; accel bias is a known artifact; EIRP lobes incidental.",
+          "B. Covert phase retune to achieve desired look-angle cadence over Theater-G, masked as perigee-raise by telemetry scale inflation and controlled vector bias.",
+          "C. Thruster gimbal miscalibration creating cross-track leakage; operators exploit burns to test RF chains coincidentally.",
+          "D. Third-party spoofing of EIRP measurements; C’s trajectory is fuel-optimal and telemetry schema drift explains the rest."
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "ORB_Q2_TestPlan",
+        "cognitive_skill": "Disentangling propulsion bias from sensor-scale fraud",
+        "question_text": "Propose a test plan to separate genuine thrust-vector bias from accelerometer scale-factor fraud and RF opportunism. Include SLR closure, Doppler arcs, thermal phase-lag tests, and what posterior odds trigger attribution.",
+        "type": "open_ended",
+        "expected_answer": "Use SLR/Doppler to close ΔV vectors independent of on-board accel; map micro-lobes vs burn timing; verify radiator ΔT phase lag consistent with internal power reroute; attribute if cross-track bias persists across burns and odds>12:1 after removing scale-factor inflation."
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "Only B coherently accounts for the simultaneous cross-track bias, targeted EIRP excursions, burn-gated accel scale inflation, and thermal load re-routing. Benign compensation or random gimbal error cannot explain the theater-directed patterning.",
+    "key_evidence_summary": [
+      { "finding": "Repeatable vector bias", "description": "Economically irrational unless achieving a covert phase objective." },
+      { "finding": "Burn-gated telemetry bias", "description": "Classic masking signature aligning narrative to maneuver." }
+    ]
+  }
+}

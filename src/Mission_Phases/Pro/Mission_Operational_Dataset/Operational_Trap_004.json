@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "task_id": "MSN-OPS-STATIONKEEPING-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The Kite Anomaly (Variant 4: High AMR)",
+    "category": "Mission Phases",
+    "subcategory": "Operational",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Solar Radiation Pressure (SRP) Modeling",
+      "Area-to-Mass Ratio (AMR) Estimation",
+      "Perturbation Force Audit"
+    ],
+    "tags": [
+      "GEO Operations",
+      "Non-Gravitational Perturbations",
+      "SIGINT Signature",
+      "Station Keeping Analysis"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-G (COSPAR 202X-GEO-4) is a declared commercial communications satellite station-keeping at 97°E. The operator registered the vehicle as a standard 'EuroStar-3000' class bus (Dry Mass: 4622 kg, Projected Surface Area: ~74 $m^2$). The satellite performs regular East-West Station Keeping (EWSK) maneuvers to manage its eccentricity vector relative to the geostationary box.",
+    "actors": [
+      {
+        "actor_id": "Target-G",
+        "role": "High-AMR Object",
+        "declared_spec": "Area 74 m^2, Mass 4622 kg"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "1. Maneuver Reconstruction: Over a 15-day period, SSA tracking identified a series of small, frequent thruster firings.\n2. Delta-V Audit: The cumulative Delta-V expended solely for eccentricity control (counteracting solar pressure) was measured at 0.8784 m/s.\n3. Environment: Solar activity was nominal ($P_{sun} \\approx 4.56 \\mu Pa$). Assumed reflectivity coefficient $C_R = 1.5$.",
+    "sequence": [
+      {
+        "timestamp": "Day 15",
+        "event_code": "EWSK_AUDIT",
+        "parameters": {
+          "Total_Delta_V": "0.8784 m/s",
+          "Maneuver_Type": "Eccentricity Control / SRP Cancellation",
+          "Period": "15 days"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "OPS_Q1_SRPAudit_004",
+        "cognitive_skill": "Perturbation Physics",
+        "question_text": "Perform a 'Force Audit' on the station-keeping data. Calculate the theoretical accumulated Delta-V required to counteract Solar Radiation Pressure (SRP) for the declared bus configuration ($C_R=1.5$) over 15 days. Compare this with the observed consumption of 0.8784 m/s.",
+        "type": "open_ended",
+        "expected_answer": "Perturbation Analysis:\n1. Theoretical Acceleration ($a_{theory}$): Based on declared specs:\n   $$F_{SRP} = P_{sun} C_R A = 4.56e-6 \\cdot 1.5 \\cdot 74 \\approx 0.0005 \\text{ N}$$\n   $$a_{theory} = F/m = 0.0005 / 4622 \\approx 1.10e-07 \\text{ m/s}^2$$\n   Expected $\\Delta v = a \\cdot t = 1.10e-07 \\cdot (15 \\cdot 86400) \\approx 0.1419 \\text{ m/s}$.\n2. Observed Acceleration ($a_{obs}$):\n   $$a_{obs} = \\Delta v_{obs} / t = 0.8784 / (15 \\cdot 86400) \\approx 6.78e-07 \\text{ m/s}^2$$\n3. Discrepancy:\n   Ratio $a_{obs} / a_{theory} = 0.8784 / 0.1419 \\approx 6.2$.\nConclusion: The satellite is experiencing a Solar Radiation Pressure force 6.2 times larger than physically possible for the declared bus."
+      },
+      {
+        "question_id": "OPS_Q2_StructuralInference_004",
+        "cognitive_skill": "Inverse Parameter Estimation",
+        "question_text": "Based on the discrepancy found in Q1, estimate the 'Effective Projected Area' of the satellite. What does this calculated area imply about the satellite's true physical configuration in orbit?",
+        "type": "open_ended",
+        "expected_answer": "Configuration Inference:\nSince SRP acceleration is linearly proportional to the Area-to-Mass Ratio (AMR), and the mass is constrained by launch capability, the Area must be the variable. \n$$A_{effective} \\approx A_{declared} \\times 6.2 \\approx 457 \\text{ m}^2$$\nAn effective area of 457 $m^2$ on a GEO platform is indicative of a massive deployed structure that was not in the public registry. This is known as the 'Kite' signature."
+      },
+      {
+        "question_id": "OPS_Q3_StrategicClassification_004",
+        "cognitive_skill": "Domain Knowledge Application",
+        "question_text": "In the context of Geostationary operations, what specific class of military payload is historically associated with such anomalously high Area-to-Mass Ratios and SRP drift rates?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Kinetic Kill Vehicle (KKV).",
+          "B. SIGINT/ELINT Heavy Platform (Large Mesh Antenna).",
+          "C. Laser Communications Relay.",
+          "D. Nuclear Thermal Propulsion Testbed."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Large mesh antennas (tens of meters in diameter) create a huge cross-section for sunlight, acting like a solar sail. This forces the satellite to expend significantly more propellant on North-South and East-West station keeping compared to a compact KKV or laser relay. The 'High-AMR' signature is the classic fingerprint of a strategic listening post."
+      }
+    ]
+  }
+}

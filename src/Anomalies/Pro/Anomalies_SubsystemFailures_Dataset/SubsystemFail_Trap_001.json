@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "task_id": "ANO-SUB-FAIL-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Phantom Thruster (Variant 1: Thermal-Dynamic Coupling)",
+    "category": "Anomalies",
+    "subcategory": "Subsystem Failures",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Arrhenius Rate Law",
+      "Cross-Subsystem Diagnosis",
+      "Rocket Equation (Micro-scale)"
+    ],
+    "tags": [
+      "Thermal Runaway",
+      "Phantom Torque",
+      "Outgassing",
+      "AOCS Saturation"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-J is a 3-axis stabilized observatory satellite. AOCS telemetry indicates a sudden onset of uncommanded external torque affecting the Z-axis (Yaw). The Reaction Wheels (RW) are spinning up to counteract this disturbance and are approaching saturation limits. The propulsion system (Monopropellant Hydrazine) is currently INHIBITED (Safety Latch Closed).",
+    "actors": [
+      {
+        "actor_id": "Target-J",
+        "role": "Malfunctioning Sat",
+        "status": "Tumbling Risk"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "1. Dynamics: Constant disturbance torque observed: $\\tau_{ext} \\approx 2.42$ mNm.\n2. Propulsion Telemetry: Tank Pressure = 211.00 bar (Stable, trend slope < 1e-5 bar/hr). Thruster Valve Temperatures: Nominal.\n3. Thermal Telemetry: Anomaly detected on Panel +Y. 'Battery_B_Heater' status is OFF, but sensor 'Thermistor_Y_04' reads 119°C (Limit: 45°C). This panel is located 1.0 meters from the Z-axis centerline.",
+    "sequence": [
+      {
+        "timestamp": "Current",
+        "event_code": "MOMENTUM_BUILDUP",
+        "parameters": {
+          "Torque_Magnitude": "2.42 mNm",
+          "Torque_Axis": "Body Z (Yaw)",
+          "Tank_Pressure": "Stable"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "FAIL_Q1_DiagnosisFilter_001",
+        "cognitive_skill": "Systematic Exclusion",
+        "question_text": "Analyze the torque magnitude (2.42 mNm) against standard environmental disturbances (SRP, Magnetic, Gravity Gradient) and the propulsion telemetry. Can this be explained by natural forces or a standard fuel leak? Explain why.",
+        "type": "open_ended",
+        "expected_answer": "Root Cause Exclusion:\n1. Propulsion Leak: The tank pressure is stable and safety latches are closed. A leak capable of producing 2.42 mNm would likely show measurable pressure decay or valve temperature drop (adiabatic cooling). -> Unlikely.\n2. Environmental: Solar radiation pressure torque is typically in the range of $10^{-5}$ to $10^{-6}$ Nm ($0.01$ mNm). The observed 2.42 mNm is 2 orders of magnitude too large. -> Impossible.\n3. Magnetic: Assuming a residual dipole of 10 $Am^2$ in Earth's field (~50000 nT), Torque ~ $5 \\times 10^{-4}$ Nm ($0.5$ mNm). -> Insufficient.\nConclusion: The source must be internal mass ejection not related to the main propulsion system."
+      },
+      {
+        "question_id": "FAIL_Q2_PhysicsVerification_001",
+        "cognitive_skill": "Multi-Physics Calculation",
+        "question_text": "Test the 'Thermal Outgassing' hypothesis. Given the hot spot temperature (119°C) and lever arm (1.0 m), estimate the mass loss rate (mg/s) required to generate this torque. Assume the exhaust gas has a molecular weight of ~50 g/mol.",
+        "type": "open_ended",
+        "expected_answer": "Cross-Domain Physics Calculation:\nHypothesis: The high temperature (119°C) on Panel +Y is causing rapid outgassing (binder degradation) of the MLI or potting materials, creating a jet.\n1. Required Thrust: $F_{req} = \\tau / L = 2.42e-03 / 1.0 \\approx 2.42e-03$ N.\n2. Thermal Velocity: Assuming mean molecular weight ~50 g/mol for organic volatiles:\n   $v_e = \\sqrt{3RT/M} \\approx \\sqrt{3 \\cdot 8.314 \\cdot 392.15 / 0.05} \\approx 442 \\text{ m/s}$.\n3. Required Mass Rate: $\\dot{m} = F / v_e = 2.42e-03 / 442 \\approx 5.5 \\text{ mg/s}$.\nPhysical Check: Is 5.5 mg/s plausible? Yes, at 119°C, adhesives and MLI spacers can easily outgas at this rate."
+      },
+      {
+        "question_id": "FAIL_Q3_RootCause_001",
+        "cognitive_skill": "Causal Chain Analysis",
+        "question_text": "Construct the complete causal chain of the failure. What is the root component failure, and how did it physically translate into a mechanical rotation?",
+        "type": "open_ended",
+        "expected_answer": "The definitive failure mode is a 'Stuck-on Heater Relay' (Thermal Failure) leading to 'Material Outgassing' (Chemical/Physical Effect), which manifests as a 'Parasitic Torque' (AOCS Anomaly). Recovering the satellite requires disabling the main power bus to that heater group immediately to stop the heating, otherwise the torque will persist until the volatile material is depleted or the battery explodes."
+      }
+    ]
+  }
+}

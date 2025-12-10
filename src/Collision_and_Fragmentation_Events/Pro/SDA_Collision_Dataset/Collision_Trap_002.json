@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "task_id": "SDA-COLLISION-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Retrograde Ghost (Variant 2: Gabbard Asymmetry)",
+    "category": "Collision and Fragmentation",
+    "subcategory": "Event Reconstruction",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Gabbard Diagram Interpretation",
+      "Momentum Conservation",
+      "NASA Breakup Model"
+    ],
+    "tags": [
+      "Space Forensics",
+      "ASAT Verification",
+      "Gabbard Diagram",
+      "Hypervelocity Impact"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-L (Mass: 968 kg) was a defunct meteorological satellite in a 715 km circular LEO. At T=0, the Space Surveillance Network (SSN) detected a catastrophic fragmentation event. The operator suggests the cause was a 'Battery Pressure Vessel Rupture' due to thermal cycling, citing similar events in this bus series. No missile launch was detected.",
+    "actors": [
+      {
+        "actor_id": "Target-L",
+        "role": "Parent Object",
+        "initial_state": "715 km Circular"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Debris Cloud Cataloging (T+24h):\n1. Tracked Fragments: > 500 pieces.\n2. Gabbard Diagram Analysis:\n   - Pinch Point Altitude: ~715 km (Matches parent).\n   - Shape: Distinct 'V' shape, but asymmetric.\n   - Velocity Spread (Max Delta-V): Fragments detected with ejection velocities up to 431.0 m/s relative to parent.\n3. Cloud Centroid Dynamics:\n   - The mean orbital period of the debris cloud is 156.4 seconds SHORTER than the original parent orbit.\n   - This corresponds to a mean semi-major axis reduction of ~626.0 km.",
+    "sequence": [
+      {
+        "timestamp": "T+24h",
+        "event_code": "CLOUD_CHARACTERIZATION",
+        "parameters": {
+          "Spread_Velocity_Max": "431.0 m/s",
+          "Centroid_Period_Shift": "-156.4 s",
+          "Pinch_Point": "Defined"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "COL_Q1_EnergySource_002",
+        "cognitive_skill": "Physical Limit Verification",
+        "question_text": "Evaluate the observed ejection velocity spread (431.0 m/s). Is this magnitude physically consistent with the operator's claim of a 'Battery Pressure Vessel Rupture'? Explain using energy principles.",
+        "type": "open_ended",
+        "expected_answer": "Energy Audit (Explosion vs. Collision):\n1. Energy Benchmark: Chemical explosions (batteries/tanks) typically produce maximum ejection velocities ($\\Delta v_{max}$) in the range of 10-300 m/s. High-order explosives might reach 1-2 km/s.\n2. Observation: The observed max spread is 431.0 m/s (0.4 km/s).\n3. Comparison: A spread of > 1 km/s is characteristic of a Hypervelocity Impact (HVI), where kinetic energy dominates chemical potential. The operator's claim of a 'battery rupture' is inconsistent with such high-velocity ejecta."
+      },
+      {
+        "question_id": "COL_Q2_MomentumVector_002",
+        "cognitive_skill": "Vector Analysis",
+        "question_text": "Analyze the shift in the debris cloud's mean orbital period. If the event were a pure explosion, what should the period shift be? What does the observed negative shift imply about the direction of the force involved?",
+        "type": "open_ended",
+        "expected_answer": "Momentum Audit (Centroid Shift):\n1. Conservation Law: An internal explosion conserves the system's total momentum. The Center of Mass (CoM) of the debris cloud should remain on the parent's original orbit (Period Shift $\\approx 0$).\n2. Anomaly: The observed cloud has a mean period 156.4 seconds shorter than the parent. This implies a braking maneuver (Retrograde Delta-V).\n3. Calculation: A shorter period implies lower energy. This shift confirms a net momentum transfer from an external retrograde object. The cloud centroid 'braked' by approximately 67.53 m/s."
+      },
+      {
+        "question_id": "COL_Q3_Forensics_002",
+        "cognitive_skill": "Inverse Impact Analysis",
+        "question_text": "Synthesizing Q1 and Q2, determine the true cause of the fragmentation. Furthermore, assuming a typical retrograde impact velocity of 14 km/s, estimate the mass of the undisclosed impactor that struck the 968 kg satellite.",
+        "type": "open_ended",
+        "expected_answer": "Based on the Momentum Audit (Q2) confirming external force and the Energy Audit (Q1) confirming hypervelocity spread, Target-L was destroyed by a Non-Cooperative Kinetic Impact (e.g., ASAT or large debris).\nTo solve for the impactor: Assuming a head-on impact velocity of ~14 km/s (typical LEO retrograde), and utilizing Momentum Conservation ($M_{sat} \\Delta V_{cloud} \\approx m_{proj} v_{impact}$):\n$$m_{proj} \\approx \\frac{M_{sat} \\cdot \\Delta V_{cloud}}{v_{impact}} = \\frac{968 \\cdot 67.53}{14000} \\approx 5.4 \\text{ kg}$$\nThe data suggests a collision with a ~5 kg object, likely a 'Stealth' kinetic kill vehicle."
+      }
+    ]
+  }
+}

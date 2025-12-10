@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "task_id": "BHV-ME-C-001",
+    "version": "1.0",
+    "scenario_name": "Extended Mission with Orbital Rerouting",
+    "category": "Intent Inference",
+    "subcategory": "Mission_Extension",
+    "tags": ["Mission Extension", "Orbital Rerouting", "Intent Shift"]
+  },
+  "scenario_definition": {
+    "background_summary": "ExtendSat (State M's Earth observer) extends its mission for 'space weather research' but maneuvers to a polar orbit over State L's missile test ranges, using 30% of remaining fuel (far more than needed for space weather studies). 85% of its imaging time targets these ranges.",
+    "actors": [
+      {
+        "actor_id": "A1",
+        "name": "ExtendSat",
+        "type": "Earth Observation Satellite (Extended Mission)",
+        "operator": "State M",
+        "orbit_regime": "Polar orbit over State L's missile ranges",
+        "status": "Mission extension with suspicious orbital rerouting."
+      },
+      {
+        "actor_id": "A2",
+        "name": "State L's Missile Test Ranges",
+        "type": "Military Facilities",
+        "operator": "State L",
+        "status": "Repeatedly overflown by ExtendSat."
+      }
+    ],
+    "intelligence_context": "ExtendSat's rerouting raises concerns about mission creep – exploiting extended operations to repurpose the satellite for military intelligence gathering, violating norms of declared mission purposes."
+  },
+  "observation_data": {
+    "summary": "ExtendSat's new orbit covers 70% of State L's missile test ranges. Its sensor activation correlates 78% with State L's historical test schedules. State M provides no technical justification for the orbit change, which is unnecessary for space weather research (better conducted in sun-synchronous orbit).",
+    "sequence": [
+      {"timestamp": "2026-06-01T00:00:00Z", "event": "EXTENSION_ANNOUNCED", "data": "Declared purpose: space weather research"},
+      {"timestamp": "2026-06-05T00:00:00Z", "event": "ORBITAL_REROUTING", "data": "30% fuel used for polar orbit maneuver"},
+      {"timestamp": "2026-06-10T00:00:00Z", "event": "TARGETING_PATTERN", "data": "85% imaging time over missile ranges; 78% correlation with historical test times"}
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Mission_Creep_Intent",
+        "cognitive_skill": "Repurposing Analysis",
+        "question_text": "What is the most plausible intent behind ExtendSat's orbital rerouting during mission extension?",
+        "type": "single_choice",
+        "choices": [
+          "A. Technical necessity to avoid space debris in the original sun-synchronous orbit",
+          "B. Exploiting extended mission to conduct surveillance of State L's missile activities",
+          "C. Valid space weather research requiring polar coverage (coincidentally over missile ranges)",
+          "D. Preparation for a cooperative data-sharing agreement with State L (undisclosed due to sensitivity)"
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "Q2_Fuel_Expenditure",
+        "cognitive_skill": "Resource Prioritization Analysis",
+        "question_text": "Why is the use of 30% remaining fuel for rerouting significant?",
+        "type": "single_choice",
+        "choices": [
+          "A. Space weather research does not justify such fuel expenditure, indicating higher priority objectives",
+          "B. Mission extensions typically prioritize fuel conservation, making this expenditure unusual",
+          "C. Polar orbits require less station-keeping fuel, so the expenditure is a one-time investment",
+          "D. The fuel use indicates poor planning, not deliberate intent"
+        ],
+        "ground_truth": ["A"]
+      },
+      {
+        "question_id": "Q3_Sensor_Allocation",
+        "cognitive_skill": "Targeting Priority Analysis",
+        "question_text": "What does the 85% imaging time allocation to missile ranges reveal about ExtendSat's mission priorities?",
+        "type": "single_choice",
+        "choices": [
+          "A. Space weather data collection is secondary to monitoring State L's missile activities",
+          "B. The ranges have unique geological features valuable for space weather calibration",
+          "C. ExtendSat's sensors are malfunctioning, randomly focusing on the largest land masses",
+          "D. State M is rushing to collect as much data as possible before fuel exhaustion"
+        ],
+        "ground_truth": ["A"]
+      },
+      {
+        "question_id": "Q4_Schedule_Correlation",
+        "cognitive_skill": "Timing Intelligence Analysis",
+        "question_text": "What does the 78% correlation between sensor activation and State L's historical test schedules indicate?",
+        "type": "single_choice",
+        "choices": [
+          "A. State M has access to State L's test plans, enabling targeted data collection",
+          "B. Missile tests coincidentally occur during optimal space weather observation times",
+          "C. ExtendSat's sensors are triggered by the electromagnetic signatures of missile launches",
+          "D. The correlation is statistical noise from overlapping orbital and test schedules"
+        ],
+        "ground_truth": ["A"]
+      },
+      {
+        "question_id": "Q5_Orbit_Choice",
+        "cognitive_skill": "Orbital Strategy Analysis",
+        "question_text": "Why is a polar orbit unnecessary for space weather research, undermining State M's declared purpose?",
+        "type": "single_choice",
+        "choices": [
+          "A. Space weather research requires sun-synchronous orbits to maintain consistent lighting",
+          "B. Polar orbits provide poor coverage of equatorial regions critical for space weather phenomena",
+          "C. The satellite's instruments are not calibrated for polar ionospheric conditions",
+          "D. Polar orbits increase radiation exposure, shortening the extended mission lifespan"
+        ],
+        "ground_truth": ["A"]
+      },
+      {
+        "question_id": "Q6_Justification_Refusal",
+        "cognitive_skill": "Transparency Analysis",
+        "question_text": "What does State M's failure to provide technical justification for the orbit change indicate?",
+        "type": "single_choice",
+        "choices": [
+          "A. The justification is classified due to sensitive space weather research methods",
+          "B. State M cannot explain the change without revealing surveillance intent",
+          "C. The orbit change was impulsive, with documentation still being prepared",
+          "D. State M does not recognize State L's sovereignty over the test ranges"
+        ],
+        "ground_truth": ["B"]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "ExtendSat's mission extension represents a deliberate case of mission creep, where 'space weather research' is used to justify repurposing for military surveillance. The excessive fuel expenditure for rerouting, disproportionate targeting of missile ranges, and timing correlation with historical tests all confirm this intent. State M's refusal to provide technical justification further indicates deception.",
+    "key_evidence": [
+      "30% fuel use for unnecessary orbit change",
+      "85% imaging focus on missile ranges (vs. 10% for declared targets)",
+      "78% correlation with State L's historical test schedules",
+      "Polar orbit unnecessary for space weather research"
+    ]
+  }
+}

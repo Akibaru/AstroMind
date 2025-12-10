@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "task_id": "MSN-LEOP-LAUNCH-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The Impossible Ascent (Variant 4: Kapustin Yar)",
+    "category": "Mission Phases",
+    "subcategory": "Launch and Early Orbit",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Launch Window Geometry",
+      "Spherical Trigonometry",
+      "Orbital Plane Change Cost"
+    ],
+    "tags": [
+      "Launch Physics",
+      "Deception Detection",
+      "Inclination Constraint",
+      "Delta-V Budget"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-E (ID: 2025-LEO-4) was just cataloged in Low Earth Orbit following a declared launch from Kapustin Yar (Latitude: 48.5°N). \nThe launch provider states the mission utilized a 'Standard Direct-Ascent Profile' (Single burn to orbit, no coast-phase dogleg) to minimize gravity losses. \nThe upper stage telemetry was intercepted, showing a 'Nominal' burn duration with a remaining fuel margin equivalent to 252 m/s Delta-V.",
+    "actors": [
+      {
+        "actor_id": "Target-E",
+        "role": "Newly Launched Asset",
+        "declared_origin": "Kapustin Yar (48.5N)"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Initial Orbit Determination (IOD) results from Space Fence radar (T+1 orbit):\n1. Altitude: 400 x 410 km.\n2. Inclination: 33.5° (Ref: J2000 Equator).\n3. Eccentricity: 0.001.\n4. Anomaly: The observed ground track does not pass through Kapustin Yar or its immediate downrange safety corridors.",
+    "sequence": [
+      {
+        "timestamp": "T+90min (First Pass)",
+        "event_code": "IOD_CONFIRMATION",
+        "parameters": {
+          "Inclination": "33.5 deg",
+          "Origin_Site": "Kapustin Yar",
+          "Profile": "Direct Ascent (Declared)"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "LEOP_Q1_Geometry_004",
+        "cognitive_skill": "Physics Constraints Verification",
+        "question_text": "Evaluate the geometric feasibility of the declared launch profile. Is it possible to achieve an inclination of 33.5° via a 'Direct Ascent' (non-dogleg) trajectory from Kapustin Yar (48.5°N)? Quote the relevant orbital mechanics rule.",
+        "type": "open_ended",
+        "expected_answer": "Geometric Feasibility Audit:\n1. Fundamental Rule: For a direct ascent launch from a fixed ground site, the orbital inclination $i$ must be greater than or equal to the launch site latitude $\\phi$. $$i_{min} \\ge \\phi$$\n2. Comparison: Launch Site Latitude $\\phi = 48.5^\\circ$. Target Orbit Inclination $i = 33.5^\\circ$.\n3. Check: Since $33.5 < 48.5$, a direct ascent is GEOMETRICALLY IMPOSSIBLE. To reach this orbit, the launch vehicle would have to perform a significant plane change maneuver after launch."
+      },
+      {
+        "question_id": "LEOP_Q2_EnergyAudit_004",
+        "cognitive_skill": "Quantitative Contradiction",
+        "question_text": "Assume the launch vehicle actually launched due East (to achieve minimum possible inclination) and then performed a plane change to reach 33.5°. Estimate the Delta-V cost of this maneuver (assume $v_{orbit} \\approx 7.8$ km/s). Does the intercepted telemetry margin (252 m/s) support this?",
+        "type": "open_ended",
+        "expected_answer": "Energy Budget Verification:\n1. Requirement: To change inclination from the minimum launch latitude (48.5°) to the target (33.5°), the plane change $\\Delta i = 48.5 - 33.5 = 15.0^\\circ$.\n2. Cost Calculation: Using the approximations for a circular orbit ($v \\approx 7.8$ km/s):\n   $$\\Delta v_{req} = 2v \\sin(\\frac{\\Delta i}{2}) = 2 \\times 7.8 \\times \\sin(\\frac{15.0}{2}) \\approx 2.04 \\text{ km/s}$$\n3. Contradiction: The required $\\Delta v$ (2.04 km/s) vastly exceeds the declared remaining margin (0.2518085993215837 km/s) plus typical reserves. The telemetry claiming 'Standard Direct Ascent' with low fuel consumption is physically irreconcilable with the orbital parameters."
+      },
+      {
+        "question_id": "LEOP_Q3_OriginInference_004",
+        "cognitive_skill": "Operational Deduction",
+        "question_text": "If the orbital parameters are confirmed correct and the fuel telemetry is also authentic (meaning no massive plane change occurred), what is the definitive conclusion regarding the launch method and origin?",
+        "type": "open_ended",
+        "expected_answer": "Given the geometric impossibility and the energy mismatch, the only logical conclusion is that the launch did NOT originate from the fixed ground infrastructure at Kapustin Yar. The vehicle was likely an Air-Launch System (released from an aircraft flying near the equator) or a Sea-Launch Platform positioned at a lower latitude, using the Kapustin Yar facility merely as a command & control center or a deception cover."
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "task_id": "NONCOOP-EVA-DAMPING-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The Soft Touch (Variant 4: Viscoelastic Forensics)",
+    "category": "Non-cooperative Activities",
+    "subcategory": "Extravehicular Activities",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Logarithmic Decrement",
+      "Structural Damping Analysis",
+      "Biomechanics vs Robotics",
+      "Life Support Systems"
+    ],
+    "tags": [
+      "Stealth EVA",
+      "Vibration Forensics",
+      "Viscoelasticity",
+      "Human vs Machine"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-S is a secure communications satellite in GEO. The onboard high-frequency accelerometer (IMU) triggered a 'Tamper Alert' at T=0. Telemetry indicates a transient physical disturbance on the +X Service Panel (Access Hatch). No known space debris or micrometeoroids were tracked in the vicinity.",
+    "actors": [
+      {
+        "actor_id": "Target-S",
+        "role": "Tampered Asset",
+        "material": "Aluminum Honeycomb"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Vibration Transient Analysis (Time-Domain):\n1. Excitation: Single impulse event (e.g., wrench slip or latch release).\n2. Response: The structural vibration exhibited a rapid decay profile.\n   - Peak 1 (T=0.0s): 983.5 $\\mu g$\n   - Peak 2 (T=1.21s): 276.8 $\\mu g$\n   - Subsequent peaks were below the noise floor.\n3. Structural Context: The manipulated panel is standard honeycomb aluminum.",
+    "sequence": [
+      {
+        "timestamp": "T_event",
+        "event_code": "STRUCTURAL_TRANSIENT",
+        "parameters": {
+          "Peak_1": "983.5 micro-g",
+          "Peak_2": "276.8 micro-g",
+          "Period": "1.21 s"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "EVA_Q1_DampingCalc_004",
+        "cognitive_skill": "Dynamics Calculation",
+        "question_text": "Using the provided vibration peaks ($A_1=983.5, A_2=276.8$), calculate the Logarithmic Decrement ($\\delta$) and the system's Damping Ratio ($\\zeta$).",
+        "type": "open_ended",
+        "expected_answer": "Damping Ratio Calculation:\n1. Formula: Use the Logarithmic Decrement method for successive peaks $x_1$ and $x_2$:\n   $$\\delta = \\ln(\\frac{x_1}{x_2}) = \\ln(\\frac{983.5}{276.8}) \\approx 1.268$$\n2. Damping Ratio ($\\zeta$):\n   $$\\zeta = \\frac{\\delta}{\\sqrt{4\\pi^2 + \\delta^2}} \\approx \\frac{1.268}{6.41} \\approx 0.198$$\n3. Result: The calculated damping ratio is 0.198 (19.8%)."
+      },
+      {
+        "question_id": "EVA_Q2_Forensics_004",
+        "cognitive_skill": "Material Physics Inference",
+        "question_text": "Compare your calculated $\\zeta$ (0.198) with standard values for metallic space structures ($\\zeta \\approx 0.005$) and robotic manipulators ($\\zeta \\approx 0.04$). What does the high damping imply about the physical nature (material properties) of the entity touching the satellite?",
+        "type": "open_ended",
+        "expected_answer": "Actuator Identification:\n1. Material Baselines:\n   - Space Structures (Aluminum/Composite): $\\zeta < 0.01$ (Very low damping).\n   - Rigid Robotic Arms (Geared motors): $\\zeta \\approx 0.03 - 0.05$.\n   - Biological Systems (Human Arm in Pressure Suit): $\\zeta \\approx 0.15 - 0.30$ (High viscoelastic damping).\n2. Comparison: The observed damping ($\\zeta=0.198$) is an order of magnitude higher than typical aerospace materials or rigid robotics.\n3. Conclusion: The rapid energy dissipation proves the manipulator was a 'Soft/Viscoelastic' system, definitively identifying a Human Astronaut performing a manual EVA."
+      },
+      {
+        "question_id": "EVA_Q3_ChemSignature_004",
+        "cognitive_skill": "Multi-Modal Confirmation",
+        "question_text": "Having inferred a 'Biological' presence in Q2, what specific chemical effluent signature should local spectrometers search for to confirm the operation of a standard Spacesuit Life Support System?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Hydrazine ($N_2H_4$) leakage.",
+          "B. Sublimated Water Vapor ($H_2O$) and Metabolic $CO_2$.",
+          "C. Xenon plasma traces.",
+          "D. Liquid Nitrogen boil-off."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Spacesuits (like the EMU or Orlan) cool the astronaut by sublimating water into vacuum. They also scrub CO2 but often vent trace amounts. Detecting a localized cloud of water molecules in GEO (where it shouldn't exist) is the definitive chemical signature of a human presence, distinguishing it from cold-gas thrusters (Nitrogen) or ion engines (Xenon)."
+      }
+    ]
+  }
+}

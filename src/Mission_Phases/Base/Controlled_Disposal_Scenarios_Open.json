@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "task_id": "BHV-CD-O-001",
+    "version": "1.0",
+    "scenario_name": "Dual-Use Disposal Maneuvers",
+    "category": "Intent Inference",
+    "subcategory": "Controlled_Disposal",
+    "tags": ["Controlled Disposal", "Dual-Use", "Covert Surveillance"]
+  },
+  "scenario_definition": {
+    "background_summary": "DualSat (State S's retired reconnaissance satellite) performs controlled disposal with burns that position it to image State R's coastal defenses during its final 3 orbits. Its payload – supposedly deactivated – transmits data during these passes, which coincide with State R's naval exercises. Re-entry could have occurred 2 orbits earlier using 10% more fuel.",
+    "actors": [
+      {
+        "actor_id": "A1",
+        "name": "DualSat",
+        "type": "Retired Reconnaissance Satellite",
+        "operator": "State S",
+        "orbit_regime": "Descending orbit over State R's coast",
+        "status": "Controlled disposal with final imaging passes."
+      },
+      {
+        "actor_id": "A2",
+        "name": "State R's Coastal Defenses",
+        "type": "Military Installations",
+        "operator": "State R",
+        "status": "Imaged during DualSat's final orbits."
+      }
+    ],
+    "intelligence_context": "DualSat's behavior raises concerns about 'zombie satellite' tactics – exploiting disposal for last-minute intelligence collection, blurring the line between active and retired assets."
+  },
+  "observation_data": {
+    "summary": "DualSat's burns are timed to ensure final passes occur during daylight (optimal for optical imaging) and State R's naval exercises (confirmed via open sources). The payload transmits data to State S's ground stations during these passes. State S claims the trajectory 'ensures safe ocean re-entry' but provides no explanation for the 2-orbit delay.",
+    "sequence": [
+      {"timestamp": "2026-06-25T08:00:00Z", "event": "DISPOSAL_BURNS", "data": "Trajectory adjusted for 3 coastal overflights"},
+      {"timestamp": "2026-06-25T10:00:00Z", "event": "PAYLOAD_ACTIVATION", "data": "Imaging system active during first coastal pass"},
+      {"timestamp": "2026-06-25T16:00:00Z", "event": "RE-ENTRY", "data": "2 orbits later than necessary, after completing all overflights"}
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Zombie_Satellite_Intent",
+        "cognitive_skill": "Final Orbit Exploitation Analysis",
+        "question_text": "What does DualSat's delayed re-entry and payload reactivation reveal about State S's intent?",
+        "type": "open",
+        "ground_truth": "State S is exploiting DualSat's controlled disposal as cover for last-minute surveillance of State R's coastal defenses and naval exercises. The deliberate 2-orbit delay (using less fuel than the direct trajectory) to enable daylight overflights, and reactivation of supposedly deactivated imaging systems, confirm this intent. This 'zombie satellite' tactic allows State S to collect time-sensitive intelligence while maintaining plausible deniability – framing the activity as incidental to routine disposal."
+      },
+      {
+        "question_id": "Q2_Payload_Reactivation_Purpose",
+        "cognitive_skill": "Covert Capability Analysis",
+        "question_text": "Why would DualSat reactivate its 'deactivated' payload only during final overflights of State R's assets?",
+        "type": "open",
+        "ground_truth": "Reactivating the payload after declaring it deactivated avoids scrutiny during disposal planning – if the payload were known to be operational, State R or international authorities might object to the trajectory. Limiting activation to final overflights minimizes detection risk while maximizing intelligence collection on high-value targets. This selective activation – timed precisely with overflights of military assets – confirms the payload's purpose is not residual functionality but deliberate, last-minute surveillance."
+      },
+      {
+        "question_id": "Q3_Daylight_Overflight_Strategy",
+        "cognitive_skill": "Imaging Optimization Analysis",
+        "question_text": "What does the focus on daylight overflights reveal about the type of intelligence being collected?",
+        "type": "open",
+        "ground_truth": "Prioritizing daylight overflights indicates DualSat is collecting high-resolution optical imagery – which requires sunlight to distinguish details like ship types, infrastructure layouts, and troop movements. Nighttime passes would require thermal imaging (with lower resolution for such targets) or artificial illumination (which would reveal the satellite's operational status). The daylight focus confirms State S values detailed visual intelligence on State R's naval exercises and coastal defenses – information only obtainable during daylight hours – and adjusted the disposal trajectory specifically to enable this."
+      },
+      {
+        "question_id": "Q4_Fuel_Tradeoff_Analysis",
+        "cognitive_skill": "Resource Prioritization Intent",
+        "question_text": "Why would State S choose a trajectory using 10% less fuel but delaying re-entry by 2 orbits?",
+        "type": "open",
+        "ground_truth": "The fuel tradeoff reveals that intelligence collection takes priority over rapid, efficient disposal. Using 10% less fuel is a secondary benefit; the primary goal is extending DualSat's operational life by 2 orbits to image State R's naval exercises. If disposal efficiency were the priority, State S would select the direct trajectory. The fact that the longer trajectory also optimizes imaging conditions (daylight, exercise timing) confirms the fuel choice is deliberate – balancing operational secrecy (less fuel use avoids suspicion) with intelligence value."
+      },
+      {
+        "question_id": "Q5_Norm_Development_Need",
+        "cognitive_skill": "Regulatory Gap Analysis",
+        "question_text": "What norms or regulations would prevent such exploitation of controlled disposal, and why are they currently lacking?",
+        "type": "open",
+        "ground_truth": "Effective norms would include: 1) Mandatory deactivation of non-disposal payloads 72 hours before disposal maneuvers, with verification via telemetry; 2) Requirements to file disposal trajectories with justification for overflights of sensitive areas; 3) Prohibitions on trajectory adjustments extending missions beyond minimal disposal needs. These are currently lacking because international space law focuses on debris mitigation, not preventing repurposing of retiring satellites. States also resist strict disposal regulations fearing constraints on legitimate operations, creating loopholes for 'zombie satellite' tactics like DualSat's."
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "DualSat represents a clear case of exploiting controlled disposal for covert surveillance. Its delayed re-entry, payload reactivation, daylight targeting, and fuel tradeoff all confirm State S's intent to collect last-minute intelligence under the guise of routine disposal. This highlights regulatory gaps in governing satellite retirement and the need for stronger norms against 'zombie satellite' tactics.",
+    "key_evidence": [
+      "2-orbit delay enabling overflights of State R's exercises",
+      "Reactivation of 'deactivated' imaging payload during these passes",
+      "Daylight timing optimizing optical intelligence collection",
+      "Fuel choice prioritizing surveillance over rapid disposal"
+    ]
+  }
+}

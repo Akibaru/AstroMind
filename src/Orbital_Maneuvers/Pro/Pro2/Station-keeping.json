@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "task_id": "BHV-GEO-ZOMBIE-001",
+    "version": "1.2",
+    "scenario_name": "The Zombie Satellite Paradox (Longitude of the Active Dead)",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Deception / Spoofing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Geopotential Resonance Analysis",
+      "J22 Perturbation Physics",
+      "Coupled Attitude-Orbit Interpretation",
+      "Counter-Intuitive Deduction"
+    ],
+    "tags": [
+      "GEO",
+      "J22 Resonance",
+      "Deep Deception",
+      "Pattern of Life"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-X (Norad ID: 99999) is a defunct military communications satellite from Country-Z. It was officially declared 'End of Life' (EOL) and passivated 6 months ago. Intelligence suggests Country-Z might be using 'zombie' satellites for passive SIGINT collection, but no active emissions have been detected.",
+    "actors": [
+      {
+        "actor_id": "X",
+        "name": "Sat-Z (Defunct)",
+        "type": "Communications (Retired)",
+        "orbit_regime": "GEO",
+        "nominal_slot": "162.0°E (Current Location)"
+      }
+    ],
+    "intelligence_context": "The operator declared the satellite has lost attitude control and is drifting naturally. Ground-based photometry confirms a periodic variation in brightness, interpreted as a 'tumbling' state. Orbital tracking data (TLEs) over the last 180 days is available."
+  },
+  "observation_data": {
+    "summary": "Orbital analysis shows the Inclination is increasing at a rate of roughly 0.8 degrees/year, consistent with natural luni-solar perturbations for an uncontrolled object. However, the Mean Longitude remains surprisingly stable.",
+    "data_format": "longitudinal_history",
+    "sequence": [
+      {
+        "timestamp": "2025-01-01",
+        "orbital_elements": {
+          "inclination_deg": 0.05,
+          "mean_longitude_deg": 162.00,
+          "drift_rate_deg_per_day": 0.000
+        },
+        "photometry_status": "Periodic fluctuation (Period: 23h 56m)"
+      },
+      {
+        "timestamp": "2025-03-01",
+        "orbital_elements": {
+          "inclination_deg": 0.18,
+          "mean_longitude_deg": 162.05,
+          "drift_rate_deg_per_day": 0.001
+        },
+        "photometry_status": "Periodic fluctuation (Period: 23h 56m)"
+      },
+      {
+        "timestamp": "2025-06-01",
+        "orbital_elements": {
+          "inclination_deg": 0.40,
+          "mean_longitude_deg": 161.95,
+          "drift_rate_deg_per_day": -0.001
+        },
+        "photometry_status": "Periodic fluctuation (Period: 23h 56m)"
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "ZM_Q1_Physics_Hard",
+        "cognitive_skill": "Physical Principles (Geopotential)",
+        "question_text": "Target-X is located at 162.0°E. Analyze the stability of this GEO longitude regarding Earth's triaxiality ($J_{22}$). If the satellite were truly uncontrolled (dead), what would be the expected longitudinal acceleration and subsequent drift direction? Does the observed data (staying within 162°±0.1° for 6 months) align with natural physics?",
+        "type": "open_ended",
+        "expected_answer": "Physics Analysis (Ground Truth):\n\n1. Theoretical Baseline: The longitude 162.0°E is situated on the steep gradient of Earth's geopotential potential, in close proximity to the unstable equilibrium point at ~165°E. Without active control, J22 resonance forces dictate a strong Westward acceleration towards the stable well at ~75°E.\n\n2. Quantitative Proof: Numerical integration of the equations of motion confirms that a truly dead satellite starting at 162.0°E would experience a massive natural drift of approximately -56.0 degrees over 180 days, ending up near 106.0°E.\n\n3. Contradiction: The provided observation data shows the satellite remaining fixed at 162.0°E (drift < 0.1°). This represents a discrepancy of over 50 degrees against physical laws.\n\n4. Conclusion: The observed stability is physically impossible for a passive object. It proves conclusively that the satellite is performing covert East-West Station Keeping (EWSK) maneuvers to counteract the J22 drift."
+      },
+      {
+        "question_id": "ZM_Q2_Attitude_Coupling",
+        "cognitive_skill": "Multimodal Synthesis",
+        "question_text": "The photometry shows a 'tumbling' light curve with a period of exactly 23h 56m (Sidereal Day). Combine this with the orbital conclusion from Q1. What is the true attitude state of the satellite?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Uncontrolled tumbling due to YORP effect.",
+          "B. Gravity-gradient stabilized (Earth-pointing) with a rotating component.",
+          "C. Inertially fixed spinning.",
+          "D. Sun-synchronous rotation."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "The period 23h 56m corresponds exactly to the Sidereal Day (Earth's rotation period relative to stars). If the satellite were tumbling uncontrolled (Option A), its period would drift due to YORP or damping. A lock to the sidereal rate implies the satellite is rotating in sync with its orbit to maintain a constant face towards Earth (Gravity Gradient / Earth Pointing). The 'tumbling' light curve is likely a deception artifacts (e.g., a rotating paddle) on a stabilized platform."
+      },
+      {
+        "question_id": "ZM_Q3_Strategic_Intent",
+        "cognitive_skill": "Strategic Deception Analysis",
+        "question_text": "Synthesizing the 'Dead' Inclination drift, the 'Impossible' Longitude stability, and the 'Synchronized' Tumble, what is the most likely mission profile?",
+        "type": "open_ended",
+        "expected_answer": "Mission Profile: Covert SIGINT/Reconnaissance Platform masquerading as Debris.\n\nSynthesis of Evidence:\n1. 'Dead' Inclination Drift: The operator allows inclination to drift (saving 90% fuel) to mimic the behavior of a passivated object, creating a 'Pattern of Life' consistent with space debris.\n2. 'Impossible' Longitude Stability: As proven in Q1, the satellite is fighting a -56° natural drift. This requires frequent, precise East-West Station Keeping (EWSK), contradicting the EOL status.\n3. 'Synchronized' Tumble: The light curve is engineered (or interpreted from a stabilized rotation) to spoof ground optical sensors into classifying it as 'tumbling debris'.\n\nIntent: To maintain a geostationary position over a specific region (likely the Pacific) for passive monitoring while evading catalog maintenance and active tracking."
+      }
+    ]
+  }
+}

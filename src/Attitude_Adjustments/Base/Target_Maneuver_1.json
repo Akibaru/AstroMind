@@ -1,0 +1,209 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-009-EN",
+    "version": "1.0",
+    "scenario_name": "Ambiguous Slew with Concurrent Debris Event",
+    "category": "Attitude Adjustment Event",
+    "subcategory": "Target Maneuver",
+    "tags": [
+      "Attitude Slew",
+      "Target Maneuver",
+      "SSA",
+      "Ambiguous Intent",
+      "Multi-Event Correlation"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "An agile LEO imager executes a rapid large-angle slew near the time a nearby debris object vents. Complications: (i) zero Δv within OD 2σ (but one method yields +0.002±0.003 m/s), (ii) pointing vector is within a few degrees of both the debris event and a low-priority ground swath, (iii) star-tracker shows a brief deblend with a Moon glint candidate, (iv) CMG/reaction-wheel commanded profiles are consistent with both a target maneuver and a photometric calibration, (v) data windows differ (6/12/20 min) with missing samples. Analysts must resolve whether this was opportunistic SSA observation, routine ground imaging, a Sun/Moon calibration, or a hidden collision-avoidance action.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "Spector-7",
+        "type": "Agile Reconnaissance Satellite",
+        "operator": "National Geo-Intel Agency",
+        "orbit_regime": "LEO",
+        "known_status": "Operational; high slew agility."
+      },
+      {
+        "actor_id": "Object-B",
+        "name": "SL-12 R/B",
+        "type": "Defunct Rocket Body",
+        "orbit_regime": "LEO",
+        "known_status": "Tracked debris with observed venting."
+      }
+    ],
+    "intelligence_context": "Target maneuvers imply attitude-only motion with Δv≈0. Calibration slews align with bright sources (Sun/Moon) and have distinct rate profiles. Collision avoidance implies measurable Δv along specific radial/in-track/cross-track components. Ambiguity increases when pointing vectors nearly coincide with multiple hypotheses; adjudication requires angular separation, photometry SNR predictions, and model comparison (ΔAIC) using residual SSEs."
+  },
+  "observation_data": {
+    "summary": "A 67° slew at up to 6.5°/s completes in ~20 s. OD from method-A reports Δv=0 within ±0.001 m/s; method-B reports +0.002±0.003 m/s. Final boresight is 1.8° from the debris vent and 3.1° from a low-priority ground target; Sun is 46° off-boresight, Moon 4.9° off-boresight with glint possibility. No propulsion activity observed; wheel/CMG profiles match commanded attitude slews. Missing samples and tracker deblend events are present.",
+    "data_format": "multi_stream",
+    "frame_ref": {
+      "boresight": "body→ECI",
+      "OD": "ECI",
+      "rates": "LVLH"
+    },
+    "units_note": [
+      "Slew rates provided in deg/s; integrate to verify total angle.",
+      "OD uncertainties are 1σ; compare 2σ envelopes."
+    ],
+    "sequence": [
+      {
+        "stream": "slew_profile",
+        "records": [
+          {
+            "timestamp": "2025-09-16T07:45:10Z",
+            "slew_angle_deg": 67.0,
+            "max_rate_deg_s": 6.5,
+            "duration_s": 20.4
+          },
+          {
+            "timestamp": "2025-09-16T07:45:31Z",
+            "event": "SETTLE",
+            "settle_time_s": 3.2,
+            "rate_jitter_deg_s_RMS": 0.006
+          }
+        ]
+      },
+      {
+        "stream": "pointing_geometry",
+        "records": [
+          {
+            "timestamp": "2025-09-16T07:45:33Z",
+            "boresight_to_debris_deg": 1.8
+          },
+          {
+            "timestamp": "2025-09-16T07:45:33Z",
+            "boresight_to_ground_alt1_deg": 3.1
+          },
+          {
+            "timestamp": "2025-09-16T07:45:33Z",
+            "boresight_to_moon_deg": 4.9,
+            "moon_phase": 0.61
+          }
+        ]
+      },
+      {
+        "stream": "od_solutions",
+        "records": [
+          {
+            "method": "A",
+            "delta_v_mps": 0.0,
+            "one_sigma_mps": 0.001
+          },
+          {
+            "method": "B",
+            "delta_v_mps": 0.002,
+            "one_sigma_mps": 0.003
+          }
+        ]
+      },
+      {
+        "stream": "tracker",
+        "records": [
+          {
+            "timestamp": "2025-09-16T07:45:14Z",
+            "event": "deblend",
+            "duration_s": 1.2,
+            "note": "Possible Moon glint in FOV."
+          }
+        ],
+        "missing_samples": 2
+      },
+      {
+        "stream": "actuators",
+        "records": [
+          {
+            "timestamp": "2025-09-16T07:45:10Z",
+            "propulsion": "None",
+            "CMG_profile": "Commanded slew",
+            "wheel_currents_A": [
+              0.8,
+              0.7,
+              0.9
+            ]
+          }
+        ]
+      },
+      {
+        "stream": "model_fits",
+        "SSE": {
+          "SSA_model": {
+            "SSE": 0.0026,
+            "k": 4
+          },
+          "GroundImagery_model": {
+            "SSE": 0.0038,
+            "k": 3
+          },
+          "SunCal_model": {
+            "SSE": 0.0041,
+            "k": 3
+          },
+          "MoonCal_model": {
+            "SSE": 0.0031,
+            "k": 4
+          },
+          "CollisionAvoidance_model": {
+            "SSE": 0.0055,
+            "k": 5
+          }
+        },
+        "num_obs": 50
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_TM_Adversarial",
+        "cognitive_skill": "Angular geometry + ΔAIC model selection under ambiguous OD",
+        "type": "single_choice",
+        "question_text": "Given (i) Δv≈0 within 2σ (method-A) and +0.002±0.003 m/s (method-B), (ii) boresight within 1.8° of debris vent and 3.1° of a ground swath, (iii) Moon 4.9° off-boresight with glint candidate, and (iv) model SSE/k over n=50, which hypothesis best fits *all* evidence after computing ΔAIC?",
+        "choices": [
+          "A. Collision avoidance with small undetected thrust.",
+          "B. SSA observation of the debris vent (opportunistic space event).",
+          "C. Routine ground imaging of a low-priority swath.",
+          "D. Sun/Moon calibration maneuver."
+        ],
+        "choice_rationales": {
+          "A": "Requires significant Δv vector; OD does not support at 2σ and actuators show no propulsion.",
+          "B": "Minimal Δv, tight angular alignment to debris, and lowest AIC among non-propulsive models (given SSE/k).",
+          "C": "Angular separation larger; AIC higher than SSA; timing less compelling.",
+          "D": "Moon close but not the closest; AIC for MoonCal > SSA and tracker note alone insufficient."
+        },
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q2_TM_Quant",
+        "cognitive_skill": "Quantification (angular separation, ΔAIC) + multi-stream citation",
+        "type": "free_response",
+        "question_text": "Do the following: (a) compute ΔAIC for SSA, MoonCal, GroundImagery, and CollisionAvoidance (use k and SSE with n=50); (b) use angular separations (1.8°, 3.1°, 4.9°) to argue target likelihoods given a 2° pointing-accuracy (1σ) budget; (c) reconcile the OD methods to justify rejecting collision avoidance at 2σ; (d) cite at least three timestamps/records from distinct streams that jointly support your conclusion.",
+        "expected_answer_outline": [
+          "AIC_SSA lowest; ΔAIC(SSA vs others) > ~10 typical;",
+          "1.8° within 1σ → strongest; 3.1° borderline; 4.9° outside;",
+          "Method-A zero Δv within 2σ; method-B consistent with zero; no propulsion events;",
+          "Cross-stream citations: slew_profile, pointing_geometry, od_solutions, actuators."
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "The absence of propulsion, Δv consistent with zero within 2σ, and the smallest angular separation to the debris event favor an attitude-only SSA observation. MoonCal remains plausible but ranks worse by ΔAIC, and ground imaging is less aligned. Collision avoidance is inconsistent with OD and actuator telemetry.",
+    "key_evidence_summary": [
+      {
+        "finding": "Δv≈0",
+        "description": "No propulsion; OD solutions consistent with zero thrust."
+      },
+      {
+        "finding": "Geometry",
+        "description": "Boresight closest to debris vent (1.8°) vs alternatives."
+      },
+      {
+        "finding": "Model selection",
+        "description": "SSA AIC lowest given SSE/k; others higher."
+      }
+    ]
+  }
+}

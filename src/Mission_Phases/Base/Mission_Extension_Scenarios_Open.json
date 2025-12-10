@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "task_id": "BHV-ME-O-001",
+    "version": "1.0",
+    "scenario_name": "Collaborative vs. Competitive Extension",
+    "category": "Intent Inference",
+    "subcategory": "Mission_Extension",
+    "tags": ["Mission Extension", "Cooperation", "Orbital Competition"]
+  },
+  "scenario_definition": {
+    "background_summary": "CoopSat (State N) and CompSat (State O) extend their missions in the same orbital plane. CoopSat shares maneuver plans and reduces delta-v by 15% to avoid conjunction. CompSat refuses to share plans and blocks CoopSat's relay access for 4 hours daily (despite needing only 1 hour for its own downlinks).",
+    "actors": [
+      {
+        "actor_id": "A1",
+        "name": "CoopSat",
+        "type": "Scientific Research Satellite",
+        "operator": "State N",
+        "orbit_regime": "800km LEO",
+        "status": "Mission extension with cooperative maneuvering."
+      },
+      {
+        "actor_id": "A2",
+        "name": "CompSat",
+        "type": "Scientific Research Satellite",
+        "operator": "State O",
+        "orbit_regime": "800km LEO (same plane as CoopSat)",
+        "status": "Mission extension with blocking behavior."
+      }
+    ],
+    "intelligence_context": "The contrasting behaviors reveal competing approaches to extended mission operations – cooperation vs. competition – with implications for orbital sustainability and conflict risk."
+  },
+  "observation_data": {
+    "summary": "CoopSat provides 72-hour advance notice of maneuvers and adjusts burns to increase separation. CompSat's blocking occurs exclusively during CoopSat's downlink windows, ending immediately after. State O claims the position is 'optimal for science' but has no scientific need for the 4-hour window.",
+    "sequence": [
+      {"timestamp": "2026-06-15T00:00:00Z", "event": "COOPERATIVE_BURN", "data": "CoopSat reduces delta-v by 15% to increase separation by 20km"},
+      {"timestamp": "2026-06-15T12:00:00Z", "event": "BLOCKING_START", "data": "CompSat moves into CoopSat's relay line-of-sight at start of downlink window"},
+      {"timestamp": "2026-06-15T16:00:00Z", "event": "BLOCKING_END", "data": "CompSat moves away immediately after CoopSat's window closes"}
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Intent_Contrast",
+        "cognitive_skill": "Cooperation vs. Competition Analysis",
+        "question_text": "What do CoopSat's and CompSat's behaviors reveal about their respective cooperative and competitive intentions?",
+        "type": "open",
+        "ground_truth": "CoopSat's actions – providing advance maneuver notices, reducing delta-v to avoid conjunction – demonstrate cooperative intent, prioritizing shared orbital safety and operational compatibility over maximal mission performance. In contrast, CompSat's deliberate blocking of CoopSat's relay access (timed to disrupt downlinks, with no legitimate need for the 4-hour window) reveals competitive intent. By targeting CoopSat's critical communication periods, CompSat seeks to disadvantage a rival satellite to gain scientific or strategic advantage during the extended mission."
+      },
+      {
+        "question_id": "Q2_72hr_Notice_Strategy",
+        "cognitive_skill": "Transparency Intent Analysis",
+        "question_text": "What does CoopSat's 72-hour advance notice of maneuvers communicate to CompSat and the broader space community?",
+        "type": "open",
+        "ground_truth": "The 72-hour notice signals commitment to transparency and risk reduction, providing CompSat time to adjust its orbit if needed. This gesture builds trust by revealing operational plans (which a competitive actor might exploit), positioning State N as a responsible operator. To the broader community, it reinforces norms of orbital coordination, creating pressure on CompSat to reciprocate. The notice also establishes a clear contrast with CompSat's secrecy, strengthening State N's diplomatic position if conflicts arise."
+      },
+      {
+        "question_id": "Q3_DeltaV_Reduction_Purpose",
+        "cognitive_skill": "Cooperative Sacrifice Analysis",
+        "question_text": "Why would CoopSat reduce its maneuver delta-v by 15% to accommodate CompSat?",
+        "type": "open",
+        "ground_truth": "The delta-v reduction demonstrates willingness to sacrifice operational efficiency (slower orbit adjustments, slightly less precise positioning) to avoid forcing CompSat into costly avoidance maneuvers. This concession signals that CoopSat values long-term orbital sustainability and cooperative relations over short-term mission optimization. It also creates reputational costs for CompSat's non-cooperation – by making a visible sacrifice, CoopSat frames CompSat's blocking as unnecessarily hostile, strengthening its case for international support if disputes escalate."
+      },
+      {
+        "question_id": "Q4_Blocking_Window_Timing",
+        "cognitive_skill": "Competitive Disruption Analysis",
+        "question_text": "What does the precise alignment of CompSat's blocking with CoopSat's downlink windows reveal about its strategy?",
+        "type": "open",
+        "ground_truth": "The timing reveals a calculated strategy to disrupt CoopSat's mission without triggering broader conflict. By blocking exclusively during downlink windows, CompSat targets a critical vulnerability (data transmission) while avoiding direct collision risks that would clearly violate international norms. Ending the block immediately after CoopSat's window shows the goal is disruption, not permanent interference – allowing State O to plausibly deny hostile intent. This 'grey zone' tactic maximizes operational impact while minimizing escalation risk, reflecting sophisticated understanding of orbital conflict dynamics."
+      },
+      {
+        "question_id": "Q5_Escalation_Prevention",
+        "cognitive_skill": "De-escalation Strategy Analysis",
+        "question_text": "How should CoopSat respond to CompSat's blocking to protect its mission without escalating tensions?",
+        "type": "open",
+        "ground_truth": "CoopSat should: 1) Adjust downlink windows to 2 hours before/after CompSat's blocking period, demonstrating flexibility while maintaining data collection capability; 2) Publicly share evidence of the blocking pattern with international bodies (e.g., UNCOPUOS) to frame itself as a cooperative actor, pressuring State O to change behavior; 3) Perform a small, fuel-efficient orbit adjustment to create a 5km offset from CompSat's blocking position, restoring relay access without provocative maneuvering; 4) Offer to share its own science data with State O in exchange for reciprocal access to the relay, creating a cooperative incentive. This approach protects mission objectives while avoiding actions that could justify retaliation."
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "The scenario illustrates competing models of extended mission behavior: CoopSat exemplifies responsible, transparent operations prioritizing shared orbital safety, while CompSat demonstrates competitive, disruptive tactics to gain advantage. CompSat's blocking – targeted, time-limited, and plausibly deniable – represents a form of 'orbital grey zone' activity that challenges norms without clearly crossing into hostility.",
+    "key_evidence": [
+      "CoopSat's 72-hour notices and delta-v reductions",
+      "CompSat's exclusive blocking of CoopSat's downlink windows",
+      "CompSat's unnecessary 4-hour occupation of relay access",
+      "Immediate cessation of blocking after CoopSat's window closes"
+    ]
+  }
+}

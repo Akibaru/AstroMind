@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "task_id": "BHV-OOO-O-001",
+    "version": "1.0",
+    "scenario_name": "Unusual Communication Jamming Pattern",
+    "category": "Intent Inference",
+    "subcategory": "On_Orbit_Ops",
+    "tags": ["On-Orbit Operations", "Jamming", "Hostile Intent"]
+  },
+  "scenario_definition": {
+    "background_summary": "JamSat (State K's communications satellite) transmits in NavCon's frequency band, jamming signals within 500km of State J's military exercises. Jamming starts 10 minutes before exercises and stops immediately after, with power increasing when State J's forces use NavCon for positioning. State K claims 'unintentional interference from a faulty transponder.'",
+    "actors": [
+      {
+        "actor_id": "A1",
+        "name": "JamSat",
+        "type": "Communications Satellite",
+        "operator": "State K",
+        "orbit_regime": "MEO",
+        "status": "Transmitting in NavCon's frequency band during State J's exercises."
+      },
+      {
+        "actor_id": "A2",
+        "name": "NavCon Constellation",
+        "type": "Global Navigation Satellite System",
+        "operator": "Multinational Consortium",
+        "orbit_regime": "MEO",
+        "status": "Signals jammed in 500km radius during exercises."
+      }
+    ],
+    "intelligence_context": "JamSat's pattern raises concerns about targeted disruption of State J's military capabilities, challenging norms of responsible spectrum use and potentially escalating to broader conflict."
+  },
+  "observation_data": {
+    "summary": "Jamming correlates 98% with State J's exercise schedule over 6 events. Power increases by 3dB (doubling signal strength) when State J's forces activate NavCon-dependent systems, then decreases during civilian use. State K rejected consortium requests to adjust its transmission frequency.",
+    "sequence": [
+      {"timestamp": "2026-05-25T06:50:00Z", "event": "JAMMING_START", "data": "10 minutes before exercise; 500km radius"},
+      {"timestamp": "2026-05-25T07:00:00Z", "event": "POWER_INCREASE", "data": "3dB boost as State J's forces activate NavCon"},
+      {"timestamp": "2026-05-25T10:00:00Z", "event": "JAMMING_STOP", "data": "Within 2 minutes of exercise conclusion"}
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Jamming_Intent",
+        "cognitive_skill": "Targeted Disruption Analysis",
+        "question_text": "What does JamSat's precise timing and power adjustment reveal about State K's intent?",
+        "type": "open",
+        "ground_truth": "State K's intent is to selectively disrupt State J's military operations while avoiding broader escalation. The 98% correlation with exercise timing, 10-minute pre-activation to disrupt preparations, and power adjustment to match State J's NavCon usage confirm the jamming is deliberate and targeted. Claiming 'faulty transponder' is a pretext to mask hostile intent, as no malfunction would exhibit such precise correlation with military activity. This represents a calibrated effort to degrade State J's capabilities without triggering full-scale conflict."
+      },
+      {
+        "question_id": "Q2_Power_Adjustment_Strategy",
+        "cognitive_skill": "Tactical Escalation Analysis",
+        "question_text": "Why would JamSat increase power specifically when State J's forces use NavCon, rather than maintaining constant jamming?",
+        "type": "open",
+        "ground_truth": "The power adjustment minimizes political and diplomatic costs while maximizing military impact. By increasing power only when State J's forces are active, State K avoids excessive disruption of civilian NavCon users (reducing international condemnation) while ensuring maximum degradation of State J's military positioning. This selective escalation demonstrates a nuanced understanding of escalation dynamics – balancing operational effectiveness against the risk of retaliation. It also reveals detailed knowledge of State J's exercise procedures, enabling precise timing of jamming intensity."
+      },
+      {
+        "question_id": "Q3_Pre_Exercise_Jamming",
+        "cognitive_skill": "Operational Disruption Analysis",
+        "question_text": "What is the strategic purpose of starting jamming 10 minutes before exercises begin?",
+        "type": "open",
+        "ground_truth": "The 10-minute advance jamming disrupts pre-exercise preparations critical to military effectiveness, such as positioning forces, calibrating equipment, and synchronizing units – activities that depend on precise NavCon timing. This timing prevents State J from switching to backup systems (e.g., inertial navigation) before operations begin, creating confusion that persists throughout the exercise. By targeting the preparation phase, State K achieves disproportionate disruption relative to the jamming duration, demonstrating sophisticated understanding of military operational cycles."
+      },
+      {
+        "question_id": "Q4_Consortium_Response",
+        "cognitive_skill": "Multilateral Countermeasure Analysis",
+        "question_text": "How should the NavCon consortium respond to protect its system while maintaining international unity?",
+        "type": "open",
+        "ground_truth": "The consortium should: 1) Activate anti-jamming features (frequency hopping, beamforming) to restore service for civilians and mitigate military disruption; 2) Release evidence of JamSat's pattern to build international consensus that the jamming is deliberate; 3) Coordinate diplomatic pressure through the ITU to force State K to change frequencies; 4) Offer State K a face-saving solution (e.g., reallocating a new frequency band) to de-escalate; 5) Develop shared monitoring capabilities to attribute future jamming quickly. This approach protects NavCon's integrity while avoiding fragmentation of the multinational consortium."
+      },
+      {
+        "question_id": "Q5_Escalation_Risk",
+        "cognitive_skill": "Conflict Dynamics Analysis",
+        "question_text": "What actions by State J would indicate escalation from defensive to retaliatory intent, and how might this affect space security?",
+        "type": "open",
+        "ground_truth": "Retaliatory actions by State J could include: 1) Targeted jamming of State K's communication satellites; 2) Maneuvering satellites to threaten JamSat's orbit; 3) Cyberattacks on State K's ground control systems. Such responses risk triggering a cycle of escalation, where each action prompts counteraction, expanding beyond the original conflict. This could degrade norms against space warfare, encourage other states to develop offensive capabilities, and ultimately threaten the stability of critical space infrastructure (navigation, communication, weather) relied on globally. Escalation would also complicate efforts to establish rules for responsible space behavior."
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "JamSat's behavior constitutes deliberate, targeted jamming of State J's military capabilities under the guise of technical malfunction. Its precise timing, power modulation, and State K's refusal to correct the issue confirm hostile intent. The operation reflects a calibrated strategy to degrade adversary capabilities while managing escalation risks – a form of 'grey zone' space warfare.",
+    "key_evidence": [
+      "98% temporal correlation with State J's military exercises",
+      "Power adjustment matching State J's NavCon usage",
+      "10-minute pre-activation to disrupt preparations",
+      "State K's refusal to adjust transmission frequency"
+    ]
+  }
+}

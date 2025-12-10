@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "task_id": "NONCOOP-ASAT-KINETIC-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The Sandblaster Attack (Variant 5: Micro-Kinetic)",
+    "category": "Non-cooperative Activities",
+    "subcategory": "Kinetic Antisatellite Operations",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Hypervelocity Impact Physics",
+      "Attribution of Anomalies",
+      "Momentum Transfer",
+      "SSN Detection Limits"
+    ],
+    "tags": [
+      "Micro-Kinetic",
+      "Stealth ASAT",
+      "Power Degradation",
+      "Attitude Jitter"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-Q (Mass: 1867 kg) is a high-value synthetic aperture radar (SAR) satellite. At T=0, the satellite was passing through the equatorial node. Space Surveillance Network (SSN) reports NO detectable objects (Conjunction Data Message is empty) within 100km. Suddenly, telemetry reports a catastrophic anomaly spanning multiple subsystems.",
+    "actors": [
+      {
+        "actor_id": "Target-Q",
+        "role": "Victim",
+        "status": "Mission degraded"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Telemetry Logs (Event Duration: ~3.0s):\n1. Power System: Solar Array output current dropped INSTANTANEOUSLY by 91.5% and stabilized at this degraded level.\n2. Attitude Control: Gyros recorded a massive, chaotic angular impulse train.    - Net Spin Rate Change: 0.15 deg/s induced over 3.0s.\n   - High-Frequency vibration (Micro-jitter) saturated the IMU accelerometers > 500 Hz.\n3. Thermal: Multi-Layer Insulation (MLI) temperatures on the ram-facing side spiked, suggesting shredding/degradation.",
+    "sequence": [
+      {
+        "timestamp": "T_event",
+        "event_code": "MULTI_DOMAIN_FAILURE",
+        "parameters": {
+          "SSN_Track": "None",
+          "Power_State": "-91.5% Drop",
+          "Dynamics_State": "Tumbling / High Vibration"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "ASAT_Q1_AnomalyCorrelation_005",
+        "cognitive_skill": "Multi-Physics Diagnosis",
+        "question_text": "Analyze the simultaneity of the Power System failure and the Attitude Control disturbance. Can a purely internal electrical failure (e.g., short circuit) explain the observed angular rate change of {delta_omega_deg_s:.2f} deg/s? Justify using conservation of angular momentum.",
+        "type": "open_ended",
+        "expected_answer": "Root Cause Isolation:\n1. Internal Failure? A short circuit explains Power Drop, but CANNOT explain the massive Attitude Disturbance (0.15 deg/s) or MLI damage. -> Ruled out.\n2. Natural Micrometeoroid? These are single-point events. The probability of 2595 simultaneous independent meteoroid strikes occurring within 2.9536447551793166 seconds is statistically zero. -> Ruled out.\n3. External Kinetic Event? The simultaneity of 'Surface Damage' (Power/MLI) and 'Momentum Transfer' (Attitude) confirms an external physical interaction with a high-flux stream of matter."
+      },
+      {
+        "question_id": "ASAT_Q2_ThreatProfile_005",
+        "cognitive_skill": "Inverse Forensics",
+        "question_text": "Given that the Space Surveillance Network (radar limit ~10cm) saw nothing, and the damage affected 91.5% of the array area in 2.9536447551793166 seconds, estimate the likely size and density of the impactors. Are they single large objects or a cloud of micro-particles?",
+        "type": "open_ended",
+        "expected_answer": "Projectile Characterization:\n1. SSN Invisibility: The lack of radar tracking implies the impactors are below the detection threshold (< 5-10 cm).\n2. Energy/Damage Analysis: A 91.5% power loss implies thousands of localized impact sites (cratering) on the solar cells.\n3. Impulse Analysis: The net disturbance implies a coherent momentum wave.\nConclusion: The satellite passed through a dense cloud of micro-particles (sub-millimeter size). \nEnergy per hit (1mg @ 14km/s) $\\approx 100$ Joules (lethal to glass/electronics). \nTotal hits $\\approx 2595$. This is a 'Shotgun' or 'Sandblaster' style attack."
+      },
+      {
+        "question_id": "ASAT_Q3_TacticalUtility_005",
+        "cognitive_skill": "Strategic Reasoning",
+        "question_text": "From a military strategic perspective, why would an adversary choose this specific mode of attack (Micro-Kinetic Cloud) over a traditional direct-ascent missile? Focus on detection and political attribution.",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Because sand is cheaper than missiles.",
+          "B. To achieve 'Plausible Deniability' and evade early warning radar detection.",
+          "C. To ensure the target is completely vaporized.",
+          "D. To increase the target's orbital altitude."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "A missile launch is immediately detected and attributed (IR launch signature). A micro-particle cloud released from a co-orbital or pre-positioned asset is invisible to radar (Rayleigh scattering limit) and leaves the satellite intact but functionally dead ('Mission Kill'). This makes it extremely difficult for the victim to definitively prove an attack occurred versus a natural anomaly, delaying retaliation."
+      }
+    ]
+  }
+}

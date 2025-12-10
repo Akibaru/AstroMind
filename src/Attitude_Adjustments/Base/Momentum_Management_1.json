@@ -1,0 +1,274 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-010-EN",
+    "version": "1.0",
+    "scenario_name": "Distinguishing Momentum Dump from Station-Keeping",
+    "category": "Attitude Adjustment Event",
+    "subcategory": "Momentum Management",
+    "tags": [
+      "Momentum Dump",
+      "Reaction Wheels",
+      "Station-Keeping",
+      "GEO",
+      "Thrusters",
+      "Ambiguous Intent"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "A GEO comsat exhibits a minute translational disturbance and a transient attitude upset near a routine station-keeping window. Confounders: (i) three tiny RCS pulses with borderline temporal spacing, (ii) mixed units (mN·ms vs N·s; deg/s vs deg/min), (iii) wheel-step inference from RPM using a temperature-dependent conversion K with uncertainty, (iv) OD-derived Δv close to the precision floor and slightly misaligned with canonical EW/NS SK axes, (v) magnetorquer availability is low at GEO but non-zero, and (vi) star-tracker contains two short gaps and one low-quality accepted solution. Analysts must reconcile actuator signatures, OD vectors, and wheel dynamics under uncertainty to decide between momentum dump, EW/NS SK, and anomaly.",
+    "actors": [
+      {
+        "actor_id": "Actor-A",
+        "name": "ComSat-Prime-2",
+        "type": "GEO Communications Satellite",
+        "operator": "IntelliSat Corp.",
+        "orbit_regime": "GEO",
+        "known_status": "Operational; tight pointing stability requirement."
+      }
+    ],
+    "intelligence_context": "Fleet priors (learned distributions): EW/NS SK burns typically cluster ≥5 pulses within 10–30 s with net Δv ≳ 0.05 m/s and thrust vector aligned within 10° of EW/NS axes; thruster-based wheel dumps show 2–6 pulses over 30–120 s windows with net Δv median ~0.003 m/s, and per-wheel step changes with median 0.10 N·ms (95th percentile 0.22 N·ms). Hard thresholds are unreliable—uncertainties and unit/axis normalization are required before comparison."
+  },
+  "observation_data": {
+    "summary": "Event T0≈2025-09-17T01:05:00Z. Three RCS pulses are logged inside a thermal-protection gate; gaps in star-tracker data occur within the same window. Wheel RPM suggests small steps near the dump 95th percentile when naively converted, but the calibrated K and temperature reduce them. OD reports a Δv magnitude at 0.0031±0.0012 m/s, with direction 23° off the EW axis, inconsistent with routine EW/NS SK templates. Magnetorquer currents are negligible but non-zero. Attitude stability is restored within minutes.",
+    "data_format": "multi_stream",
+    "units_note": [
+      "RCS impulses reported as N·s; auxiliary logs list mN·ms—normalize to N·s.",
+      "Body rates mixed: deg/s and deg/min—normalize prior to PSD/MTF.",
+      "Wheel-step inference uses K [N·ms/krpm] with temperature coefficient αK."
+    ],
+    "frame_ref": {
+      "attitude": "body→LVLH",
+      "thruster": "body-fixed",
+      "OD": "ECI"
+    },
+    "sampling": {
+      "jitter_ms": 40,
+      "missing_samples": {
+        "tracker": 2,
+        "wheel": 1
+      }
+    },
+    "sequence": [
+      {
+        "stream": "rcs_log",
+        "cluster_window_s": 18,
+        "records": [
+          {
+            "timestamp": "2025-09-17T01:04:58Z",
+            "event": "RCS_PUFF_1",
+            "impulse_Ns": 0.11,
+            "moment_arm_m": {
+              "value": 0.16,
+              "uncertainty_m": 0.03
+            }
+          },
+          {
+            "timestamp": "2025-09-17T01:05:17Z",
+            "event": "RCS_PUFF_2",
+            "impulse_Ns": 0.09,
+            "moment_arm_m": {
+              "value": 0.16,
+              "uncertainty_m": 0.03
+            }
+          },
+          {
+            "timestamp": "2025-09-17T01:05:39Z",
+            "event": "RCS_PUFF_3",
+            "impulse_Ns": 0.1,
+            "moment_arm_m": {
+              "value": 0.16,
+              "uncertainty_m": 0.03
+            }
+          }
+        ],
+        "notes": "Puffs separated by 19 s and 22 s → borderline clustering depending on chosen window."
+      },
+      {
+        "stream": "wheel_speed_log",
+        "inertia_calibration": {
+          "K_Nms_per_krpm": {
+            "value": 0.27,
+            "uncertainty": 0.07
+          },
+          "alphaK_per_degC": -0.004
+        },
+        "thermal": {
+          "wheel_temp_degC": [
+            23.5,
+            23.7,
+            23.8
+          ]
+        },
+        "records": [
+          {
+            "timestamp": "2025-09-17T01:04:57Z",
+            "wheel_rpm": [
+              5205,
+              4011,
+              3894
+            ]
+          },
+          {
+            "timestamp": "2025-09-17T01:05:20Z",
+            "wheel_rpm": [
+              5212,
+              4018,
+              3901
+            ]
+          },
+          {
+            "timestamp": "2025-09-17T01:05:40Z",
+            "wheel_rpm": [
+              5218,
+              4023,
+              3907
+            ]
+          },
+          {
+            "timestamp": "2025-09-17T01:06:10Z",
+            "wheel_rpm": [
+              5223,
+              4028,
+              3911
+            ]
+          }
+        ]
+      },
+      {
+        "stream": "star_tracker_log",
+        "quality_flags": {
+          "valid_ratio": 0.92
+        },
+        "records": [
+          {
+            "timestamp": "2025-09-17T01:05:06Z",
+            "event": "gate",
+            "duration_s": 3.0
+          },
+          {
+            "timestamp": "2025-09-17T01:05:28Z",
+            "event": "low_quality_solution_accepted",
+            "residual_px_rms": 6.1,
+            "used_for_update_after_s": 1.2
+          }
+        ]
+      },
+      {
+        "stream": "magnetorquer",
+        "records": [
+          {
+            "timestamp": "2025-09-17T01:05:00Z",
+            "current_A": [
+              0.005,
+              0.004,
+              0.006
+            ],
+            "duty_percent": 3.0
+          }
+        ],
+        "notes": "Weak field at GEO; used only for biasing."
+      },
+      {
+        "stream": "OD_solution",
+        "records": [
+          {
+            "timestamp": "2025-09-17T01:15:00Z",
+            "delta_v_mps": 0.0031,
+            "one_sigma_mps": 0.0012,
+            "azimuth_from_EW_deg": 23.0
+          }
+        ],
+        "reference": "Precise OD fit; solution covariance provided."
+      },
+      {
+        "stream": "attitude_metrics",
+        "records": [
+          {
+            "timestamp": "2025-09-17T01:04:50Z",
+            "event": "PRE_EVENT_STATE",
+            "stability_deg": 0.001
+          },
+          {
+            "timestamp": "2025-09-17T01:05:00Z",
+            "event": "DISTURBANCE_DETECTED",
+            "wobble_deg_peak": 0.012,
+            "duration_s": 62
+          },
+          {
+            "timestamp": "2025-09-17T01:30:00Z",
+            "event": "POST_EVENT_STATE",
+            "stability_deg": 0.001
+          }
+        ]
+      },
+      {
+        "stream": "priors",
+        "learned_distributions": {
+          "EWNS_SK_delta_v_mps": {
+            "median": 0.12,
+            "p10": 0.05
+          },
+          "dump_wheel_step_Nms": {
+            "median": 0.1,
+            "p95": 0.22
+          }
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_MM_Adversarial",
+        "cognitive_skill": "Model selection with unit normalization & near-threshold inference",
+        "type": "single_choice",
+        "question_text": "After normalizing units and propagating K uncertainty, and considering OD Δv=0.0031±0.0012 m/s at 23° off EW, three RCS pulses separated by 19/22 s (cluster_window=18 s), weak magnetorquer bias, and transient tracker gating, which hypothesis best explains *all* evidence: EW/NS station-keeping, thruster-based momentum dump, or ACS anomaly? Assume SK template requires Δv≳0.05 m/s aligned within 10° of EW/NS and ≥5 closely clustered pulses.",
+        "choices": [
+          "A. East–West or North–South station-keeping burn.",
+          "B. Thruster-based momentum dump (wheel desaturation).",
+          "C. ACS anomaly requiring corrective thrust trains.",
+          "D. Sun-seeking slew with inadvertent thrust leakage."
+        ],
+        "choice_rationales": {
+          "A": "Δv magnitude and direction miss SK templates; pulse count/timing insufficient.",
+          "B": "Small net Δv consistent with dump; borderline spacing matches dump statistics; wheel steps shrink below p95 after K correction.",
+          "C": "No extended corrective pulse train; stability restored rapidly; telemetry lacks anomaly hallmarks.",
+          "D": "Sun geometry not relevant; no power-driven slew signatures."
+        },
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "Q2_MM_QuantBayes",
+        "cognitive_skill": "Computation (ΔH from impulses, wheel-step CI) + Bayesian argument",
+        "type": "free_response",
+        "question_text": "Compute: (a) ΔH_i≈impulse_i×arm for each RCS pulse (propagate arm uncertainty) and compare to dump_wheel_step_Nms prior (median 0.10, p95 0.22); (b) infer per-axis wheel-step sizes from RPM using K=0.27±0.07 N·ms/krpm at wheel temps ~23.7°C; test if steps are significantly ≥0.22 N·ms; (c) evaluate clustering vs cluster_window=18 s; (d) argue using priors why momentum dump posterior > SK given Δv magnitude/direction and pulse statistics; (e) cite at least three timestamps from distinct streams supporting your conclusion.",
+        "expected_answer_outline": [
+          "Each ΔH ~ O(10^-2) N·ms → below p95;",
+          "Wheel-step CI overlaps below 0.22 N·ms → not significant;",
+          "19/22 s separations fail SK clustering;",
+          "Bayesian update favors dump over SK given low Δv and misalignment;",
+          "Cross-stream evidence (RCS, tracker gate, OD)."
+        ]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "Normalized analysis shows Δv far below SK norms and misaligned with EW/NS; pulse count/timing and wheel-step CIs align with a thruster-based momentum dump under thermal gating. Tracker gaps coincide with small torques but no sustained instability. Weak magnetorquer use at GEO is consistent with biasing, not primary unloading. Hence the dump hypothesis dominates.",
+    "key_evidence_summary": [
+      {
+        "finding": "Sub-threshold Δv & misalignment",
+        "description": "0.0031±0.0012 m/s at 23° off EW incompatible with SK templates."
+      },
+      {
+        "finding": "Pulse statistics",
+        "description": "Three pulses with 19/22 s spacings resemble dump rather than SK clusters."
+      },
+      {
+        "finding": "Wheel-step CIs",
+        "description": "Steps near p95 but not significantly above after K/temperature correction."
+      }
+    ]
+  }
+}

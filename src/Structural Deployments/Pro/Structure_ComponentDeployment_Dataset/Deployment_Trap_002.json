@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "task_id": "STR-DEP-COMPONENT-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Harmonic Anomaly (Variant 2: Frequency Shift)",
+    "category": "Structural Deployments",
+    "subcategory": "Component Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Modal Analysis",
+      "Stiffness-Length Scaling",
+      "Sensor Noise vs Physical Reality"
+    ],
+    "tags": [
+      "Vibration Analysis",
+      "Partial Deployment",
+      "Payload Impact",
+      "ADCS"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-D is a scientific magnetosphere probe designed to measure weak magnetic fields. It features a 14-meter deployable lattice boom (Model: ATK-COIL) with a Fluxgate Magnetometer mounted at the tip. The boom is critical to isolate the sensor from the spacecraft bus's magnetic noise. The declared structural design specification states the 1st Fundamental Mode (Cantilever Bending) is 0.31 Hz at full extension.",
+    "actors": [
+      {
+        "actor_id": "Target-D",
+        "role": "Science Probe",
+        "declared_spec": "Boom Length: 14m, Nat Freq: 0.31Hz"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "1. Deployment Telemetry: The limit switches indicated 'LOCKED' status. The motor current trace showed a premature cutoff compared to ground tests.\n2. Attitude Dynamics: Following a reaction wheel slew maneuver, the Attitude Determination and Control System (ADCS) recorded residual structural vibrations in the gyro data. \n3. Spectral Analysis: Fast Fourier Transform (FFT) of the settling phase reveals a dominant spectral peak at 0.46 Hz.",
+    "sequence": [
+      {
+        "timestamp": "T+30min",
+        "event_code": "STRUCTURAL_ID_MANEUVER",
+        "parameters": {
+          "Observed_Eigenfrequency": "0.46 Hz",
+          "Telemetry_Status": "LOCKED (Nominal)",
+          "Motor_Current": "Anomalous Short Duration"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "CMP_Q1_ModalAudit_002",
+        "cognitive_skill": "Physics Constraints Verification",
+        "question_text": "Analyze the structural state. Using the proportionality between natural frequency and beam length for a tip-loaded cantilever ($f \\propto L^{-1.5}$), calculate the estimated actual length of the boom based on the observed frequency shift.",
+        "type": "open_ended",
+        "expected_answer": "Structural Dynamics Audit:\n1. Physics Principle: For a cantilever beam with a tip mass, the natural frequency $\\omega_n$ scales inversely with the length $L$ according to $\\omega_n \\propto L^{-1.5}$ (approx). \n2. Ratio Analysis: We compare observed vs. design frequencies:\n   $$Ratio = \\frac{f_{obs}}{f_{design}} = \\frac{0.46}{0.31} \\approx 1.47$$\n3. Length Inversion: Since $f \\propto L^{-1.5}$, the length ratio is:\n   $$\\frac{L_{actual}}{L_{full}} = (Ratio)^{-1/1.5} = (1.47)^{-0.667} \\approx 0.77$$\n4. Calculation: $L_{actual} \\approx 14 \\times 0.77 = 10.8$ meters.\nConclusion: The observed frequency is significantly HIGHER than design, indicating the boom is SHORTER than intended."
+      },
+      {
+        "question_id": "CMP_Q2_StatusInference_002",
+        "cognitive_skill": "Conflict Resolution",
+        "question_text": "Reconcile the conflict between the 'LOCKED' telemetry status and your calculation in Q1. What is the definitive physical status of the deployment?",
+        "type": "open_ended",
+        "expected_answer": "Anomaly Diagnosis:\nDespite the 'LOCKED' sensor reading (likely a false positive or an intermediate latch engaged), the structural stiffness analysis proves the boom failed to fully extend. It is physically impossible for the fully deployed 14m structure to oscillate at 0.46 Hz. The boom is jammed at approximately 77% of its intended length. The premature motor current cutoff mentioned in the background supports this 'mechanical jam' hypothesis."
+      },
+      {
+        "question_id": "CMP_Q3_MissionImpact_002",
+        "cognitive_skill": "Multi-Physics Extrapolation",
+        "question_text": "Assuming the spacecraft bus generates a magnetic dipole noise field which decays as $1/r^3$, quantify the impact of this failure on the science mission's noise floor compared to the nominal design.",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Noise floor decreases by ~50% (Better performance).",
+          "B. Noise floor increases by factor of ~2.2x (Critical Degradation).",
+          "C. Noise floor remains unchanged as frequency does not affect magnetism.",
+          "D. The boom acts as an antenna, increasing RF interference only."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Magnetic field intensity from a dipole source falls off as $B \\propto r^{-3}$. If the sensor is now at $r_{actual} \\approx 0.77 r_{design}$, the noise intensity scales as $(1/0.77)^3 \\approx 2.2$. This drastic increase in magnetic contamination likely compromises the scientific validity of the data."
+      }
+    ]
+  }
+}

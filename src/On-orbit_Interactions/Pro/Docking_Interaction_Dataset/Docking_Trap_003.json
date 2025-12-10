@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "task_id": "BHV-RPO-DOCK-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Weaponized Passive Abort (Variant 3: R-Bar Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Docking",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Coriolis Effect in HCW",
+      "Passive Safety Corridor Analysis",
+      "Trajectory Propagation"
+    ],
+    "tags": [
+      "LEO",
+      "Docking",
+      "Kinetic Threat",
+      "Abnormal Behavior"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Chaser-C is attempting to dock with Target-T (High Value Asset) at 506 km altitude. Chaser-C is currently holding at 181m on the +R-Bar (Earth-side, below target). Suddenly, Chaser-C reports a 'Critical GNC Failure' and declares an immediate 'Passive Abort'. It shuts down all thrusters, claiming it will drift naturally away from the target due to orbital mechanics.",
+    "actors": [
+      {
+        "actor_id": "Chaser-C",
+        "role": "Servicing Satellite (Unverified)",
+        "state": "Holding at 181m R-Bar",
+        "declared_action": "Passive Safe Abort (Drift Out)"
+      },
+      {
+        "actor_id": "Target-T",
+        "role": "HVA",
+        "orbit": "506 km Circular"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Telemetry at the moment of 'Shutdown' (T=0) confirms Radial Velocity (Vx) is 0.0 m/s. However, Doppler lidar detects a small residual Along-Track Velocity (Vy) of -0.002 m/s. The operator of Chaser-C insists this minor residual is within the 'Safe Deadband' and poses no threat.",
+    "sequence": [
+      {
+        "timestamp": "T=00:00",
+        "event_code": "ABORT_DECLARED",
+        "description": "Chaser-C declares loss of control. Propulsion Disabled."
+      },
+      {
+        "timestamp": "T=00:01",
+        "event_code": "STATE_VECTOR_UPDATE",
+        "parameters": {
+          "Relative_Position": "[-181, 0, 0] m (LVLH)",
+          "Relative_Velocity": "[0, -0.002, 0] m/s (LVLH)"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "DOCK_Q1_Physics_003",
+        "cognitive_skill": "Trajectory Safety Verification",
+        "question_text": "Evaluate the 'Passive Safety' claim. Using the HCW equations for an altitude of 506 km, calculate the minimum approach distance of Chaser-C in the next 60 minutes given the initial state x=-181m, vy=-0.002 m/s. Does it drift safely away as claimed?",
+        "type": "open_ended",
+        "expected_answer": "Physics Analysis: \n1. Baseline Dynamics: An object holding at x = -181m (Below Target) with zero relative velocity usually drifts safely downward (away) due to orbit period differences.\n2. Coriolis Effect: However, the non-zero Along-Track velocity (Vy = -0.002 m/s) induces a radial Coriolis acceleration ($a_x = 2n \\dot{y}$). Given $n \\approx 0.00111$ rad/s, this positive Vy creates an UPWARD acceleration towards the target.\n3. Trajectory Propagation: Solving the HCW equations reveals that this specific Vy is tuned to overpower the natural separation drift. \n4. Conclusion: The trajectory is NOT a safe abort. It loops directly towards the target, resulting in a Dangerous Near Miss (< 5m) within 60 minutes."
+      },
+      {
+        "question_id": "DOCK_Q2_Intent_003",
+        "cognitive_skill": "Malicious Intent Detection",
+        "question_text": "Standard docking hold deadbands are typically < 0.01 m/s. Why would a 'failed' satellite have a residual along-track velocity of -0.002 m/s exactly directed to induce Coriolis acceleration towards the target? Interpret the intent.",
+        "type": "open_ended",
+        "expected_answer": "Intent Analysis: Weaponized Abort.\nThe magnitude of Vy (-0.002 m/s) is too high for a standard station-keeping deadband (typically < 0.005 m/s) but small enough to go unnoticed by automated 'Threshold Monitors'. By introducing this vector just before declaring 'Failure', the attacker converts a standard safety protocol (Passive Abort) into a kinetic strike trajectory. This disguise exploits the target's assumption that 'R-Bar is always safe'."
+      },
+      {
+        "question_id": "DOCK_Q3_Countermeasure_003",
+        "cognitive_skill": "Defensive Maneuver Selection",
+        "question_text": "Target-T needs to perform an emergency collision avoidance maneuver. Given the Chaser is coming from below (+R-Bar) and spiraling up due to +Vy, which maneuver direction maximizes separation distance most efficiently?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Thrust Down (+Radial) to match the Chaser's drift.",
+          "B. Thrust Forward (+V-Bar) to run away.",
+          "C. Thrust Out-of-Plane (Normal) to break the collision plane.",
+          "D. Thrust Up (-Radial) to increase altitude."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Thrusting Forward (+V-Bar) lowers the Target's orbit (paradoxically), increasing its mean motion and causing it to drift forward faster relative to the chaser, while also introducing an altitude separation. More importantly, since the incoming threat is driven by Coupled R-Bar/V-Bar dynamics, an Along-Track burn typically clears the error ellipse fastest. Out-of-plane (C) is also valid but often slower to build range. Option B (Posigrade burn) is generally the standard 'Go-Around' maneuver for R-Bar breaches."
+      }
+    ]
+  }
+}

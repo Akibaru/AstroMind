@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "task_id": "MSN-DEORBIT-REENTRY-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Gliding Brick (Variant 3: Range Anomaly)",
+    "category": "Mission Phases",
+    "subcategory": "Deorbiting",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Hypersonic Aerodynamics",
+      "Ballistic vs Lifting Re-entry",
+      "Range Error Analysis"
+    ],
+    "tags": [
+      "Re-entry Dynamics",
+      "HGV Signature",
+      "Deception Detection",
+      "Impact Point Prediction"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-I (COSPAR ID 202X-LAUNCH-3-B) is the declared 'Inert Upper Stage' of a heavy lift vehicle. After deploying its payload, the stage performed a controlled deorbit burn to target the 'Point Nemo' spacecraft cemetery in the South Pacific. Operators stated the stage was passivation-complete and would perform a standard 'Destructive Ballistic Re-entry'. Declared Mass: 4021 kg. Estimated Ballistic Coefficient ($\\beta$): ~647 kg/$m^2$.",
+    "actors": [
+      {
+        "actor_id": "Target-I",
+        "role": "Alleged Debris / Hidden HGV",
+        "declared_type": "Spent Rocket Stage"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "1. Tracking Data: Coastal radars tracked the object at Entry Interface (EI, 120km Altitude). State: Velocity=7.42 km/s, Flight Path Angle ($\\gamma$) = -1.62°.\n2. Prediction: Based on the declared ballistic coefficient and standard atmospheric models (NRLMSISE-00), the predicted impact point was coordinates [S 45°, W 120°] (Range from EI: ~2056 km).\n3. Actual Impact: Hydroacoustic sensors and downrange IR assets confirmed splashdown at a location 3289 km FURTHER downrange than predicted (Total Range: 5345 km).",
+    "sequence": [
+      {
+        "timestamp": "T_Impact",
+        "event_code": "IMPACT_CONFIRMATION",
+        "parameters": {
+          "Predicted_Range": "2056 km",
+          "Actual_Range": "5345 km",
+          "Range_Error": "+3289 km"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "DEO_Q1_ErrorAnalysis_003",
+        "cognitive_skill": "Statistical Boundary Verification",
+        "question_text": "Evaluate the range error (+3289 km). Can this discrepancy be attributed to standard atmospheric density model uncertainties (e.g., 3-sigma deviations in NRLMSISE-00) or wind effects on a ballistic object?",
+        "type": "open_ended",
+        "expected_answer": "Aerodynamic Anomaly Detection:\n1. Baseline Prediction: For a ballistic object (tumbing cylinder, $L/D \\approx 0$) entering at -1.62°, the drag-dominated trajectory yields a range of roughly 2056 km.\n2. Error Magnitude: The observed impact is 3289 km beyond the prediction.\n3. Atmosphere Sensitivity: Atmospheric density variations (stratospheric warming, solar flux) typically induce range errors of $\\pm 50$ km to $\\pm 150$ km max.\n4. Conclusion: A downrange discrepancy of 3289 km is physically impossible for a ballistic trajectory. It exceeds the 'Error Ellipse' by an order of magnitude."
+      },
+      {
+        "question_id": "DEO_Q2_Aerodynamics_003",
+        "cognitive_skill": "Parameter Inference",
+        "question_text": "Based on the magnitude of the range extension, qualitatively estimate the Lift-to-Drag ratio ($L/D$) required. Is this consistent with a tumbling cylinder ($\beta = 647$)?",
+        "type": "open_ended",
+        "expected_answer": "Lift-to-Drag Estimation:\nThe range extension implies the object was generating aerodynamic lift to counteract gravity and 'skip' on the upper atmosphere.\nUsing the equilibrium glide approximation ($R \\propto L/D$), a range extension of ~1.6x the ballistic baseline suggests a significant Lift-to-Drag ratio.\nEstimated $L/D \\approx 0.96$.\nThis $L/D$ is consistent with a specialized Lifting Body or Waverider vehicle, not a tumbling cylindrical rocket stage."
+      },
+      {
+        "question_id": "DEO_Q3_ObjectClassification_003",
+        "cognitive_skill": "Technical Forensics",
+        "question_text": "Synthesize the entry vector ($\\gamma={gamma_ei}°$) and the range extension behavior. What specific class of aerospace vehicle is Target-I likely testing under the guise of a disposal operation?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Standard capsule returning sample canisters.",
+          "B. Hypersonic Glide Vehicle (HGV) or Lifting Body.",
+          "C. Uncontrolled tumbling space debris.",
+          "D. VTVL (Vertical Takeoff Vertical Landing) stage."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Capsules (Option A) generate some lift but rarely extend range by 3000+ km in a single skip. Debris (Option C) has zero lift. VTVL (Option D) uses engines, not aerodynamics, for descent. The 'Skipping/Gliding' profile is the unique signature of an HGV (Option B) utilizing the upper atmosphere to extend range."
+      }
+    ]
+  }
+}

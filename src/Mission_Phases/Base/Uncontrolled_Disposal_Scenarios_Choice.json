@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "task_id": "BHV-UD-C-001",
+    "version": "1.0",
+    "scenario_name": "Uncontrolled Decay with Pre-Disposal Maneuver",
+    "category": "Intent Inference",
+    "subcategory": "Uncontrolled_Disposal",
+    "tags": ["Uncontrolled Disposal", "Orbital Sabotage", "Hostile Intent"]
+  },
+  "scenario_definition": {
+    "background_summary": "NeglectSat (State T's retired satellite) performs a 0.5m/s maneuver 2 weeks before re-entry, changing its decay path to pass 10km from State U's space station. State T claims 'loss of contact' after the maneuver but had sufficient fuel for collision avoidance. State T previously opposed State U's space station program.",
+    "actors": [
+      {
+        "actor_id": "A1",
+        "name": "NeglectSat",
+        "type": "Retired Satellite",
+        "operator": "State T",
+        "orbit_regime": "Decaying orbit; 10km from State U's space station",
+        "status": "Uncontrolled disposal with pre-decay maneuver."
+      },
+      {
+        "actor_id": "A2",
+        "name": "State U's Space Station",
+        "type": "Orbital Habitat",
+        "operator": "State U",
+        "orbit_regime": "400km LEO",
+        "status": "At risk of collision; evacuation considered."
+      }
+    ],
+    "intelligence_context": "NeglectSat's maneuver raises concerns about 'weaponized decay' – deliberately placing a derelict satellite on a collision course with a rival asset, using uncontrolled disposal as cover."
+  },
+  "observation_data": {
+    "summary": "Tracking data shows the maneuver was precisely calculated to align NeglectSat's decay path with the space station's orbit. State T did not request assistance with contact recovery or notify State U of the trajectory change. The 10km approach is 10x closer than typical accidental orbital overlaps.",
+    "sequence": [
+      {"timestamp": "2026-07-01T00:00:00Z", "event": "PRE-DECAY_MANEUVER", "data": "0.5m/s burn adjusts trajectory toward space station"},
+      {"timestamp": "2026-07-02T00:00:00Z", "event": "LOSS_OF_CONTACT_CLAIMED", "data": "State T reports inability to control NeglectSat"},
+      {"timestamp": "2026-07-15T00:00:00Z", "event": "CLOSE_APPROACH", "data": "Passes 10km from space station; evacuation ordered"}
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Weaponized_Decay_Intent",
+        "cognitive_skill": "Hostile Disposal Analysis",
+        "question_text": "What is the most plausible intent behind NeglectSat's pre-decay maneuver?",
+        "type": "single_choice",
+        "choices": [
+          "A. Deliberate endangerment of State U's space station to protest its program, disguised as uncontrolled decay",
+          "B. Negligent operation, with the maneuver and lack of notification due to poor mission management",
+          "C. Accidental burn from system failure before contact loss, with trajectory overlap coincidental",
+          "D. Attempt to force State U to use valuable fuel for avoidance, reducing the station's operational life"
+        ],
+        "ground_truth": ["A"]
+      },
+      {
+        "question_id": "Q2_Maneuver_Precision",
+        "cognitive_skill": "Intentionality Analysis",
+        "question_text": "What does the precise trajectory alignment with the space station's orbit indicate?",
+        "type": "single_choice",
+        "choices": [
+          "A. The maneuver was carefully calculated to target the space station, not accidental",
+          "B. State T has advanced orbital prediction capabilities, even for decaying satellites",
+          "C. The space station's orbit is highly predictable, making accidental overlap likely",
+          "D. The maneuver was a failed attempt to deorbit NeglectSat safely, with miscalculations causing alignment"
+        ],
+        "ground_truth": ["A"]
+      },
+      {
+        "question_id": "Q3_Contact_Loss_Timing",
+        "cognitive_skill": "Deception Strategy Analysis",
+        "question_text": "Why would State T claim loss of contact immediately after the maneuver?",
+        "type": "single_choice",
+        "choices": [
+          "A. The maneuver caused a systems failure that genuinely disrupted communication",
+          "B. It eliminates State T's responsibility to perform collision avoidance, masking hostile intent",
+          "C. State T's ground stations were unavailable to track NeglectSat after the maneuver",
+          "D. Contact was lost due to natural causes (e.g., solar flare) coinciding with the maneuver"
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "Q4_Fuel_Availability",
+        "cognitive_skill": "Negligence vs. Intent Analysis",
+        "question_text": "What does the presence of sufficient fuel for avoidance maneuvers reveal?",
+        "type": "single_choice",
+        "choices": [
+          "A. State T could have prevented the close approach but chose not to, indicating intent",
+          "B. State T planned to correct the trajectory but lost contact before doing so",
+          "C. The fuel was reserved for emergency deorbit, not collision avoidance",
+          "D. Fuel gauge inaccuracies led State T to believe it lacked sufficient propellant"
+        ],
+        "ground_truth": ["A"]
+      },
+      {
+        "question_id": "Q5_Previous_Opposition",
+        "cognitive_skill": "Motivation Analysis",
+        "question_text": "How does State T's prior opposition to State U's space station program factor into intent assessment?",
+        "type": "single_choice",
+        "choices": [
+          "A. It provides a motive for hostile action, strengthening the case for deliberate endangerment",
+          "B. It is irrelevant, as states' diplomatic positions do not influence satellite operations",
+          "C. It suggests State T lacks the technical capability to perform precise targeting",
+          "D. It indicates State T would warn State U of genuine threats due to institutional rivalry"
+        ],
+        "ground_truth": ["A"]
+      },
+      {
+        "question_id": "Q6_Evidence_of_Accident",
+        "cognitive_skill": "Accident vs. Intent Indicators",
+        "question_text": "What would indicate the close approach was accidental, not deliberate?",
+        "type": "single_choice",
+        "choices": [
+          "A. State T immediately offered orbital data to help State U calculate avoidance maneuvers",
+          "B. The maneuver was larger than needed to target the space station, suggesting miscalculation",
+          "C. NeglectSat's orbit was already decaying toward the space station before the maneuver",
+          "D. State T requested international assistance to regain contact with NeglectSat"
+        ],
+        "ground_truth": ["A"]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "NeglectSat's pre-decay maneuver constitutes deliberate endangerment of State U's space station, using 'uncontrolled disposal' as cover for hostile action. The precise trajectory alignment, timing of contact loss claim, presence of avoidance fuel, and State T's prior opposition all confirm this intent. This represents a dangerous escalation of using derelict satellites as potential kinetic weapons.",
+    "key_evidence": [
+      "Precise maneuver aligning decay path with space station",
+      "Claimed loss of contact immediately after the maneuver",
+      "Sufficient fuel for avoidance maneuvers (not used)",
+      "State T's documented opposition to the space station program"
+    ]
+  }
+}

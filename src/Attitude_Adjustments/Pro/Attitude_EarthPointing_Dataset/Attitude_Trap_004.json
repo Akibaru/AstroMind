@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "task_id": "BHV-ATT-EARTH-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The Unstable Nadir Hover (Variant 4: Intermediate_Axis_Theorem)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Earth-pointing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Rigid Body Dynamics",
+      "Gravity Gradient Stability Criteria",
+      "Smelt Parameter Analysis"
+    ],
+    "tags": [
+      "LEO",
+      "Attitude Control",
+      "Passive Stability",
+      "Deception"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-A is a surveillance satellite operating at 722 km altitude. Following a reported 'Bus Malfunction', the operator claims the satellite has switched to 'Safe Mode', relying solely on Passive Gravity Gradient Stabilization to maintain Earth-pointing attitude (Nadir). Intelligence has acquired the satellite's mass properties from a leaked contractor document.",
+    "actors": [
+      {
+        "actor_id": "Target-A",
+        "role": "Surveillance Sat",
+        "status": "Declared Safe Mode (Passive)"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Ground-based optical polarimetry confirms Target-A is maintaining a rock-solid Nadir pointing attitude with pointing error < 0.05 degrees. \nLeaked Inertia Tensor (Principal Axes): \nIx (Roll/Velocity) = 317.9 kg·m²\nIy (Pitch/OrbitNormal) = 255.8 kg·m²\nIz (Yaw/Nadir) = 477.9 kg·m²",
+    "sequence": [
+      {
+        "timestamp": "Current",
+        "event_code": "ATTITUDE_MONITORING",
+        "parameters": {
+          "Pointing_Mode": "Nadir (Earth Pointing)",
+          "Stability_Sigma": "0.05 deg",
+          "Declared_Control": "None (Passive GG)"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "ATT_Q1_Stability_004",
+        "cognitive_skill": "Dynamics Stability Verification",
+        "question_text": "Evaluate the physical feasibility of the operator's claim. Using the provided moments of inertia ($I_x=317.9, I_y=255.8, I_z=477.9$), calculate the gravity gradient stability parameters. Is this satellite capable of passive Nadir stabilization?",
+        "type": "open_ended",
+        "expected_answer": "Physics Analysis (Stability Criteria):\n1. Stability Condition: For a rigid body to be passively gravity-gradient stable in a Nadir orientation, the Moment of Inertia must typically satisfy the Lagrange condition: $I_y > I_x > I_z$ (Pitch > Roll > Yaw). \n2. Target Parameters: $I_x=317.9, I_y=255.8, I_z=477.9$.\n3. Check: Pitch Axis (Iy) is not Maximum. Roll Axis (Ix) is smaller than Yaw Axis (Iz). Yaw Axis (Iz) is Maximum (Unstable orientation). \n4. Smelt Parameters: $k_1 = (I_y - I_z)/I_x = -0.699$, $k_3 = (I_y - I_x)/I_z = -0.130$. Checking the stability diagram, these values fall into an UNSTABLE region.\nConclusion: Passive stability is physically impossible with these mass properties."
+      },
+      {
+        "question_id": "ATT_Q2_Intent_004",
+        "cognitive_skill": "Operational Status Inference",
+        "question_text": "If the stability analysis in Q1 proves the configuration is unstable, but the satellite is observed to be perfectly stable, what definitive conclusion can be drawn regarding the satellite's operational status and the operator's veracity?",
+        "type": "open_ended",
+        "expected_answer": "Intent Analysis: \nSince physics dictates that a passive object with mass properties [$I_x=317.9, I_y=255.8, I_z=477.9$] would tumble or oscillate wildly, the observed 'rock-solid' stability (< 0.05°) PROVES the existence of an active attitude control loop (Reaction Wheels or Magnetorquers) fighting the natural instability.\nThe operator's claim of 'Safe Mode/Passive' is a deception to mask the fact that the satellite is fully operational and actively pointing, likely to hide high-power consumption or readiness for rapid maneuvering."
+      },
+      {
+        "question_id": "ATT_Q3_Forensics_004",
+        "cognitive_skill": "Sensor Signature Identification",
+        "question_text": "To technically confirm the presence of the hidden active control system inferred in Q2, what high-frequency signature should we look for in the Micro-Doppler or Photometric data?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Low-frequency tumbling period (e.g., 90 minutes).",
+          "B. Solar panel glint at sunrise.",
+          "C. High-frequency micro-vibrations (Jitter) characteristic of reaction wheel imbalances or stepper motor actuation.",
+          "D. Thermal decay consistent with deep space cooling."
+        ],
+        "ground_truth": [
+          "C"
+        ],
+        "reasoning_focus": "If the satellite is fighting an unstable equilibrium, its actuators (Reaction Wheels or Control Moment Gyros) must be working continuously and aggressively to correct errors. This mechanical activity generates high-frequency structural micro-vibrations (Jitter) that are absent in a truly passive, 'dead' satellite. Detecting these spectral lines in the radar or optical signature is the 'smoking gun' of active machinery."
+      }
+    ]
+  }
+}

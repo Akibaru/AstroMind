@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "task_id": "BHV-RPO-SEP-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Boomerang Deployment (Variant 3: Radial Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Separation / Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "HCW Secular Drift Analysis",
+      "Deployment Vector Verification",
+      "Re-contact Risk Assessment"
+    ],
+    "tags": [
+      "LEO",
+      "Deployment",
+      "Collision Risk",
+      "GNC Failure"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Parent-Sat (Mother) is deploying a sensor node (Child) at 652 km altitude. The mission plan calls for a 'Safe Retrograde Drift' separation to establish a trailing formation 50 km behind. The spring ejection mechanism fires at T=0.",
+    "actors": [
+      {
+        "actor_id": "Parent-Sat",
+        "role": "Deployer",
+        "orbit": "652 km Circular"
+      },
+      {
+        "actor_id": "Child-Node",
+        "role": "Payload",
+        "status": "Just Ejected"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Telemetry indicates the ejection mechanism imparted a Delta-V magnitude of 0.383 m/s. However, attitude control logs suggest a misalignment of 90 degrees during firing. The reconstructed separation vector in LVLH frame is: \nVx (Radial) = 0.3833 m/s\nVy (Along-Track) = 0.0001 m/s\nVz (Cross-Track) = 0.0000 m/s.",
+    "sequence": [
+      {
+        "timestamp": "T=00:00",
+        "event_code": "SEPARATION_EVENT",
+        "parameters": {
+          "Delta_V_Magnitude": "0.383 m/s",
+          "Vector_LVLH": "[0.383, 0.000, 0.000] m/s"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "SEP_Q1_Physics_003",
+        "cognitive_skill": "Trajectory Prediction",
+        "question_text": "Based on the observed separation vector [0.383, 0.000, 0.000] m/s, calculate the relative position of the Child satellite after exactly one orbital period. Does this match the 'Safe Drift' mission plan?",
+        "type": "open_ended",
+        "expected_answer": "Physics Analysis:\n1. Dynamics Check: The mission requires a retrograde drift, which implies a negative Vy component (e.g., -0.38 m/s). \n2. Actual Vector: The observed vector is dominated by Vx (0.3833 m/s) with negligible Vy. \n3. HCW Solution: For pure radial separation ($v_y \\approx 0$), the secular drift term ($3nt$) in the HCW along-track equation vanishes. The trajectory becomes a closed 2:1 ellipse relative to the parent.\n4. Outcome: Instead of drifting away, the Child satellite will complete one relative orbit and re-contact the Parent satellite in approximately -0.00 hours (One Orbital Period)."
+      },
+      {
+        "question_id": "SEP_Q2_Risk_003",
+        "cognitive_skill": "Safety Assessment",
+        "question_text": "What is the primary safety risk associated with this specific separation vector, and at what time (T+) will this risk manifest?",
+        "type": "open_ended",
+        "expected_answer": "Risk: Re-contact / Collision.\nTime: T + -0.00 hours.\nReasoning: Due to the lack of along-track velocity ($v_y \\approx 0$), the relative motion equations contain only periodic terms. The Child will trace a loop and return to the origin (0,0,0) after one period ($T = 2\\pi/n$), causing a collision with the Parent."
+      },
+      {
+        "question_id": "SEP_Q3_Countermeasure_003",
+        "cognitive_skill": "Mitigation Strategy",
+        "question_text": "The Parent-Sat realizes the error at T+10 minutes. To avoid the predicted re-contact after one orbit, what is the most fuel-efficient evasion maneuver?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Thrust Radial (Outward) to widen the loop.",
+          "B. Thrust Along-Track (Posigrade/Retrograde) to introduce secular drift.",
+          "C. Thrust Cross-Track to change inclination.",
+          "D. Do nothing and rely on drag differential."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "The root cause of the re-contact is the lack of secular drift (linear separation). In HCW dynamics, secular drift is driven *only* by the along-track velocity component ($y(t) \\propto -3nt v_{y0}$). Therefore, applying a burn in the Along-Track direction (Option B) immediately introduces a linear drift term that breaks the closed loop and ensures permanent separation. Radial burns (A) only change the shape of the ellipse but it remains closed/periodic."
+      }
+    ]
+  }
+}

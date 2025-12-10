@@ -1,0 +1,5 @@
+--- Ollama Batch Test Summary ---
+Test Date: 2025-10-15 12:56:20
+Total Scenarios: 164
+----------------------------------
+Model: mistral:7b | Accuracy: 96.17% (427/444)

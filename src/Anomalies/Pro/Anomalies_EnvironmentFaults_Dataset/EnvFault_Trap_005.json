@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "task_id": "ANO-ENV-CHARGING-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The Delayed Assassin (Variant 5: Internal Charging)",
+    "category": "Anomalies",
+    "subcategory": "Environment-induced Faults",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Energy-Dependent Penetration Depth",
+      "Dielectric Time Constant",
+      "Fluence vs Flux Integration"
+    ],
+    "tags": [
+      "Internal Charging",
+      "Space Weather Lag",
+      "High Energy Electrons",
+      "Van Allen Belts"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-K is a strategic satellite in MEO (GPS-like). At T=0, the Main Payload Computer experienced an uncommanded 'Power-On Reset' (POR). The Watchdog Timer logs indicate a localized voltage spike on the internal data bus. Operators are reviewing the space weather environment to determine if this was a Single Event Upset (SEU) or Surface Charging event.",
+    "actors": [
+      {
+        "actor_id": "Target-K",
+        "role": "Victim Satellite",
+        "orbit": "MEO (GPS-like)"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Space Weather Environment Dashboard (NOAA/SWPC Data):\n1. Current Conditions (T=0):\n   - Kp Index: 1 (Quiet).\n   - Solar Proton Flux (>10 MeV): 0.18 pfu (Background levels).\n   - Low Energy Electrons (30 keV): 9267 flux units (Nominal).\n   - High Energy Electrons (>2 MeV): 53 pfu (Moderate/decaying).\n2. Historical Context (T-48 hours):\n   - A high-speed solar wind stream arrived 2 days ago.\n   - Peak High Energy Electron Flux (>2 MeV) reached 45706 pfu (Severe Storm Level) and persisted for 12 hours.",
+    "sequence": [
+      {
+        "timestamp": "T=0 (Anomaly Time)",
+        "event_code": "COMPONENT_RESET",
+        "parameters": {
+          "Environment_Status": "Quiet (Kp < 3)",
+          "Previous_Storm_Peak": "T-48 Hours (>2MeV Electrons)"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "ENV_Q1_SurfaceVsInternal_005",
+        "cognitive_skill": "Distinction of Particles",
+        "question_text": "Based on the environmental data at T=0, explain why 'Surface Charging' and 'Single Event Upsets (SEU)' are unlikely root causes. Quote specific flux types/energies.",
+        "type": "open_ended",
+        "expected_answer": "Environment Correlation Exclusion:\n1. SEU (Single Event Upset): Caused by heavy ions or high-energy protons. Current Proton flux is 0.18 pfu (Background). Probability is extremely low.\n2. Surface Charging: Caused by low-energy (keV) electrons interacting with surface materials. Current low-energy flux is nominal, and Kp=1 suggests no active substorm injection. Probability is low.\n3. Real-time Correlation: The anomaly occurred during a 'Quiet' window, which typically leads inexperienced analysts to rule out environmental causes. This is a trap."
+      },
+      {
+        "question_id": "ENV_Q2_LagAnalysis_005",
+        "cognitive_skill": "Temporal Physics Reasoning",
+        "question_text": "Why would an anomaly occur 48 hours *after* the storm peak? Use the concept of 'Dielectric Time Constant' ($\\tau = \\epsilon / \\sigma$) and the provided conductivity ($\\sigma \\approx 4.5e-16$ S/m) to quantitatively justify the persistence of the hazard.",
+        "type": "open_ended",
+        "expected_answer": "Deep Dielectric Physics:\n1. Mechanism: The anomaly is characteristic of 'Deep Dielectric Discharge' (Internal Charging). This is driven EXCLUSIVELY by highly energetic electrons (>2 MeV) capable of penetrating the spacecraft shielding (typically >100 mils Al).\n2. Time Lag: The flux peak occurred 48 hours ago. Unlike surface charging (instantaneous), internal charge accumulates in dielectrics (like Power Distribution Unit (PDU) Isolator) and decays very slowly due to low conductivity.\n3. Calculation: With $\\sigma \\approx 4.5e-16$ S/m, the dielectric time constant $\\tau = \\epsilon / \\sigma \\approx 0.9$ days.\n4. Conclusion: The charge deposited 48 hours ago has NOT dissipated (Decay Factor $e^{-48h/\\tau} \\approx 0.11$). The electric field remained near breakdown limits, and a minor trigger (thermal or mechanical) caused the discharge today."
+      },
+      {
+        "question_id": "ENV_Q3_Mitigation_005",
+        "cognitive_skill": "Engineering Solution",
+        "question_text": "To prevent this specific type of failure in future designs, which hardness assurance strategy is effective? (Hint: Does grounding the satellite surface help?)",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Apply Indium Tin Oxide (ITO) coating to all external surfaces.",
+          "B. Increase aluminum shielding thickness and avoid floating conductors inside cables.",
+          "C. Use Error Correcting Code (ECC) RAM.",
+          "D. Switch to a higher inclination orbit."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Option A (ITO) fixes Surface Charging. Option C (ECC) fixes SEU. Option B is the correct answer for Internal Charging because the threat is penetrating radiation (>2 MeV electrons). You must either stop them (Shielding) or prevent charge buildup on internal floating metals/dielectrics (Design)."
+      }
+    ]
+  }
+}

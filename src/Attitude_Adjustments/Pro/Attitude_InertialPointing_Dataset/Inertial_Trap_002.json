@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "task_id": "BHV-ATT-INERTIAL-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Impossible Spin (Variant 2: Y-Axis Spin)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Inertial-pointing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Major Axis Rule",
+      "Energy Dissipation Dynamics",
+      "Spin Stability Analysis"
+    ],
+    "tags": [
+      "Deep Space",
+      "Spin Stabilization",
+      "Rigid Body Dynamics",
+      "Active Deception"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-S is a deep-space probe claiming to be in a 'Hibernation Mode'. The operator states the spacecraft is 'Spin-Stabilized' about its geometric longitudinal axis (Y-axis) at 10 RPM to maintain inertial pointing towards a communication relay star. The spacecraft is a long, cylindrical bus with liquid fuel tanks on board.",
+    "actors": [
+      {
+        "actor_id": "Target-S",
+        "role": "Deep Space Probe",
+        "status": "Declared Passive Spin"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Light curve analysis confirms a steady rotation period of 6.0 seconds (10 RPM) about the Y-axis. The spin vector has remained inertially fixed for over 4 weeks with no signs of nutation growth. \nMass Properties (Reconstructed): \nIx = 672.3 kg·m²\nIy = 230.8 kg·m²\nIz = 690.7 kg·m²",
+    "sequence": [
+      {
+        "timestamp": "Current",
+        "event_code": "SPIN_CHARACTERIZATION",
+        "parameters": {
+          "Spin_Rate": "10 RPM",
+          "Spin_Axis": "Y-Axis (Body Frame)",
+          "Nutation_Angle": "< 0.1 deg (Stable)"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "ATT_Q1_Physics_002",
+        "cognitive_skill": "Spin Stability Verification",
+        "question_text": "Evaluate the long-term passive stability of this spin state. Given the inertia tensor ($I_x=672.3, I_y=230.8, I_z=690.7$) and the presence of liquid fuel, what should happen to the spin axis over time according to the 'Major Axis Rule'?",
+        "type": "open_ended",
+        "expected_answer": "Physics Analysis (Major Axis Rule):\n1. Principle: In the presence of internal energy dissipation (especially with liquid fuel tanks), a spin-stabilized rigid body will asymptotically approach a rotation state about its Maximum Moment of Inertia (Major Axis) to minimize kinetic energy ($T = L^2/2I$) while conserving angular momentum.\n2. Parameters: The satellite is spinning about the Y-axis with $I_{spin} = 230.8$ kg·m². The transverse axes have inertia up to ~690.7 kg·m².\n3. Check: Since $I_{spin} < I_{transverse}$, this is a Minor Axis spin.\n4. Conclusion: This configuration is physically UNSTABLE for a passive system. Natural dissipation should have caused the nutation angle to diverge, leading to a flat spin (tumbling)."
+      },
+      {
+        "question_id": "ATT_Q2_Intent_002",
+        "cognitive_skill": "Active System Inference",
+        "question_text": "The operator claims the satellite is in 'Passive Hibernation'. Reconcile this claim with the observed stability in Q1. Is the spacecraft truly passive?",
+        "type": "open_ended",
+        "expected_answer": "Intent Inference: \nThe observation of a 'stable' Minor Axis spin over 4 weeks directly contradicts the 'Major Axis Rule'. \nThis proves the existence of an Active Nutation Control (ANC) system (e.g., thruster pulses or active mass dampers) that is continuously suppressing the divergent nutation.\nThe claim of 'Passive Hibernation' is false. The satellite is actively consuming power and propellant to maintain this unnatural attitude, likely to keep a directional instrument or antenna pointed at a specific target."
+      },
+      {
+        "question_id": "ATT_Q3_Forensics_002",
+        "cognitive_skill": "Technical Signature Analysis",
+        "question_text": "If you were to analyze the high-resolution telemetry or RF carrier phase, what specific signature would indicate the active suppression of nutation in this 'Minor Axis' spinner?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. A constant Doppler shift.",
+          "B. Periodic phase jumps or thruster firing transients synchronized with the nutation frequency (Euler frequency).",
+          "C. A gradual decrease in spin rate due to drag.",
+          "D. Random thermal noise."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Active Nutation Control (ANC) systems typically operate by detecting the onset of nutation (wobble) and firing a thruster pulse at a specific phase of the wobble cycle to counteract it. This creates a periodic signature in the attitude data or RF signal (due to antenna motion) that matches the body's nutation frequency ($\\omega_n = \\omega_s \\sqrt{(I_s-I_t)/I_t}$), distinguishing it from natural smooth motion."
+      }
+    ]
+  }
+}

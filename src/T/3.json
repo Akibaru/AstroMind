@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-OTM-SAT3-001",
+    "version": "1.0",
+    "scenario_name": "First Orbit Adjustment of Satellite 3",
+    "category": "Cooperative and Routine Events",
+    "subcategory": "Orbit Adjustment",
+    "tags": [
+      "GEO",
+      "Orbit Adjustment",
+      "Long-duration Maneuver",
+      "Positioning"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Satellite 3 (operator: Government Agency) launched a long-duration orbit adjustment on UTC July 24, 2024. The objective was to reposition from 54.74° to 90.01° to optimize coverage for its mission. Multiple ground observation devices tracked its trajectory over the two-month adjustment period, with data showing gradual orbital parameter changes.",
+    "actors": [
+      {
+        "actor_id": "3",
+        "name": "GovSat-3",
+        "type": "Earth Observation Satellite",
+        "operator": "Government Agency",
+        "orbit_regime": "GEO",
+        "known_status": "Operational; completed first orbit adjustment"
+      }
+    ],
+    "intelligence_context": "Analysts must determine the average daily azimuth angle change rate of Satellite 3 during the adjustment and confirm whether the maneuver duration is consistent with typical GEO orbit repositioning timelines."
+  },
+  "observation_data": {
+    "summary": "Satellite 3's azimuth angle changed from 54.74° to 90.01° over 68 days (July 24 – September 30, 2024). Elevation angle remained stable, and magnitude data showed no significant anomalies, indicating normal power and payload status.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2024-07-24T08:00:00Z",
+        "event_code": "ADJUSTMENT_INITIATED",
+        "description": "Satellite 3 commences orbit adjustment. Initial azimuth angle recorded as 54.74° by Observation Device 1103.",
+        "parameters": {
+          "initial_azimuth_deg": 54.74,
+          "elevation_deg": 32.10,
+          "magnitude": 12.05
+        }
+      },
+      {
+        "timestamp": "2024-08-31T12:00:00Z",
+        "event_code": "ADJUSTMENT_MIDPOINT",
+        "description": "Halfway through the adjustment period. Azimuth angle measured as 72.38° by Observation Device 1112.",
+        "parameters": {
+          "current_azimuth_deg": 72.38,
+          "elevation_deg": 32.30,
+          "magnitude": 12.01
+        }
+      },
+      {
+        "timestamp": "2024-09-30T16:00:00Z",
+        "event_code": "ADJUSTMENT_COMPLETED",
+        "description": "Satellite 3 finishes orbit adjustment. Final azimuth angle confirmed as 90.01° by Observation Device 1126.",
+        "parameters": {
+          "final_azimuth_deg": 90.01,
+          "elevation_deg": 32.20,
+          "magnitude": 12.03
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "SAT3_Q1",
+        "cognitive_skill": "Fact Recall",
+        "question_text": "What was the initial azimuth angle of Satellite 3 before its first orbit adjustment?",
+        "type": "single_choice",
+        "choices": [
+          "A. 54.74°",
+          "B. 72.38°",
+          "C. 90.01°",
+          "D. 89.94°"
+        ],
+        "ground_truth": [
+          "A"
+        ]
+      },
+      {
+        "question_id": "SAT3_Q2",
+        "cognitive_skill": "Rate Calculation",
+        "question_text": "Calculate the average daily azimuth angle change rate (in degrees per day) of Satellite 3 during its first orbit adjustment. Assume the adjustment period is 68 days. Round your answer to two decimal places.",
+        "type": "open_ended",
+        "expected_answer": "Method: Average daily change rate = Total azimuth change / Adjustment duration (days). Total azimuth change = 90.01° - 54.74° = 35.27°. Calculation: 35.27 / 68 ≈ 0.52 degrees per day."
+      },
+      {
+        "question_id": "SAT3_Q3",
+        "cognitive_skill": "Judgment",
+        "question_text": "Is the duration of Satellite 3's first orbit adjustment (68 days) consistent with typical GEO satellite repositioning timelines? Explain your reasoning.",
+        "type": "open_ended",
+        "expected_answer": "Conclusion: Yes, the duration is consistent. Reasoning: Typical GEO satellite repositioning requires 1-3 months to avoid excessive fuel consumption and maintain orbital stability. A 68-day (≈2.27-month) adjustment period aligns with this range, as the satellite needs to execute gradual thrusts to achieve the target position without disrupting its systems."
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "Satellite 3's first orbit adjustment was executed within a reasonable timeframe, with a steady average daily azimuth change rate. The stable elevation and magnitude data confirm that the maneuver was performed in a fuel-efficient and controlled manner.",
+    "key_evidence_summary": [
+      {
+        "finding": "Gradual azimuth change",
+        "description": "Average daily change rate of ≈0.52° is consistent with typical GEO repositioning parameters."
+      },
+      {
+        "finding": "Stable auxiliary data",
+        "description": "Elevation and magnitude data showed no anomalies, indicating normal satellite health during the maneuver."
+      }
+    ]
+  }
+}

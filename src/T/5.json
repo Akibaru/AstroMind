@@ -1,0 +1,124 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-DEP-SAT5-001",
+    "version": "1.0",
+    "scenario_name": "Small Target Deployment by Satellite 5",
+    "category": "Cooperative and Special Events",
+    "subcategory": "Payload Deployment",
+    "tags": [
+      "MEO",
+      "Payload Deployment",
+      "Small Satellite Release",
+      "Observation"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Satellite 5 (operator: Commercial Operator) completed a small target deployment on UTC October 15, 2024. The satellite was tracked by ground observation devices before and after the event, with data showing a sudden change in magnitude and the appearance of a secondary signal corresponding to the deployed small target. The primary satellite's orbit remained stable after deployment.",
+    "actors": [
+      {
+        "actor_id": "5",
+        "name": "DeploySat-5",
+        "type": "Satellite Deployment Platform",
+        "operator": "Commercial Operator",
+        "orbit_regime": "MEO",
+        "known_status": "Active; deployed small target"
+      },
+      {
+        "actor_id": "5-S1",
+        "name": "Small Target 5-S1",
+        "type": "Small Satellite",
+        "operator": "Commercial Operator",
+        "orbit_regime": "MEO",
+        "known_status": "Operational; deployed by Satellite 5"
+      }
+    ],
+    "intelligence_context": "Analysts need to confirm the success of the small target deployment using observation data, identify key indicators of deployment, and calculate the magnitude difference between the primary satellite and the deployed target."
+  },
+  "observation_data": {
+    "summary": "On UTC October 15, 2024, Satellite 5's magnitude dropped from 12.2 to 12.7 immediately after deployment, and a secondary magnitude signal of 13.5 was detected at a nearby orbital position. Azimuth and elevation of the primary satellite remained stable (<0.1° change), confirming no significant orbit disturbance from the deployment.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      {
+        "timestamp": "2024-10-15T09:00:00Z",
+        "event_code": "PRE_DEPLOYMENT",
+        "description": "Pre-deployment status of Satellite 5. Stable magnitude and orbital parameters recorded.",
+        "parameters": {
+          "azimuth_deg": 125.40,
+          "elevation_deg": 38.20,
+          "primary_magnitude": 12.2,
+          "secondary_signal_detected": "No"
+        }
+      },
+      {
+        "timestamp": "2024-10-15T14:30:00Z",
+        "event_code": "DEPLOYMENT_EXECUTED",
+        "description": "Satellite 5 deploys small target. Sudden magnitude change and secondary signal detected by Observation Device 1112.",
+        "parameters": {
+          "azimuth_deg": 125.35,
+          "elevation_deg": 38.18,
+          "primary_magnitude": 12.7,
+          "secondary_magnitude": 13.5,
+          "secondary_signal_detected": "Yes"
+        }
+      },
+      {
+        "timestamp": "2024-10-15T20:00:00Z",
+        "event_code": "POST_DEPLOYMENT",
+        "description": "Post-deployment stabilization. Primary satellite and deployed target maintain separate, stable orbits.",
+        "parameters": {
+          "primary_azimuth_deg": 125.36,
+          "primary_elevation_deg": 38.19,
+          "primary_magnitude": 12.7,
+          "secondary_magnitude": 13.4,
+          "target_separation_km": 5.2
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "SAT5_Q1",
+        "cognitive_skill": "Fact Recall",
+        "question_text": "When did Satellite 5 deploy the small target?",
+        "type": "single_choice",
+        "choices": [
+          "A. UTC October 1, 2024",
+          "B. UTC October 15, 2024",
+          "C. UTC November 5, 2024",
+          "D. UTC November 15, 2024"
+        ],
+        "ground_truth": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "SAT5_Q2",
+        "cognitive_skill": "Difference Calculation",
+        "question_text": "Calculate the magnitude difference between the primary satellite (Satellite 5) and the deployed small target (5-S1) immediately after deployment. Use the data from the 'DEPLOYMENT_EXECUTED' event.",
+        "type": "open_ended",
+        "expected_answer": "Method: Magnitude difference = Secondary magnitude (deployed target) - Primary magnitude (Satellite 5). Data used: Primary magnitude = 12.7; Secondary magnitude = 13.5. Calculation: 13.5 - 12.7 = 0.8 magnitude units."
+      },
+      {
+        "question_id": "SAT5_Q3",
+        "cognitive_skill": "Evidence Identification",
+        "question_text": "Name two key observation indicators that confirm the successful deployment of the small target by Satellite 5. Explain how each indicator supports the deployment conclusion.",
+        "type": "open_ended",
+        "expected_answer": "Indicator 1: Appearance of a secondary magnitude signal (13.5). This signal confirms the presence of a new object in orbit, which is the deployed small target. Indicator 2: Stable orbital parameters of the primary satellite (azimuth/elevation change <0.1°). Stable parameters show that the deployment did not disrupt the primary satellite's orbit, indicating a controlled and successful release."
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "Satellite 5's small target deployment was successful, as evidenced by the appearance of a secondary signal and stable primary satellite orbit. The magnitude difference between the primary and secondary objects is consistent with typical small target deployment characteristics (smaller objects have higher magnitude values).",
+    "key_evidence_summary": [
+      {
+        "finding": "Secondary signal detection",
+        "description": "New magnitude signal confirms the presence of the deployed small target."
+      },
+      {
+        "finding": "Stable primary satellite orbit",
+        "description": "Minimal azimuth/elevation changes indicate controlled deployment without orbit disturbance."
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "task_id": "BHV-UD-O-001",
+    "version": "1.0",
+    "scenario_name": "Debris Cloud Targeting",
+    "category": "Intent Inference",
+    "subcategory": "Uncontrolled_Disposal",
+    "tags": ["Uncontrolled Disposal", "Debris Weaponization", "Aggressive Intent"]
+  },
+  "scenario_definition": {
+    "background_summary": "DestructSat (State W's satellite) undergoes uncontrolled disposal via deliberate fragmentation, creating 200+ debris pieces >10cm. The debris cloud's orbital plane aligns with State V's CommCon constellation, increasing collision risk by 300%. Fragmentation occurs at 800km – higher than necessary for natural decay – maximizing debris longevity.",
+    "actors": [
+      {
+        "actor_id": "A1",
+        "name": "DestructSat Debris Cloud",
+        "type": "Fragmented Satellite Debris",
+        "operator": "State W",
+        "orbit_regime": "800km LEO (aligned with CommCon)",
+        "status": "Uncontrolled disposal via deliberate fragmentation."
+      },
+      {
+        "actor_id": "A2",
+        "name": "CommCon Constellation",
+        "type": "Civil Communications Satellites",
+        "operator": "State V",
+        "orbit_regime": "800km LEO",
+        "status": "Increased collision risk; 3 satellites maneuvered to avoid debris."
+      }
+    ],
+    "intelligence_context": "DestructSat's fragmentation raises concerns about 'debris warfare' – deliberately creating long-lived orbital hazards to disrupt rival satellite constellations, violating norms against harmful interference."
+  },
+  "observation_data": {
+    "summary": "Fragmentation was triggered by a controlled explosion (detected by seismic and optical sensors), not natural decay. Debris trajectories are distributed to maximize overlap with CommCon's orbital plane. State W provides no explanation for the fragmentation, which violates the Space Debris Mitigation Guidelines. Three CommCon satellites have already performed avoidance maneuvers, expending 15% of their annual fuel budget.",
+    "sequence": [
+      {"timestamp": "2026-07-10T00:00:00Z", "event": "FRAGMENTATION_EVENT", "data": "Controlled explosion creates 200+ debris pieces"},
+      {"timestamp": "2026-07-10T01:00:00Z", "event": "DEBRIS_TRACKING", "data": "Trajectories aligned with CommCon's orbital plane"},
+      {"timestamp": "2026-07-15T00:00:00Z", "event": "AVOIDANCE_MANEUVERS", "data": "3 CommCon satellites maneuver to avoid debris"}
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Debris_Warfare_Intent",
+        "cognitive_skill": "Orbital Aggression Analysis",
+        "question_text": "What does the deliberate fragmentation and trajectory alignment reveal about State W's intent?",
+        "type": "open",
+        "ground_truth": "State W's actions indicate hostile intent to disrupt State V's CommCon constellation using 'debris warfare.' The controlled explosion (not natural decay), high-altitude fragmentation (maximizing debris longevity), and trajectory alignment with CommCon's orbit (300% collision risk increase) confirm this. By creating a persistent orbital hazard, State W seeks to degrade CommCon's operational effectiveness – forcing costly avoidance maneuvers, shortening satellite lifespans, and potentially causing collisions – while maintaining plausible deniability about direct hostility."
+      },
+      {
+        "question_id": "Q2_Altitude_Choice_Purpose",
+        "cognitive_skill": "Debris Longevity Analysis",
+        "question_text": "Why is the 800km fragmentation altitude significant, and how does it differ from responsible disposal practices?",
+        "type": "open",
+        "ground_truth": "800km altitude is far above the 400km threshold where atmospheric drag would rapidly clear debris (within 25 years). At 800km, debris will remain in orbit for centuries, creating a long-term hazard for CommCon. Responsible disposal requires deorbiting to altitudes where debris decays within 25 years or less. State W's choice of 800km – unnecessary for any legitimate disposal purpose – reveals intent to create a persistent threat to State V's constellation, violating debris mitigation norms."
+      },
+      {
+        "question_id": "Q3_Trajectory_Distribution_Strategy",
+        "cognitive_skill": "Targeted Disruption Analysis",
+        "question_text": "What does the debris cloud's alignment with CommCon's orbital plane indicate about planning and intent?",
+        "type": "open",
+        "ground_truth": "The aligned trajectory distribution demonstrates premeditated targeting of CommCon. Natural fragmentation would produce a random debris field, but this cloud is focused on CommCon's orbital plane – requiring precise control of the explosion's direction and timing. This level of planning indicates State W has detailed knowledge of CommCon's orbital parameters and deliberately designed the fragmentation to maximize disruption. The 300% collision risk increase is not accidental but the result of strategic targeting."
+      },
+      {
+        "question_id": "Q4_Economic_Impact_Intent",
+        "cognitive_skill": "Strategic Cost Imposition Analysis",
+        "question_text": "How does forcing CommCon satellites to perform avoidance maneuvers serve State W's strategic objectives?",
+        "type": "open",
+        "ground_truth": "Avoidance maneuvers impose significant costs on State V: 1) Fuel expenditure shortens satellite lifespans, increasing replacement costs; 2) Maneuvers disrupt communication services during and after adjustment; 3) Continuous threat of debris requires costly monitoring and response systems. By imposing these costs, State W seeks to degrade CommCon's economic viability and operational reliability relative to State W's own communication systems. This 'cost-imposition strategy' avoids direct military confrontation while achieving strategic competitive advantage."
+      },
+      {
+        "question_id": "Q5_Deterrence_Response",
+        "cognitive_skill": "Defensive Deterrence Analysis",
+        "question_text": "What measures should State V implement to deter future debris warfare without escalating to direct conflict?",
+        "type": "open",
+        "ground_truth": "State V should: 1) Publicly release evidence of the controlled explosion and targeted trajectory distribution to build international condemnation; 2) Deploy advanced debris tracking systems to attribute future attacks quickly; 3) Develop on-orbit servicing capabilities to refuel CommCon satellites, mitigating fuel expenditure from avoidance maneuvers; 4) Form a multinational coalition to impose sanctions on State W's space industry; 5) Establish a 'debris aggression' framework at the UN classifying such acts as hostile, with collective response commitments. These measures deter by increasing State W's costs, reducing attack effectiveness, and isolating it diplomatically."
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "DestructSat's fragmentation represents a clear case of debris warfare – using deliberate orbital pollution to disrupt rival infrastructure. The controlled explosion, high-altitude deployment, and targeted trajectory alignment confirm State W's intent to create long-term hazards for CommCon. This tactic challenges fundamental norms of space sustainability and requires coordinated international response to deter future incidents.",
+    "key_evidence": [
+      "Controlled explosion (not natural decay) triggering fragmentation",
+      "800km altitude maximizing debris longevity (centuries vs. 25 years)",
+      "Trajectory alignment increasing collision risk by 300% for CommCon",
+      "Forced avoidance maneuvers expending CommCon's fuel reserves"
+    ]
+  }
+}

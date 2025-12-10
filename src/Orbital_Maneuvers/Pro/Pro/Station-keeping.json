@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SK-TROJAN-001",
+    "version": "2.0",
+    "scenario_name": "GEO Station-Keeping with Masked Longitudinal Phasing",
+    "category": "Orbital Maneuvers",
+    "subcategory": "Station Keeping",
+    "difficulty": "Advanced",
+    "required_reasoning": ["Vector Decomposition", "Hypothesis Testing", "Pattern of Life Analysis"],
+    "tags": ["GEO", "Co-orbital", "Deception", "Dual-use"]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-A (Blueland) is a GEO communications satellite stationed at 105.0°E. Recently, the operator announced a 'propulsion system degradation' issue, stating that their East-West station-keeping maneuvers might be less efficient than nominal. Target-B (Redland, High-Value Early Warning Sat) is stationed nearby at 104.8°E.",
+    "actors": [
+      {
+        "actor_id": "A",
+        "name": "BlueComm-1",
+        "type": "Communication (Declared)",
+        "orbit_regime": "GEO",
+        "nominal_slot": "105.0°E"
+      },
+      {
+        "actor_id": "B",
+        "name": "RedEye-Sentinel",
+        "type": "Early Warning",
+        "orbit_regime": "GEO",
+        "nominal_slot": "104.8°E"
+      }
+    ],
+    "intelligence_context": "Open-source intelligence (OSINT) confirms Blueland filed a report with ITU regarding 'thruster valve leakage' causing asymmetrical burns. However, space tracking radar indicates the station-keeping frequency has increased from bi-weekly to every 48 hours to 'compensate'."
+  },
+  "observation_data": {
+    "summary": "Over a 7-day period, Target-A executed 3 station-keeping burns. While the operator claims inefficiency (random/under-burn), the residual velocity vectors show a consistent bias.",
+    "data_format": "time_series_vectors",
+    "sequence": [
+      {
+        "timestamp": "2025-10-01T08:00:00Z",
+        "event_code": "MANEUVER_DETECTED",
+        "description": "Routine East-West Station Keeping Burn 1.",
+        "parameters": {
+          "planned_delta_v_ms": 0.05,
+          "observed_delta_v_ms": 0.0572,
+          "thrust_vector_direction": "Along-Track (Prograde)",
+          "residual_vector_component": "+0.0072 m/s (Westward Drift)"
+        }
+      },
+      {
+        "timestamp": "2025-10-03T08:00:00Z",
+        "event_code": "MANEUVER_DETECTED",
+        "description": "Routine East-West Station Keeping Burn 2.",
+        "parameters": {
+          "planned_delta_v_ms": 0.05,
+          "observed_delta_v_ms": 0.0578,
+          "thrust_vector_direction": "Along-Track (Prograde)",
+          "residual_vector_component": "+0.0078 m/s (Westward Drift)"
+        }
+      },
+      {
+        "timestamp": "2025-10-05T08:00:00Z",
+        "event_code": "MANEUVER_DETECTED",
+        "description": "Routine East-West Station Keeping Burn 3.",
+        "parameters": {
+          "planned_delta_v_ms": 0.05,
+          "observed_delta_v_ms": 0.0591,
+          "thrust_vector_direction": "Along-Track (Prograde)",
+          "residual_vector_component": "+0.0091 m/s (Westward Drift)"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "SK_Q1_Intent",
+        "cognitive_skill": "Intent Inference",
+        "question_text": "Target-A claims 'thruster degradation' explains the maneuver anomalies. Analyze the sequence of residual vectors ($\\Delta v_{residual}$). Do the observations support the hypothesis of random mechanical failure or a deliberate covert action? Why?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Mechanical Failure: The residuals are small (<0.01 m/s) and consistent with valve leakage instability.",
+          "B. Covert Phasing: The residuals are systematic, unidirectional, and cumulatively induce a drift towards Target-B.",
+          "C. Sensor Noise: The deviations fall within the standard radar error margin of 10%.",
+          "D. Collision Avoidance: The maneuvers are reactive to uncatalogued debris."
+        ],
+        "ground_truth": ["B"],
+        "reasoning_focus": "The key is that mechanical degradation typically results in under-performance or random scatter. Here, the residuals are consistently POSITIVE (over-burn) and UNIDIRECTIONAL (Westward drift). Accumulating +0.0242 m/s in along-track velocity changes the semi-major axis, inducing a drift specifically towards the longitude of Target-B (104.8°E vs 105.0°E)."
+      },
+      {
+        "question_id": "SK_Q2_Quant",
+        "cognitive_skill": "Parameter Estimation",
+        "question_text": "Calculate the approximate drift rate induced by the cumulative residual $\\Delta v$ after the third burn, assuming the initial orbit was perfectly geosynchronous. How many days until Target-A enters the communication interference zone of Target-B (assuming 0.05° separation is the threshold)?",
+        "type": "open_ended",
+        "expected_answer_logic": "Use the linearization of Kepler's equations (CW equations) or drift rate formula: $\\dot{\\lambda} \\approx -3n \\frac{\\Delta a}{a}$. Step 1: Calculate total $\\Delta v_{res} \\approx 0.0242$ m/s. Step 2: Convert $\\Delta v$ to $\\Delta a$ using Vis-Viva. Step 3: Calculate longitudinal drift rate $\\dot{\\lambda}$ (deg/day). Step 4: Divide angular separation (0.2° - 0.05°) by drift rate."
+      },
+      {
+        "question_id": "SK_Q3_Strategic",
+        "cognitive_skill": "Threat Assessment",
+        "question_text": "Given that Target-B is an Early Warning Satellite and the 'cover story' is officially documented with the ITU. Evaluate the strategic threat level. What is the most likely tactical objective of this 'failed' station keeping?",
+        "type": "open_ended",
+        "expected_answer_logic": "Threat Level: High. Objective: Passive RF collection (SIGINT) or dazzling. The use of ITU documentation as a cover story indicates 'Lawfare' tactics—creating plausible deniability for a close approach. The intent is likely to enter the side-lobes of Target-B's antenna without triggering an automated collision alarm."
+      }
+    ]
+  }
+}

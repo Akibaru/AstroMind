@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-COASAT-HELLX-004",
+    "version": "1.0",
+    "scenario_name": "Co-orbital ASAT Collision Ambiguity with Discrete-ΔV Mimicry",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Co-orbital ASAT (Ambiguous Pre-Collision Phase)",
+    "tags": ["LEO/MEO transfer", "Discrete-Burn-Mimicry", "False-Flag", "High-Rel-Uncertainty", "Escalation-Risk"]
+  },
+  "scenario_definition": {
+    "background_summary": "Actor E (suspected testbed) enters a resonant drift near Actor F (military ISR). E performs discrete burns approximating natural atmospheric drag to hide intent. Catalog shows sporadic fragmentation-like signatures that later vanish (ghost debris). SIGINT intercepts suggest E uploads software patches on a cadence linked to F’s overflight of a theater of interest. Public narrative: 'drag-compensation tests'.",
+    "actors": [
+      { "actor_id": "E", "name": "Testbed-W", "type": "Co-orbital Chaser", "operator": "State-Run", "orbit_regime": "LEO→MEO drift", "known_status": "Active" },
+      { "actor_id": "F", "name": "ISR-Alpha", "type": "ISR Constellation Node", "operator": "Military", "orbit_regime": "LEO", "known_status": "Active" }
+    ],
+    "intelligence_context": "Is E staging a co-orbital collision demo, or rehearsing close co-navigation experiments? Analysts must infer from burn mimicry, ghost debris, SIGINT cadence, and geometry envelopes, under high political cost of misattribution."
+  },
+  "observation_data": {
+    "summary": "E’s ΔV events fit a drag-like exponential; relative geometry funnels toward <2 km but never crosses 1.2 km. Ghost debris appears in one network only, then disappears.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      { "timestamp": "2025-04-01T00:00:00Z", "event_code": "BURN_SERIES", "description": "Three 2–4 cm/s burns spaced to fit drag profile.", "parameters": { "dv_cmps": [2.1, 3.8, 2.6], "spacing_h": [18, 36] } },
+      { "timestamp": "2025-04-02T14:00:00Z", "event_code": "GHOST_FRAG", "description": "Transient small-object cluster only in net-2.", "parameters": { "count": 5, "lifetime_min": 22 } },
+      { "timestamp": "2025-04-03T05:00:00Z", "event_code": "GEOM_FUNNEL", "description": "Relative trajectory funnels toward 1.3–1.6 km over 2 revs.", "parameters": { "min_km": 1.3 } },
+      { "timestamp": "2025-04-03T05:40:00Z", "event_code": "SIGINT_PATCH", "description": "Encrypted uplink to E synchronized with F theater overflight.", "parameters": { "offset_min": 7 } }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "COASAT_Q1_HellOmega",
+        "cognitive_skill": "Adversarial dynamics + attribution under mimicry and spurious debris",
+        "question_text": "Which hypothesis remains consistent with (i) ΔV shaped to mimic drag, (ii) geometry funneling but no sub-1.2 km closure, (iii) ghost debris only in one network, and (iv) SIGINT patch cadence locked to F’s sensitive overflights?",
+        "type": "single_choice",
+        "choices": [
+          "A. Benign drag-compensation algorithm test with spurious debris misclassification; funneling is accidental.",
+          "B. Cooperative co-navigation rehearsal with F under classified bilateral accord.",
+          "C. Covert pre-positioning for co-orbital disable/collision kept outside 1.2 km to avoid legal thresholds until a later trigger.",
+          "D. Sensor artifact campaign by third party to fabricate E’s hostility while E runs unrelated tests."
+        ],
+        "ground_truth": ["C"]
+      },
+      {
+        "question_id": "COASAT_Q2_Policy",
+        "cognitive_skill": "Escalation-aware decision policy",
+        "question_text": "Specify an attribution policy that controls false-accusation risk while detecting imminent collision staging. Include time-to-act bounds, evidence weights (ghost-debris discounting), and red-line geometry triggers.",
+        "type": "open_ended",
+        "expected_answer": "Adopt sequential probability ratio test with asymmetric loss; downweight single-network debris, require burn-phase alignment with drag-model mimicry, trigger alert if projected closure <1.0 km with synchronized uplink windows; publish graded warnings with evidence escrow."
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "Only C aligns ΔV mimicry, geometry funneling without legal-threshold crossing, and SIGINT-linked scheduling. Benign or cooperative stories fail to explain synchronized uplinks; fabricated-artifact narrative cannot produce consistent geometry funnels.",
+    "key_evidence_summary": [
+      { "finding": "Drag-mimic ΔV", "description": "Intent to evade straightforward OD-based attribution." },
+      { "finding": "Sub-threshold geometry", "description": "Avoids policy tripwires while staging." }
+    ]
+  }
+}

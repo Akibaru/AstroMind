@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-SKM-HELLX-001",
+    "version": "1.0",
+    "scenario_name": "Station-Keeping Maneuver with Adversarial Jitter and Data Blindspots",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Station-Keeping",
+    "tags": ["LEO", "Station-Keeping", "Adversarial", "Perturbation", "Jitter"]
+  },
+  "scenario_definition": {
+    "background_summary": "Actor A, a communications satellite, must maintain its orbital position relative to Actor B in LEO. During a period of suspected adversarial interference, Actor A performs station-keeping maneuvers to correct its drift from planned orbit. Actor A’s maneuver data is corrupted due to intermittent RF jamming, while Actor B’s onboard sensors show repeated RCS modulation events coinciding with A’s position corrections. Actor A is in a dynamic environment where SRP and untracked debris cause unpredictable perturbations. The public explanation for the maneuvers is routine orbital correction; however, SIGINT suggests adversarial signals targeting Actor A’s maneuver controls.",
+    "actors": [
+      { "actor_id": "A", "name": "ComSat-A", "type": "Communications Satellite", "operator": "Private", "orbit_regime": "LEO", "known_status": "Operational" },
+      { "actor_id": "B", "name": "ComSat-B", "type": "Communications Satellite", "operator": "Private", "orbit_regime": "LEO", "known_status": "Operational" }
+    ],
+    "intelligence_context": "Analysts must determine if Actor A is indeed performing benign station-keeping or if its maneuvers are part of a covert operation, potentially disguised as a routine orbital correction under cover of an RF-jamming environment."
+  },
+  "observation_data": {
+    "summary": "Actor A performs repeated position corrections after encountering unpredictable perturbations; RF jamming intermittently corrupts maneuver telemetry. Actor B detects RCS spikes coinciding with A's drift corrections.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      { "timestamp": "2025-06-20T14:00:00Z", "event_code": "MANEUVER_INITIATED", "description": "Actor A performs first station-keeping burn.", "parameters": { "delta_v_cmps": 3.2, "timing_sec": 15 } },
+      { "timestamp": "2025-06-20T16:00:00Z", "event_code": "RCS_MODULATION", "description": "Actor B detects RCS anomaly aligned with A’s position correction.", "parameters": { "rcs_change_db": -8.3, "duration_min": 5 } },
+      { "timestamp": "2025-06-20T18:00:00Z", "event_code": "RF_JAMMING", "description": "RF telemetry from Actor A is corrupted for 10 minutes due to jamming.", "parameters": { "duration_min": 10, "signal_strength_dB": -30 } }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "SKM_Q1_HellOmega",
+        "cognitive_skill": "Adversarial reasoning and multi-source fusion",
+        "question_text": "Given that Actor A’s station-keeping maneuvers are performed in an environment with untracked debris, RF jamming, and detected RCS anomalies, which of the following hypotheses is MOST consistent with ALL evidence?",
+        "type": "single_choice",
+        "choices": [
+          "A. Actor A is performing routine station-keeping, with the detected RCS anomalies and RF jamming being incidental to the process.",
+          "B. Actor A is conducting covert surveillance and using the RCS modulation to evade detection while manipulating its position to maintain a strategic geometry relative to Actor B.",
+          "C. Actor A’s maneuvers are part of a planned operational test to evaluate its ability to maintain position in a jamming environment.",
+          "D. Actor A is attempting to intercept Actor B’s communications, using RCS modulation to avoid detection while positioning itself for a signal interception."
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "SKM_Q2_Adversarial_Analysis",
+        "cognitive_skill": "Cross-domain reasoning under dynamic perturbation and data denial",
+        "question_text": "Design a robust analysis framework that can classify Actor A’s station-keeping intent under conditions of RF jamming, untracked debris, and RCS manipulation. Consider all data gaps and disturbances in your response.",
+        "type": "open_ended",
+        "expected_answer": "The analysis should involve multi-sensor fusion (optical, radar, SLR) with Bayesian inference to quantify the likelihood of covert surveillance versus routine station-keeping. The system should account for trajectory corrections, RCS anomalies, and RF telemetry gaps, utilizing uncertainty modeling techniques like Kalman or Particle filters. The framework should use adversarial priors to identify covert activity, with a focus on distinguishing between benign and strategic geometry maintenance."
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "The combination of RCS modulation, RF jamming, and targeted geometry maintenance suggests that Actor A is not merely performing station-keeping, but is instead using the situation to mask a covert operation. Routine station-keeping does not explain the selective use of RF jamming and RCS modulation, which are indicative of surveillance or tactical maneuvering.",
+    "key_evidence_summary": [
+      { "finding": "RCS modulation during station-keeping", "description": "Indicates an attempt to avoid detection while maintaining a tactical position." },
+      { "finding": "Corrupted telemetry due to RF jamming", "description": "Suggests intentional data denial to obscure true operational intent." }
+    ]
+  }
+}

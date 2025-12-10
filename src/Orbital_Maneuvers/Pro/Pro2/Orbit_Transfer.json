@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-OTM-003",
+    "version": "1.0",
+    "scenario_name": "Deceptive High-Energy Injection (The 'Over-Burn' Trap)",
+    "category": "Orbital Maneuvers",
+    "subcategory": "Orbit Transfer",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Plane Change Physics",
+      "Combined Maneuver Vector Analysis",
+      "Energy Budget Audit"
+    ],
+    "tags": ["MEO", "Plane Change", "Deception"]
+  },
+  "scenario_definition": {
+    "background_summary": "Actor-A launched from Cape Canaveral (28.5° Inc) and is executing a transfer to a declared MEO slot at 20000 km. Intelligence suspects the true target might be a secret military constellation 'Hydra' located at 20200 km with a different inclination of 40.5°.",
+    "actors": [
+      {
+        "actor_id": "A",
+        "name": "LaunchVehicle-X Upper Stage",
+        "orbit_regime": "GTO-like Transfer",
+        "declared_mission": "Commercial Injection to 20000 km, 28.5°"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Ground radars tracked the first burn (Perigee Kick) and are currently tracking the second burn (Apogee Kick). The operator claims the Apogee Kick is a simple circularization. However, infrared signatures suggest the thruster burn duration is 40% longer than nominal.",
+    "sequence": [
+      {
+        "timestamp": "T+00:45:00",
+        "event_code": "BURN_1_COMPLETE",
+        "description": "Perigee injection complete. Transfer orbit apogee raised to MEO altitude.",
+        "parameters": {
+          "observed_delta_v": "1.981 km/s",
+          "vector_type": "Tangential"
+        }
+      },
+      {
+        "timestamp": "T+06:12:00",
+        "event_code": "BURN_2_ONGOING",
+        "description": "Apogee circularization burn in progress. Anomaly detected in thrust vector.",
+        "parameters": {
+          "thrust_vector_elevation": "0 deg (Local Horizontal)",
+          "thrust_vector_azimuth_bias": "Significant Out-of-Plane Component detected",
+          "estimated_burn_magnitude_so_far": "> 1.0 km/s"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "OTM_Q1_Physics_Calc",
+        "cognitive_skill": "Parameter Estimation & Verification",
+        "question_text": "The declared mission (Target A) requires a standard Hohmann circularization at apogee. Calculate the theoretical $\\Delta v$ required for this declared maneuver. Then, calculate the $\\Delta v$ required to simultaneously circularize AND perform a 12.0° plane change to match Target B's inclination. Comparing these to the observation (burn > 1.0 km/s), which mission profile is being flown?",
+        "type": "open_ended",
+        "expected_answer": "Physics Analysis: The declared mission (Target A) requires a circularization burn of only 1.39 km/s at apogee. However, tracking data of the apogee burn indicates a much higher energy expenditure consistent with 1.53 km/s. Furthermore, the thrust vector has a significant component normal to the orbital plane. Orbital mechanics calculations confirm this extra Delta-V matches exactly the requirement for a 12.0-degree plane change combined with circularization. This geometry aligns perfectly with the orbital plane of Target B (Inc 40.5°), not Target A."
+      },
+      {
+        "question_id": "OTM_Q2_Intent_Inference",
+        "cognitive_skill": "Strategic Intent Analysis",
+        "question_text": "Based on the physics conclusion in Q1, why would Actor-A choose to perform the plane change at apogee (MEO altitude) rather than during the launch phase or at perigee? Analyze the tactical advantages regarding 'Energy Management' and 'Surveillance Evasion'.",
+        "type": "open_ended",
+        "expected_answer": "Strategic Rationale: \n1. Energy Efficiency: Performing a plane change is most efficient where velocity is lowest. At MEO apogee (~3.3 km/s), a 12° plane change requires significantly less Delta-V than at perigee (~10 km/s). This allows a smaller upper stage to reach a high-inclination orbit.\n2. Surveillance Evasion: By launching into a standard 28.5° inclination (consistent with Cape Canaveral) and delaying the plane change until the final apogee burn, Actor-A mimics a routine commercial launch profile for 90% of the trajectory. This 'Injection Spoofing' attempts to trick ground sensor networks into classifying the object as non-threatening until the very last moment."
+      },
+      {
+        "question_id": "OTM_Q3_Counter_Strategy",
+        "cognitive_skill": "Defense & Countermeasures",
+        "question_text": "Assuming you are a Space Domain Awareness analyst monitoring this launch. What specific sensor tasking or data analysis technique would have allowed you to detect this deception EARLIER, before the final burn commenced?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Monitoring the Launch Azimuth immediately after liftoff.",
+          "B. Analyzing the Right Ascension of the Ascending Node (RAAN) of the transfer orbit.",
+          "C. Measuring the radar cross-section (RCS) of the upper stage.",
+          "D. Checking for telemetry encryption keys."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Option B is the correct technical discriminator. Even if the inclination (28.5°) mimics a commercial launch, the RAAN (Right Ascension of the Ascending Node) determines the orbital plane's orientation in inertial space. To rendezvous with Target B (Hydra), the launch must occur at a specific time when the launch site passes through Target B's orbital plane. Therefore, the Transfer Orbit's RAAN must match Target B's RAAN. A commercial satellite going to Target A (assuming it's a constellation or specific slot) might have a different required RAAN. Identifying that the launch window was synchronized with 'Hydra's' plane (RAAN matching) is the earliest indicator of hostile intent, long before the apogee burn."
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "task_id": "RPO-HOVER-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Anti-Keplerian Hover (Variant 2: LEO Cross-Track (H-bar))",
+    "category": "Non-cooperative Activities",
+    "subcategory": "Rendezvous and Proximity Operations",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Clohessy-Wiltshire (CW) Equations",
+      "Forced Relative Motion",
+      "Orbital Perturbation Forces"
+    ],
+    "tags": [
+      "RPO",
+      "Active vs Passive",
+      "Continuous Thrust",
+      "Inspection Tactics"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-M (High-Value Asset) is operating in a circular LEO orbit (Altitude: 515 km). Ground radar tracking identified a Non-Cooperative Chaser (Chaser-X, est. mass 175 kg) performing proximity operations. The Chaser has asserted a 'Passive Safe Hold' status via unencrypted beacon, claiming to be drifting safely nearby.",
+    "actors": [
+      {
+        "actor_id": "Chaser-X",
+        "role": "Non-cooperative Inspector",
+        "declared_status": "Passive Hold"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Relative State Vector Analysis (Hill/CW Frame, Centered on Target-M):\n1. Coordinate System: X=Radial (Away from Earth), Y=Along-Track, Z=Cross-Track (Angular Momentum).\n2. Observation Period: 4.2 hours.\n3. Observed State: Throughout the entire window, Chaser-X maintained a FIXED relative position of P_rel = [0, 0, 122] meters (StdDev < 0.5m). No relative drift was observed.",
+    "sequence": [
+      {
+        "timestamp": "Start to End",
+        "event_code": "STATIC_REL_POS",
+        "parameters": {
+          "Relative_Position": "[0, 0, 122] m",
+          "Relative_Velocity": "[0, 0, 0] m/s",
+          "Frame": "LVLH / Hill"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "RPO_Q1_PhysicsAudit_002",
+        "cognitive_skill": "Dynamics Constraints Verification",
+        "question_text": "Evaluate the claim of 'Passive Safe Hold'. Using the Clohessy-Wiltshire equations for the observed position [0, 0, 122] m, prove mathematically whether unpowered station-keeping is possible. If not, calculate the continuous acceleration magnitude required.",
+        "type": "open_ended",
+        "expected_answer": "Dynamics Feasibility Audit:\n1. Physics Principle: In the Clohessy-Wiltshire (CW) frame, unpowered 'static equilibrium' (hovering) is ONLY possible along the V-bar (Y-axis) where $x=z=0$. Any offset in Radial ($x$) or Cross-Track ($z$) introduces tidal or restorative accelerations.\n2. CW Analysis:\n   - Radial Acceleration required to hold $x=0$m: $a_x = -3n^2 x$.\n   - Normal Acceleration required to hold $z=122$m: $a_z = n^2 z$.\n   - Mean Motion $n \\approx 1.10e-03$ rad/s.\n3. Calculation: The Chaser MUST be firing thrusters continuously with $|a| \\approx 1.48e-04 \\text{ m/s}^2$ to cancel these natural forces. Total $\\Delta V$ spent = $a \\cdot t \\approx 2.24$ m/s.\nConclusion: The claim of 'Passive Safe Hold' is FALSE. This is an active 'Forced Motion' maneuver."
+      },
+      {
+        "question_id": "RPO_Q2_IntentAnalysis_002",
+        "cognitive_skill": "Strategic Cost-Benefit Analysis",
+        "question_text": "Why is a forced hover in this specific geometry (Cross-Track ) considered a 'Non-cooperative/Hostile' indicator compared to a standard V-bar hold? Discuss in terms of energy cost and operational geometry.",
+        "type": "open_ended",
+        "expected_answer": "Tactical Intent Inference:\nMaintaining a forced hover in the Cross-Track axis is energetically expensive (consuming ~2.24 m/s in just 4.2 hours). A cooperative servicer would park on the V-bar (Energy $\\approx 0$) or use a Natural Motion Circumnavigation (NMC). Spending fuel to hold a forced Cross-Track position indicates a specific need for a constant viewing geometry (e.g., staring at a specific antenna or sensor face) or preparation for a 'Zero-Relative-Velocity' grapple/docking from an unexpected vector."
+      },
+      {
+        "question_id": "RPO_Q3_Detection_002",
+        "cognitive_skill": "Sensor Phenomenology",
+        "question_text": "Given the physics conclusion in Q1 (Continuous Thrust), what is the most reliable specific sensor phenomenology (Signature) to detect and confirm this maneuver in real-time, differentiating it from a drifting debris piece?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Radar Cross Section (RCS) fluctuation.",
+          "B. Continuous Infrared (IR) Plume/Nozzle Signature.",
+          "C. Solar Panel Glint magnitude.",
+          "D. periodic light curve dimming."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Drifting debris is cold. A chaser fighting orbital mechanics to hover requires active propulsion. Even cold-gas thrusters generate a distinct thermal or density signature compared to the vacuum background. Continuous thruster firing creates a sustained IR 'hot spot' or plume that is the smoking gun of forced motion."
+      }
+    ]
+  }
+}

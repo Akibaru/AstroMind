@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "task_id": "MSN-TEST-THERMAL-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The Dark Fire (Variant 5: Transient Thermal)",
+    "category": "Mission Phases",
+    "subcategory": "On-orbit Testing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Transient Heat Transfer",
+      "Thermal Inertia Calculation",
+      "Battery Discharge Analysis"
+    ],
+    "tags": [
+      "Thermal Anomaly",
+      "Directed Energy Weapon",
+      "Power Systems",
+      "Eclipse Ops"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-F (Mass: ~2000kg) entered the Earth's shadow (Eclipse) at T+0. Operators declared the satellite would enter 'Safe Mode' with a minor 'Instrument Calibration' consuming 112 Watts nominal power. The satellite is equipped with a primary radiator panel (Area: 2.1 $m^2$, Effective Thermal Mass: 23 kg, Specific Heat: 900 J/kg·K, $\\epsilon$: 0.83).",
+    "actors": [
+      {
+        "actor_id": "Target-F",
+        "role": "High Energy Platform",
+        "declared_state": "Idle (112W)"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Space-based Infrared System (SBIRS) staring sensors detected a significant thermal anomaly during the eclipse.\nRadiometric Temperature Profile of the Radiator:\n- T=0s: 266 K (Stable)\n- T=68s: 315 K (Peak)\n- Linear heating rate observed: 0.72 K/s.\nNo orbital maneuvers were performed.",
+    "sequence": [
+      {
+        "timestamp": "T+68s",
+        "event_code": "IR_FLARE_DETECTION",
+        "parameters": {
+          "T_peak": "315 K",
+          "Heating_Rate": "0.72 K/s",
+          "Eclipse_Status": "In Shadow"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "TEST_Q1_PowerAudit_005",
+        "cognitive_skill": "Transient Physics Analysis",
+        "question_text": "Calculate the true electrical power dissipation required to generate this temperature rise. You MUST account for both the radiative heat loss ($P_{rad}$) and the thermal energy stored in the panel mass ($P_{store}$). Is the operator's claim of 112W physically possible?",
+        "type": "open_ended",
+        "expected_answer": "Transient Thermodynamics Analysis:\n1. Physics Model: The total power dissipated ($P_{in}$) equals the sum of radiative loss ($P_{rad}$) and the rate of change of internal energy ($P_{store}$).\n   $$P_{in} = \\epsilon \\sigma A (T^4 - T_{space}^4) + m C_p \\frac{dT}{dt}$$\n2. Radiative Term (Approx using average T=290K):\n   $$P_{rad} \\approx 0.83 \\times 5.67e-8 \\times 2.1 \\times (290^4) \\approx 703 \\text{ W}$$\n3. Storage Term (Thermal Inertia):\n   $$P_{store} = 23 \\text{ kg} \\times 900 \\text{ J/kgK} \\times \\frac{49}{68} \\text{ K/s} \\approx 14916 \\text{ W}$$\n4. Total Power:\n   $$P_{total} = 703 + 14916 \\approx 15620 \\text{ W}$$\n5. Verification: The calculated power (15620 W) is roughly 139x higher than the declared value (112 W)."
+      },
+      {
+        "question_id": "TEST_Q2_BusConstraint_005",
+        "cognitive_skill": "Subsystem Sizing",
+        "question_text": "Assuming a standard 28V DC bus, calculate the current draw implied by your result in Q1. What does this magnitude (~557 A) suggest about the satellite's battery technology, considering this occurred during an eclipse?",
+        "type": "open_ended",
+        "expected_answer": "Power Subsystem Inference:\nDrawing ~15620 W from a standard 28V bus implies a discharge current of $I = P/V \\approx 557$ Amps. Standard satellite batteries (Li-Ion) are typically designed for steady-state housekeeping loads (e.g., C/2 or 1C rates). A discharge of this magnitude in Eclipse implies the presence of a specialized 'Burst Power' subsystem, likely involving Supercapacitors or High-Discharge-Rate Lithium Polymer banks, typically reserved for high-energy payloads."
+      },
+      {
+        "question_id": "TEST_Q3_PayloadID_005",
+        "cognitive_skill": "Strategic Inference",
+        "question_text": "Synthesizing the eclipse timing, the lack of external RF signals, and the multi-kilowatt 'Dark Fire' thermal signature, what specific type of payload test was likely performed?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Calibration of a Cryocooler for a sensitive IR sensor.",
+          "B. 'Dry Fire' test of a Directed Energy Weapon (Laser/HPM) dumping heat to a dummy load.",
+          "C. Rapid battery charging using solar panels.",
+          "D. Standard station-keeping thruster warm-up."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "Option A (Cryocooler) typically consumes hundreds of Watts, not kilowatts. Option C is impossible in Eclipse. Option D (Thrusters) are localized and don't heat the main radiator to such extremes. The multi-kW signature without external emission is the hallmark of a DEW system dumping its waste heat into the thermal bus during a closed-shutter test."
+      }
+    ]
+  }
+}

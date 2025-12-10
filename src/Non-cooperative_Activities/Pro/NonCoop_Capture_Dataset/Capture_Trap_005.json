@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "task_id": "NONCOOP-CAPTURE-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The Coulomb Heist (Variant 5: Electrostatic Tractor)",
+    "category": "Non-cooperative Activities",
+    "subcategory": "On-orbit Capture",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Coulomb's Law vs Newton's Law of Gravitation",
+      "Spacecraft Charging Physics",
+      "Non-contact Actuation"
+    ],
+    "tags": [
+      "Electrostatic Tractor",
+      "Touchless Capture",
+      "Gravity Tractor Debunk",
+      "GEO Environment"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Target-N (Mass: 2867 kg) is a GEO communications satellite. A non-cooperative servicer, Chaser-Y (Mass: ~589 kg), has approached and established a relative hover at a range of 21 meters. Visual sensors confirm NO physical contact (no grappling arm deployed, no net). Chaser-Y is maintaining position using minor cold-gas thruster firings.",
+    "actors": [
+      {
+        "actor_id": "Target-N",
+        "role": "Victim",
+        "status": "Drifting Uncontrollably"
+      },
+      {
+        "actor_id": "Chaser-Y",
+        "role": "Aggressor",
+        "status": "Hovering"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Orbital Dynamics Anomaly (T+24h):\n1. Target-N is experiencing an unexplained continuous acceleration of magnitude $a \\approx 3.48e-08 m/s^2$ towards Chaser-Y.\n2. Total Displacement: Target-N has drifted 129.9 meters off its predicted slot in 24 hours.\n3. Target Status: No telemetry indicates propulsion leaks or venting. \n4. Chaser Status: Emitting a faint, continuous broad-spectrum RF noise and weak ion signature.",
+    "sequence": [
+      {
+        "timestamp": "T+24h",
+        "event_code": "ANOMALOUS_ACCELERATION",
+        "parameters": {
+          "Acceleration_Vector": "Towards Chaser",
+          "Magnitude": "3.48e-08 m/s^2",
+          "Physical_Contact": "None Verified"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "CAP_Q1_GravityCheck_005",
+        "cognitive_skill": "Order-of-Magnitude Physics",
+        "question_text": "A common theory for non-contact towing is the 'Gravity Tractor'. Calculate the gravitational attraction force between the two satellites (2867 kg and 589 kg at 21 m). Is this force sufficient to explain the observed acceleration of 3.48e-08 $m/s^2$?",
+        "type": "open_ended",
+        "expected_answer": "Force Magnitude Audit (Gravity vs. Unknown):\n1. Hypothesis 1: Gravity Tractor ($F_g$).\n   $$F_g = \\frac{G m_1 m_2}{r^2} = \\frac{6.67e-11 \\cdot 2867 \\cdot 589}{21^2} \\approx 2.56e-07 \\text{ N}$$\n   Induced Acceleration: $a_g = F_g / m_{target} \\approx 8.91e-11 m/s^2$.\n2. Observation Comparison: The observed acceleration is $3.48e-08 m/s^2$.\n3. Ratio: $a_{obs} / a_g \\approx 3.9e+02$.\nConclusion: The Gravity Tractor effect is 3.9e+02 times too weak to explain the drift. The force must be electromagnetic in origin."
+      },
+      {
+        "question_id": "CAP_Q2_MechanismID_005",
+        "cognitive_skill": "Electromagnetic Inference",
+        "question_text": "Given that gravity is negligible, what physical interaction mechanism allows a spacecraft to exert a force of ~0.10 mN over 21 meters in a vacuum without physical contact? (Hint: Consider the natural environment of GEO).",
+        "type": "open_ended",
+        "expected_answer": "Electrostatic Physics Feasibility:\n1. Hypothesis 2: Electrostatic Tractor (Coulomb Force).\n   Target-N is naturally charged (e.g., $V_t \\approx -2746V$ in GEO plasma). \n   If Chaser-Y actively charges itself to high voltage (e.g., $V_c$), it can induce an attractive force.\n2. Required Force: $F_{obs} = m_t \\cdot a_{obs} \\approx 9.98e-05 \\text{ N}$ (0.10 mN).\n3. Voltage Check: Is this force achievable? \n   Using $F \\approx \\frac{4\\pi\\epsilon_0 R^2 V_t V_c}{r^2}$, we find that if $V_c$ is in the range of 20-40kV (achievable with standard electron guns), the resulting force matches the observation perfectly.\n   This confirms the 'Coulomb Tractor' mechanism."
+      },
+      {
+        "question_id": "CAP_Q3_SignatureDetection_005",
+        "cognitive_skill": "Sensor Phenomenology",
+        "question_text": "To technically prove the Chaser is actively generating this force (rather than it being an accidental environmental anomaly), what active emission signature must be detected from the Chaser?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. High-intensity Laser ranging pulses.",
+          "B. Continuous Electron/Ion beam emission (Charge Ejection).",
+          "C. Strong Magnetic dipole field (>1 Tesla).",
+          "D. Acoustic vibrations."
+        ],
+        "ground_truth": [
+          "B"
+        ],
+        "reasoning_focus": "To maintain the kilo-volt potentials required for electrostatic towing, the Chaser must fight the natural plasma neutralizing currents. This requires an active 'Charge Control System' (e.g., electron gun) continuously ejecting particles to maintain the potential difference. This particle beam and its associated plasma interaction is the unavoidable signature of the operation."
+      }
+    ]
+  }
+}

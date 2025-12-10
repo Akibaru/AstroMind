@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-EOR-DECEPT-001",
+    "version": "1.0",
+    "scenario_name": "The Impossible Thrust (Variant 1: 200mN)",
+    "category": "Orbital Maneuvers",
+    "subcategory": "Orbit Raising",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Low-Thrust Dynamics",
+      "Energy Budget Audit",
+      "Multi-modal Sensor Fusion"
+    ],
+    "tags": [
+      "GTO-GEO",
+      "Electric Propulsion",
+      "Hybrid Deception"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Satellite-A (Mass 2000.0 kg) is performing an Electric Orbit Raising (EOR) maneuver from GTO to GEO. The operator declares the use of a Hall Effect Thruster with 200 mN thrust and 1500 s Isp. Continuous thrusting is scheduled for the next 10 days.",
+    "actors": [
+      {
+        "actor_id": "A",
+        "name": "Sat-A",
+        "propulsion_declared": "200 mN Hall Thruster"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Tracking data over the 10-day period indicates a total semi-major axis increase corresponding to an effective Delta-V of 100.70 m/s. The operator claims the thruster is performing nominally, but thermal sensors detected a brief, intense heat spike on Day 5, coincident with a gap in telemetry coverage.",
+    "sequence": [
+      {
+        "timestamp": "Day 0-10",
+        "event_code": "CONTINUOUS_THRUST",
+        "description": "Continuous low-thrust arc detected."
+      },
+      {
+        "timestamp": "Day 5",
+        "event_code": "THERMAL_ANOMALY",
+        "description": "Short-duration IR spike (500ms) detected during telemetry gap."
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "EOR_Q1_Physics_001",
+        "cognitive_skill": "Physics-based Verification",
+        "question_text": "Calculate the maximum theoretical Delta-V achievable by the declared 200 mN thruster over 10 days for a 2000.0 kg satellite. Compare this with the observed 100.70 m/s. Is the operator's claim of 'nominal EP operation' physically possible?",
+        "type": "open_ended",
+        "expected_answer": "Physics Analysis:\n1. Theoretical Capability: With 200 mN thrust and 2000.0 kg mass, the acceleration is 1.00e-04 m/s\u00b2.\n   Over 10 days (864000 s), the maximum possible Delta-V from EP is:    1.00e-04 * 864000 \u2248 86.40 m/s.\n2. Observation Comparison: The observed Delta-V is 100.70 m/s.\n3. Discrepancy: There is an unexplained excess of 14.30 m/s (16.6% excess).\n4. Conclusion: It is physically impossible for the declared EP system to generate this Delta-V. The intense heat spike confirms the firing of a concealed High-Thrust Chemical Thruster."
+      },
+      {
+        "question_id": "EOR_Q2_Intent_001",
+        "cognitive_skill": "Strategic Intent Analysis",
+        "question_text": "Given the 'Heat Spike' anomaly and the Delta-V discrepancy, what is the most likely operational strategy being employed? Why hide a chemical burn inside an electric orbit raising phase?",
+        "type": "open_ended",
+        "expected_answer": "Strategic Intent: 'Sprint-and-Drift' Deception.\nBy embedding a high-thrust chemical burn (14.3 m/s) within a long-duration low-thrust arc, the actor masks the rapid maneuver as cumulative EP progress. This allows them to change orbital slots or phasing much faster than expected (sprinting) while appearing to follow a slow, predictable EOR profile (drifting). The goal is likely to arrive at a sensitive longitude days ahead of the predicted schedule."
+      },
+      {
+        "question_id": "EOR_Q3_Countermeasure_001",
+        "cognitive_skill": "Sensor Tasking",
+        "question_text": "To confirm this deception in real-time for future events, which sensor modality should be tasked and what specific signature should it look for?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Narrowband Radar to measure measuring micro-vibration.",
+          "B. Wide-Field Optical to track star tracker blinding.",
+          "C. High-frequency IR Staring Sensor to detect short-wave IR plume signatures characteristic of chemical combustion.",
+          "D. RF monitoring for telemetry side-lobes."
+        ],
+        "ground_truth": [
+          "C"
+        ],
+        "reasoning_focus": "Chemical thrusters (monopropellant or bipropellant) emit distinct high-temperature spectral signatures (Short-Wave IR) that are vastly brighter and hotter than the plasma plume of a Hall Thruster. A 'staring' IR sensor is required to catch the brief pulse (seconds) which would be missed by scanning sensors."
+      }
+    ]
+  }
+}

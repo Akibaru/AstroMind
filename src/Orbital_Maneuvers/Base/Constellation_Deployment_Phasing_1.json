@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "task_id": "BHV-OM-CDA-HELLX-005",
+    "version": "1.0",
+    "scenario_name": "Constellation Deployment Adjustment with Differential-Drag Games, Clock Bias Injection, and Regional Surge Masking",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Constellation Deployment Adjustment",
+    "tags": ["Mega-LEO", "Phasing", "Differential-Drag", "Clock-Bias", "GPS-Local-Spoof", "Coverage-Surge"]
+  },
+  "scenario_definition": {
+    "background_summary": "Operator E announces 'phasing refinements' for a 96-plane LEO constellation. Over 10 days, subsets of nodes switch to high-drag attitude while neighbors hold low-drag, but the pattern is not globally optimal for phasing time. Regional GNSS monitors detect localized L1 spoofing bubbles over two theaters; simultaneously, inter-satellite time-transfer shows a 32–45 ns oscillatory bias injected on one ring. Downlink traffic maps reveal transient capacity surges aligned to those theaters though official schedules show no demand spike. Public narrative: 'weather avoidance and oscillator calibration.'",
+    "actors": [
+      { "actor_id": "E", "name": "Constel-E", "type": "Mega-LEO Constellation", "operator": "Private/State-Linked", "orbit_regime": "LEO", "known_status": "Active; large fleet" },
+      { "actor_id": "TH1", "name": "Theater-1", "type": "Ground Region", "operator": "N/A", "orbit_regime": "Ground", "known_status": "Regional interest" },
+      { "actor_id": "TH2", "name": "Theater-2", "type": "Ground Region", "operator": "N/A", "orbit_regime": "Ground", "known_status": "Regional interest" }
+    ],
+    "intelligence_context": "Is E covertly re-phasing to surge regional sensing/comm capacity under cover of 'refinement', aided by clock-bias injection and local GNSS spoof to desynchronize external tracking? Confounders: weather claims, oscillator trims, heterogeneous drag windows, and partial transparency."
+  },
+  "observation_data": {
+    "summary": "Selective high-drag/low-drag attitude; localized GNSS spoof bubbles; inter-satellite time-transfer bias; theater-aligned capacity surges; non-optimal global phasing.",
+    "data_format": "array_of_objects",
+    "sequence": [
+      { "timestamp": "2025-03-01T06:00:00Z", "event_code": "DRAG_PAT_A", "description": "Planes 7–10 enter high-drag; neighbors stay low-drag.", "parameters": { "cd_area_ratio": 1.7, "duration_h": 18 } },
+      { "timestamp": "2025-03-01T06:20:00Z", "event_code": "GNSS_SPOOF_BUBBLE", "description": "L1 spoof bubble over TH1; external trackers show bias.", "parameters": { "radius_km": 420, "bias_m": 35 } },
+      { "timestamp": "2025-03-02T02:00:00Z", "event_code": "ISTT_BIAS", "description": "Inter-sat time-transfer shows 32–45 ns oscillatory bias on ring-3.", "parameters": { "bias_ns": [32, 45], "period_min": 14 } },
+      { "timestamp": "2025-03-03T09:00:00Z", "event_code": "SURGE_MAP", "description": "Downlink capacity surges align to TH1/TH2 passes.", "parameters": { "surge_pct": 65 } },
+      { "timestamp": "2025-03-05T00:00:00Z", "event_code": "DRAG_PAT_B", "description": "Pattern shifts to planes 23–26; again non-global-optimal.", "parameters": { "cd_area_ratio": 1.6, "duration_h": 16 } }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "CDA_Q1_HellOmega",
+        "cognitive_skill": "Network-level phasing inference under time/position deception",
+        "question_text": "Which hypothesis best explains: (i) non-globally-optimal drag patterns, (ii) localized GNSS spoof bubbles over two theaters, (iii) inter-satellite clock-bias injection on a single ring, and (iv) theater-aligned capacity surges despite flat public demand?",
+        "type": "single_choice",
+        "choices": [
+          "A. Weather-avoidance plus benign oscillator trims; capacity surges reflect random customer bursts.",
+          "B. Fleet-wide calibration campaign; GNSS anomalies are independent third-party spoofing; drag heterogeneity accidental.",
+          "C. Covert regional surge: deliberate phasing to densify coverage over TH1/TH2 while desynchronizing external tracking via local GNSS spoof and ring-limited clock bias.",
+          "D. External red-team exercise causing tracking confusion; operator E maintains nominal deployment, surges are a visualisation artifact."
+        ],
+        "ground_truth": ["C"]
+      },
+      {
+        "question_id": "CDA_Q2_OpsDesign",
+        "cognitive_skill": "Constellation control with adversarial observability management",
+        "question_text": "Design an observability-robust audit to detect covert regional surge under drag/clock/GNSS manipulation. Include cross-ring time-transfer parity checks, TLE-consistency under multi-ILRS SLR arcs, and capacity-to-pass alignment scoring.",
+        "type": "open_ended",
+        "expected_answer": "Run cross-ring two-way time-transfer parities to isolate ring-local bias; use SLR across ILRS sites to anchor orbits independent of GNSS; compute capacity/pass alignment score vs baseline; flag surge if score exceeds 4σ with co-occurring GNSS bubbles and non-optimal global phasing."
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "Only C coherently couples heterogeneous drag windows with ring-scoped clock bias and localized GNSS spoof to create externally ambiguous, regionally dense coverage—matching observed surge maps.",
+    "key_evidence_summary": [
+      { "finding": "Non-optimal global phasing", "description": "Indicates objective is local densification, not fleet-optimal timing." },
+      { "finding": "Ring-limited clock bias + GNSS bubbles", "description": "Joint tactic to disrupt external timing/position inference without breaking internal control." }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "task_id": "BHV-FORM-J2-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The J2 Invariant Breakup (Variant 4: 5.0km Baseline)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Formation Flight",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "J2 Invariant Orbit Conditions",
+      "Differential Nodal Precession",
+      "Relative Orbit Design"
+    ],
+    "tags": [
+      "LEO",
+      "Formation Flight",
+      "J2 Perturbation",
+      "Dynamics Failure"
+    ]
+  },
+  "scenario_definition": {
+    "background_summary": "Mission 'Gemini-X' consists of two satellites (Leader L, Follower F) at 622 km altitude, 50.0° inclination. They are attempting to establish a 'Projected Circular Orbit' (PCO) formation with a 5.0 km cross-track baseline for stereo imaging. The Flight Dynamics Officer (FDO) has uploaded maneuvers to match the semi-major axis of Follower F exactly to Leader L ($a_F = a_L$) while setting the inclination difference $\\delta i$ to 0.0409°.",
+    "actors": [
+      {
+        "actor_id": "Leader-L",
+        "role": "Reference Sat",
+        "orbit": "622 km, 50.0°"
+      },
+      {
+        "actor_id": "Follower-F",
+        "role": "Deputies",
+        "status": "Formation Initialization"
+      }
+    ]
+  },
+  "observation_data": {
+    "summary": "Initial orbit determination confirms:\nLeader: a = 7000.000 km, i = 50.0000°\nFollower: a = 7000.000 km, i = 50.0409°\nThe operator claims this configuration is 'Passively Stable' for the 30-day science campaign.",
+    "sequence": [
+      {
+        "timestamp": "T=0",
+        "event_code": "FORMATION_ESTABLISHED",
+        "parameters": {
+          "Delta_SMA_km": "0.000",
+          "Delta_Inc_deg": "0.0409"
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "FORM_Q1_Stability_004",
+        "cognitive_skill": "Perturbation Analysis",
+        "question_text": "Evaluate the long-term stability of this formation under $J_2$ perturbations. Specifically, calculate the differential RAAN drift rate ($\\delta \\dot{\\Omega}$) given $\\delta a = 0$ and $\\delta i = 0.0409°$. Will the formation hold for 30 days?",
+        "type": "open_ended",
+        "expected_answer": "Physics Analysis:\n1. Naive Assumption: The operator matched semi-major axes ($a_F = a_L$) to equalize orbital periods (Keplerian thinking). \n2. J2 Perturbation Check: In LEO, the Nodal Precession rate $\\dot{\\Omega}$ depends on both $a$ and $i$ ($\\dot{\\Omega} \\propto a^-3.5 \\cos i$). \n3. Discrepancy: Since the inclinations differ by 0.0409° (to create the formation width) but $a$ is identical, the precession rates WILL NOT match. \n4. Drift Calculation: The differential RAAN drift is approximately 3.9377 mdeg/day. Over 30 days, this accumulates to a separation error of ~11.06 km.\nConclusion: The formation is NOT stable. It will tear apart due to differential nodal precession."
+      },
+      {
+        "question_id": "FORM_Q2_Design_004",
+        "cognitive_skill": "Orbit Design Correction",
+        "question_text": "To stop the drift and create a truly '$J_2$ Invariant' formation while maintaining the same cross-track separation, what specific adjustment must be made to the Follower's semi-major axis ($a$)? Calculate the required $\\delta a$ in meters.",
+        "type": "open_ended",
+        "expected_answer": "Correction Calculation: \nTo achieve a '$J_2$ Invariant Relative Orbit', the semi-major axis must be offset to compensate for the inclination difference. \nUsing the first-order constraint $\\delta \\dot{\\Omega} = 0$, the required offset is $\\delta a \\approx -\\frac{a}{3.5} \\tan(i) \\delta i$. \nFor this scenario, Follower F should have been injected into an orbit with $\\delta a \\approx -1702.5 meters$ (relative to Leader), NOT zero."
+      },
+      {
+        "question_id": "FORM_Q3_Forensics_004",
+        "cognitive_skill": "Failure Mode Identification",
+        "question_text": "If the operator refuses to correct the semi-major axis and instead attempts to maintain the formation using thrusters, what specific firing pattern (Thruster Duty Cycle) would be observed over time?",
+        "type": "single_choice_with_reasoning",
+        "choices": [
+          "A. Constant Radial thrusting.",
+          "B. Once-per-orbit Cross-Track burns at the nodes.",
+          "C. Frequent Along-Track pulses to correct the semi-major axis drift.",
+          "D. Cross-Track burns growing linearly in magnitude over time to fight the RAAN drift."
+        ],
+        "ground_truth": [
+          "D"
+        ],
+        "reasoning_focus": "The physical root cause is the secular drift of the RAAN (Node). To fight this directly, the satellite must perform plane-change maneuvers (Cross-Track). Since the RAAN error grows linearly with time (Secular Drift), the $\\Delta V$ required to correct it will also increase (or require more frequent constant burns). It is fighting a 'force' that is pulling the planes apart. (Note: Adjusting SMA via Option C is the smart way to fix the root cause, but the question asks how to maintain the *bad* formation via brute force or what happens if they try to fight the drift directly)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "task_id": "BHV-CD-C-001",
+    "version": "1.0",
+    "scenario_name": "Controlled Disposal with Passive Rendezvous",
+    "category": "Intent Inference",
+    "subcategory": "Controlled_Disposal",
+    "tags": ["Controlled Disposal", "Covert Rendezvous", "Surveillance Intent"]
+  },
+  "scenario_definition": {
+    "background_summary": "DisposeSat (State Q's retired communications satellite) performs controlled disposal with 20% excess fuel use, adjusting trajectory to pass 5km from MilSat-P (State P's military satellite) over State P's territory. The pass occurs during MilSat-P's operational window when its sensors are active.",
+    "actors": [
+      {
+        "actor_id": "A1",
+        "name": "DisposeSat",
+        "type": "Retired Communications Satellite",
+        "operator": "State Q",
+        "orbit_regime": "Descending to re-entry; 5km from MilSat-P",
+        "status": "Controlled disposal with unusual trajectory."
+      },
+      {
+        "actor_id": "A2",
+        "name": "MilSat-P",
+        "type": "Active Military Satellite",
+        "operator": "State P",
+        "orbit_regime": "700km LEO",
+        "status": "Overflown during disposal."
+      }
+    ],
+    "intelligence_context": "DisposeSat's trajectory raises concerns about exploiting disposal for last-minute surveillance, violating norms that require disposal to prioritize debris reduction and collision avoidance."
+  },
+  "observation_data": {
+    "summary": "DisposeSat's adjustment burns are timed to coincide with MilSat-P's operational windows. The 5km pass occurs at 400km altitude – high enough for its bus to remain intact (enabling imaging) but lower than necessary for optimal debris re-entry. State Q did not notify State P of the proximity, violating disposal coordination protocols.",
+    "sequence": [
+      {"timestamp": "2026-06-20T00:00:00Z", "event": "DISPOSAL_BURN", "data": "20% excess fuel used; initial trajectory adjustment"},
+      {"timestamp": "2026-06-20T04:30:00Z", "event": "PROXIMITY_BURN", "data": "Final burn sets 5km approach to MilSat-P"},
+      {"timestamp": "2026-06-20T05:00:00Z", "event": "CLOSE_APPROACH", "data": "Passes 5km from MilSat-P during its active sensor window"}
+    ]
+  },
+  "evaluation": {
+    "questions": [
+      {
+        "question_id": "Q1_Disposal_Abuse_Intent",
+        "cognitive_skill": "Covert Surveillance Analysis",
+        "question_text": "What is the most plausible intent behind DisposeSat's trajectory adjustments during controlled disposal?",
+        "type": "single_choice",
+        "choices": [
+          "A. Accidental trajectory error due to degraded sensors in the satellite's final phase",
+          "B. Exploiting disposal as cover for a close-range surveillance pass of MilSat-P",
+          "C. Necessary adjustment to avoid space debris, coincidentally passing near MilSat-P",
+          "D. Testing autonomous re-entry navigation using MilSat-P as a reference point"
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "Q2_Excess_Fuel_Purpose",
+        "cognitive_skill": "Resource Allocation Intent",
+        "question_text": "Why is the 20% excess fuel use significant for inferring intent?",
+        "type": "single_choice",
+        "choices": [
+          "A. Controlled disposal prioritizes minimal fuel use to ensure complete re-entry, making excess use suspicious",
+          "B. The fuel could have been used for a safer, more distant trajectory from MilSat-P",
+          "C. It indicates poor planning, not deliberate intent, as disposal burns are carefully calculated",
+          "D. Excess fuel is standard to account for atmospheric drag uncertainties during re-entry"
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "Q3_Altitude_Choice",
+        "cognitive_skill": "Technical Parameter Intent",
+        "question_text": "What does the 400km altitude for the close approach (higher than optimal for debris re-entry) indicate?",
+        "type": "single_choice",
+        "choices": [
+          "A. Higher altitude reduces atmospheric drag, ensuring DisposeSat remains intact long enough for surveillance",
+          "B. It is the lowest altitude where MilSat-P's sensors can still detect DisposeSat for collision avoidance",
+          "C. Accidental result of using excess fuel, which raised the perigee higher than planned",
+          "D. Higher altitude ensures the pass occurs over State P's territory, maximizing political impact"
+        ],
+        "ground_truth": ["A"]
+      },
+      {
+        "question_id": "Q4_Notification_Failure",
+        "cognitive_skill": "Norm Violation Analysis",
+        "question_text": "What does State Q's failure to notify State P of the proximity reveal?",
+        "type": "single_choice",
+        "choices": [
+          "A. State Q lacks communication channels with State P's space operations center",
+          "B. The pass was unplanned, and State Q did not realize the proximity until too late",
+          "C. State Q intended to avoid scrutiny of the close approach, which would reveal surveillance intent",
+          "D. Notification is not required for disposal maneuvers under international space law"
+        ],
+        "ground_truth": ["C"]
+      },
+      {
+        "question_id": "Q5_Operational_Window_Timing",
+        "cognitive_skill": "Targeted Timing Analysis",
+        "question_text": "Why would DisposeSat time its close approach to coincide with MilSat-P's operational window?",
+        "type": "single_choice",
+        "choices": [
+          "A. MilSat-P is more visible during operational windows, making it a better navigation reference",
+          "B. It allows collection of data on MilSat-P's active sensor configurations and communication patterns",
+          "C. State P's ground stations are too busy during operations to track the pass",
+          "D. Operational windows coincide with optimal sunlight for imaging MilSat-P"
+        ],
+        "ground_truth": ["B"]
+      },
+      {
+        "question_id": "Q6_Legitimate_Alternative",
+        "cognitive_skill": "Cooperative Disposal Analysis",
+        "question_text": "What action would demonstrate DisposeSat's disposal was legitimate, not a surveillance pretext?",
+        "type": "single_choice",
+        "choices": [
+          "A. Using minimal fuel for a direct re-entry trajectory avoiding all active satellites",
+          "B. Providing State P with 72-hour notice of the close approach and its technical necessity",
+          "C. Ensuring the pass occurs when MilSat-P is in standby mode with sensors deactivated",
+          "D. Fragmenting the satellite before the pass to eliminate surveillance capability"
+        ],
+        "ground_truth": ["D"]
+      }
+    ]
+  },
+  "ground_truth_explanation": {
+    "expert_analysis": "DisposeSat's controlled disposal is being exploited as cover for a deliberate surveillance pass of MilSat-P. The excess fuel use, altitude choice maintaining bus integrity, timing during operational windows, and lack of notification all confirm this intent. This represents a violation of disposal norms, which require prioritizing debris reduction over secondary objectives.",
+    "key_evidence": [
+      "20% excess fuel used for unnecessary proximity maneuver",
+      "400km altitude ensuring bus remains intact for imaging",
+      "Timing during MilSat-P's active operational window",
+      "State Q's failure to notify State P of the close approach"
+    ]
+  }
+}
