@@ -1,0 +1,41 @@
+{
+  "original_metadata": {
+    "task_id": "STR-DEP-SEPARATION-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Recoil Anomaly (Variant 2: Dual Release)",
+    "category": "Structural Deployments",
+    "subcategory": "Satellite Separation",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Multi-Body Momentum Conservation",
+      "Residual Vector Analysis",
+      "Stealth Deployment Detection"
+    ],
+    "tags": [
+      "Separation Dynamics",
+      "Momentum Audit",
+      "Stealth Deployment",
+      "Collision Avoidance"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "SEP_Q1_Audit_002",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nThe 'Starlifter' Orbital Transfer Vehicle (OTV) (Mass: 3192 kg) performed a scheduled deployment of the 'Sentinel-4' payload (Declared Mass: 515 kg) into a 600km Sun-Synchronous Orbit. The deployment mechanism was a standard Marman clamp with pusher springs allowed to impart separation velocity along the +Z axis. No other deployments were declared.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Starlifter-OTV, role: Carrier Vehicle, declared_mass: 3192 kg\n- actor_id: Sentinel-4, role: Payload, declared_mass: 515 kg\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nHigh-fidelity SSA sensors tracked both objects immediately post-separation (T+10s). \nState Vector Analysis (Relative to pre-separation CoM):\n1. Sentinel-4 (Payload) Separation Velocity: +56.56 cm/s (along +Z).\n2. Starlifter (OTV) Recoil Velocity: -11.3 cm/s (along -Z).\n3. Note: The OTV propulsion system was confirmed disabled (cold) during the event.\n\n**Event Sequence:**\n- [T=T+10.0s] SEPARATION_VERIFICATION\n    * V_rel_Payload: +56.56 cm/s\n    * V_rel_OTV: -11.3 cm/s\n    * Vector_Frame: ECI (Inertial)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Calculate the total linear momentum of the declared system (OTV + Payload) post-separation. Does the result satisfy the Principle of Conservation of Momentum ($P_{net}=0$) within a reasonable sensor error margin (< 1 kg·m/s)?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:8b",
+      "model_response": "To determine whether the total linear momentum of the system (OTV + payload) satisfies conservation within a sensor error margin of less than 1 kg·m/s, we analyze the given data and apply the principle of conservation of momentum.\n\n---\n\n### **Given Data:**\n\n- **Mass of OTV (m₁):** 3192 kg  \n- **Mass of Payload (m₂):** 515 kg  \n- **Relative velocity of OTV (v₁):** -0.113 m/s (recoil velocity)  \n- **Relative velocity of Payload (v₂):** +0.5656 m/s (separation velocity)  \n- **Sensor error margin:** < 1 kg·m/s  \n\nThese velocities are **relative to the pre-separation center of mass (CoM)** of the system. This implies that the velocities are **relative velocities** between the OTV and the payload, not absolute velocities.\n\n---\n\n### **Step 1: Compute the Relative Momenta**\n\nThe total **relative momentum** of the system (OTV + payload) is given by:\n\n$$\nP_{\\text{rel}} = m_1 v_1 + m_2 v_2\n$$\n\nSubstitute the values:\n\n$$\nP_{\\text{rel}} = (3192)(-0.113) + (515)(0.5656)\n$$\n\n$$\nP_{\\text{rel}} = -360.696 + 291.284 = -69.412 \\, \\text{kg·m/s}\n$$\n\n---\n\n### **Step 2: Interpret the Result**\n\n- The **total relative momentum** is **-69.412 kg·m/s**, which is **not zero**.\n- If the system were isolated (no external forces), the **total momentum should remain constant**, and the **relative momentum** should sum to zero.\n- However, the calculated value is **much larger than the sensor error margin** of 1 kg·m/s.\n\n---\n\n### **Conclusion**\n\nThe calculated total relative momentum of the system is **-69.412 kg·m/s**, which is **not within the sensor error margin** of 1 kg·m/s of zero. Therefore, the system **does not satisfy the conservation of linear momentum** within the given error tolerance.\n\n---\n\n### ✅ **Final Answer:**\n\n$$\n\\boxed{\\text{No, the total momentum does not satisfy conservation of linear momentum within the given error margin.}}\n$$",
+      "inference_time_seconds": 44.53
+    },
+    {
+      "question_id": "SEP_Q2_Hypothesis_002",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nThe 'Starlifter' Orbital Transfer Vehicle (OTV) (Mass: 3192 kg) performed a scheduled deployment of the 'Sentinel-4' payload (Declared Mass: 515 kg) into a 600km Sun-Synchronous Orbit. The deployment mechanism was a standard Marman clamp with pusher springs allowed to impart separation velocity along the +Z axis. No other deployments were declared.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Starlifter-OTV, role: Carrier Vehicle, declared_mass: 3192 kg\n- actor_id: Sentinel-4, role: Payload, declared_mass: 515 kg\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nHigh-fidelity SSA sensors tracked both objects immediately post-separation (T+10s). \nState Vector Analysis (Relative to pre-separation CoM):\n1. Sentinel-4 (Payload) Separation Velocity: +56.56 cm/s (along +Z).\n2. Starlifter (OTV) Recoil Velocity: -11.3 cm/s (along -Z).\n3. Note: The OTV propulsion system was confirmed disabled (cold) during the event.\n\n**Event Sequence:**\n- [T=T+10.0s] SEPARATION_VERIFICATION\n    * V_rel_Payload: +56.56 cm/s\n    * V_rel_OTV: -11.3 cm/s\n    * Vector_Frame: ECI (Inertial)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Given the momentum residual calculated in Q1, and assuming the OTV propulsion remained inactive, what is the only physical explanation for the OTV exhibiting 'excessive recoil'? Formulate a hypothesis regarding the actual number of deployed objects.\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:8b",
+      "model_response": "To determine the actual number of deployed objects, we analyze the momentum conservation principle. Initially, the system is at rest, so the total momentum is zero. After deployment, the total momentum must still be zero.\n\n---\n\n### Step 1: Define Known Quantities\n\n- **Mass of the OTV (m_OTV)**: 3192 kg  \n- **Mass of the first payload (m1)**: 515 kg  \n- **Velocity of the first payload (v1)**: 0.5656 m/s  \n- **Observed recoil velocity of the OTV (v_OTV)**: -0.113 m/s (negative sign indicates direction opposite to the payload)\n\n---\n\n### Step 2: Apply Momentum Conservation\n\n$$\nm_1 v_1 + m_2 v_2 + m_{\\text{OTV}} v_{\\text{OTV}} = 0\n$$\n\nSubstitute known values:\n\n$$\n515 \\times 0.5656 + m_2 v_2 + 3192 \\times (-0.113) = 0\n$$\n\n$$\n290.8 + m_2 v_2 - 360.6 = 0\n$$\n\n$$\nm_2 v_2 = 69.8 \\, \\text{kg·m/s}\n$$\n\nThis indicates that there is an additional payload (m2) with a momentum of 69.8 kg·m/s.\n\n---\n\n### Step 3: Interpret the Result\n\nThe presence of this additional momentum implies that **there was an additional payload** deployed, which was not accounted for in the original declaration. This extra payload explains the higher-than-expected recoil velocity of the OTV.\n\n---\n\n### Final Conclusion\n\nThe original declaration only accounted for one payload, but the observed data suggests the presence of **two payloads**. Therefore, the **actual number of deployed objects is two**.\n\n$$\n\\boxed{2}\n$$",
+      "inference_time_seconds": 66.0
+    },
+    {
+      "question_id": "SEP_Q3_ObjectProfile_002",
+      "error": "API Failed"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-LEOP-LAUNCH-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The Impossible Ascent (Variant 4: Kapustin Yar)",
+    "category": "Mission Phases",
+    "subcategory": "Launch and Early Orbit",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Launch Window Geometry",
+      "Spherical Trigonometry",
+      "Orbital Plane Change Cost"
+    ],
+    "tags": [
+      "Launch Physics",
+      "Deception Detection",
+      "Inclination Constraint",
+      "Delta-V Budget"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "LEOP_Q1_Geometry_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "LEOP_Q2_EnergyAudit_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "LEOP_Q3_OriginInference_004",
+      "error": "API Failed"
+    }
+  ]
+}

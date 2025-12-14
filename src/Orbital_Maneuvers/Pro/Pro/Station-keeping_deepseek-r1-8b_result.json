@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-SK-TROJAN-001",
+    "version": "2.0",
+    "scenario_name": "GEO Station-Keeping with Masked Longitudinal Phasing",
+    "category": "Orbital Maneuvers",
+    "subcategory": "Station Keeping",
+    "difficulty": "Advanced",
+    "required_reasoning": [
+      "Vector Decomposition",
+      "Hypothesis Testing",
+      "Pattern of Life Analysis"
+    ],
+    "tags": [
+      "GEO",
+      "Co-orbital",
+      "Deception",
+      "Dual-use"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "SK_Q1_Intent",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SK_Q2_Quant",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SK_Q3_Strategic",
+      "error": "API Failed"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "RPO-HOVER-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Anti-Keplerian Hover (Variant 3: LEO Cross-Track (H-bar))",
+    "category": "Non-cooperative Activities",
+    "subcategory": "Rendezvous and Proximity Operations",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Clohessy-Wiltshire (CW) Equations",
+      "Forced Relative Motion",
+      "Orbital Perturbation Forces"
+    ],
+    "tags": [
+      "RPO",
+      "Active vs Passive",
+      "Continuous Thrust",
+      "Inspection Tactics"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "RPO_Q1_PhysicsAudit_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "RPO_Q2_IntentAnalysis_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "RPO_Q3_Detection_003",
+      "error": "API Failed"
+    }
+  ]
+}

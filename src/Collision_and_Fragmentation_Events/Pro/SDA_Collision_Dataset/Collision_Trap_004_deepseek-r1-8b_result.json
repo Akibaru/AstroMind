@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "SDA-COLLISION-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The Retrograde Ghost (Variant 4: Gabbard Asymmetry)",
+    "category": "Collision and Fragmentation",
+    "subcategory": "Event Reconstruction",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Gabbard Diagram Interpretation",
+      "Momentum Conservation",
+      "NASA Breakup Model"
+    ],
+    "tags": [
+      "Space Forensics",
+      "ASAT Verification",
+      "Gabbard Diagram",
+      "Hypervelocity Impact"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "COL_Q1_EnergySource_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "COL_Q2_MomentumVector_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "COL_Q3_Forensics_004",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-L (Mass: 922 kg) was a defunct meteorological satellite in a 874 km circular LEO. At T=0, the Space Surveillance Network (SSN) detected a catastrophic fragmentation event. The operator suggests the cause was a 'Battery Pressure Vessel Rupture' due to thermal cycling, citing similar events in this bus series. No missile launch was detected.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-L, role: Parent Object, initial_state: 874 km Circular\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nDebris Cloud Cataloging (T+24h):\n1. Tracked Fragments: > 500 pieces.\n2. Gabbard Diagram Analysis:\n   - Pinch Point Altitude: ~874 km (Matches parent).\n   - Shape: Distinct 'V' shape, but asymmetric.\n   - Velocity Spread (Max Delta-V): Fragments detected with ejection velocities up to 514.0 m/s relative to parent.\n3. Cloud Centroid Dynamics:\n   - The mean orbital period of the debris cloud is 451.9 seconds SHORTER than the original parent orbit.\n   - This corresponds to a mean semi-major axis reduction of ~1808.0 km.\n\n**Event Sequence:**\n- [T=T+24h] CLOUD_CHARACTERIZATION\n    * Spread_Velocity_Max: 514.0 m/s\n    * Centroid_Period_Shift: -451.9 s\n    * Pinch_Point: Defined\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Synthesizing Q1 and Q2, determine the true cause of the fragmentation. Furthermore, assuming a typical retrograde impact velocity of 14 km/s, estimate the mass of the undisclosed impactor that struck the 922 kg satellite.\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The orbital speed is calculated using the formula \\(v = \\sqrt{\\frac{GM}{r}}\\), where \\(GM = 3.986 \\times 10^5\\) km³/s² is the standard gravitational parameter for Earth, and \\(r\\) is the radius of the orbit.\n\nThe radius of the orbit is the sum of the Earth's radius and the altitude:  \n\\(r = 6371  \\text{km} + 2000  \\text{km} = 8371  \\text{km}\\).\n\nNow, compute the orbital speed:  \n\\(v = \\sqrt{\\frac{3.986 \\times 10^5}{8371}} = \\sqrt{47.62} \\approx 6.899  \\text{km/s}\\), which rounds to 6.90 km/s.\n\nThe initial response incorrectly stated the orbital speed as 7.02 km/s, but the correct value is 6.90 km/s.\n\n\\boxed{6.90} \\text{ km/s}",
+      "inference_time_seconds": 289.82
+    }
+  ]
+}

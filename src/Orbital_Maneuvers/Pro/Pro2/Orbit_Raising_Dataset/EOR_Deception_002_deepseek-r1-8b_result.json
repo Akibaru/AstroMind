@@ -1,0 +1,37 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-EOR-DECEPT-002",
+    "version": "1.0",
+    "scenario_name": "The Impossible Thrust (Variant 2: 150mN)",
+    "category": "Orbital Maneuvers",
+    "subcategory": "Orbit Raising",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Low-Thrust Dynamics",
+      "Energy Budget Audit",
+      "Multi-modal Sensor Fusion"
+    ],
+    "tags": [
+      "GTO-GEO",
+      "Electric Propulsion",
+      "Hybrid Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "EOR_Q1_Physics_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EOR_Q2_Intent_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EOR_Q3_Countermeasure_002",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nSatellite-A (Mass 2000.0 kg) is performing an Electric Orbit Raising (EOR) maneuver from GTO to GEO. The operator declares the use of a Hall Effect Thruster with 150 mN thrust and 2000 s Isp. Continuous thrusting is scheduled for the next 10 days.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: A, name: Sat-A, propulsion_declared: 150 mN Hall Thruster\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTracking data over the 10-day period indicates a total semi-major axis increase corresponding to an effective Delta-V of 79.10 m/s. The operator claims the thruster is performing nominally, but thermal sensors detected a brief, intense heat spike on Day 5, coincident with a gap in telemetry coverage.\n\n**Event Sequence:**\n- [T=Day 0-10] CONTINUOUS_THRUST\n- [T=Day 5] THERMAL_ANOMALY\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** To confirm this deception in real-time for future events, which sensor modality should be tasked and what specific signature should it look for?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "To detect and prevent deception in electric propulsion systems, such as during the observed anomaly (a heat spike), it is essential to implement real-time monitoring. The thermal anomaly during the heat spike suggests that higher power or thrust could lead to increased temperatures, which is a key indicator of potential deception (e.g., higher-than-declared thrust for the same Isp).\n\n### Recommended Sensor Modality:\n- **Infrared (IR) Thermal Sensor or Thermal Imager**: This sensor is ideal for real-time monitoring because it can detect heat signatures from the thruster and its plume without physical contact. IR sensors are non-intrusive, can be mounted externally, and provide continuous temperature readings. They are commonly used in aerospace for monitoring propulsion systems due to their ability to detect subtle thermal changes.\n\n### Specific Signature to Monitor:\n- **Elevated Temperature**: Compare the real-time temperature readings to the expected thermal signature based on the declared thrust and Isp. For example:\n  - Declared thrust: 0.15 N, Isp: 2000 s, exhaust velocity (v_e) = Isp × g₀ ≈ 19,620 m/s.\n  - Nominal power can be estimated if efficiency (η) is known (e.g., typical Hall thruster efficiency is 60-70%), but even without η, higher thrust implies higher power dissipation as heat.\n  - Calculate the expected temperature profile using the declared parameters and compare it to real-time IR readings. A significant deviation (e.g., temperature exceeding calculated values by a predefined threshold, such as 10-20% above nominal, depending on system specifics) could indicate deception.\n\n### Why This Approach?\n- **Direct Correlation**: Higher thrust (due to deception) typically requires more power, leading to increased heat from the thruster's electrical and thermal components. IR monitoring can detect this heat increase before it affects the spacecraft's performance or safety.\n- **Real-Time Feasibility**: IR sensors provide near-instantaneous data, allowing for timely detection and response. They are robust in space environments and can be integrated into existing satellite or spacecraft systems.\n- **Precedent from Anomaly**: The heat spike during the anomaly aligns with this approach, as higher power/thrust would cause abnormal heating. Monitoring can help identify similar patterns during normal operation.\n\n### Implementation Considerations:\n- **Baseline Calibration**: Establish a baseline thermal model using the declared thrust, Isp, and expected operating conditions (e.g., power input, propellant flow). This helps set detection thresholds.\n- **Data Fusion**: Combine IR data with other sensors (e.g., accelerometers to measure thrust effects or propellant consumption counters) for more reliable detection.\n- **Automation**: Use algorithms (e.g., anomaly detection software) to automatically flag temperature deviations, reducing human oversight requirements.\n- **Limitations**: IR monitoring is indirect and assumes no significant changes in thruster efficiency or thermal properties. Cross-verification with other data sources is recommended.\n\nThis approach leverages the thermal signature as a proxy for performance, enabling proactive detection of deception during critical operations. If you have additional details about the spacecraft or sensor constraints, I can refine this recommendation.",
+      "inference_time_seconds": 61.82
+    }
+  ]
+}

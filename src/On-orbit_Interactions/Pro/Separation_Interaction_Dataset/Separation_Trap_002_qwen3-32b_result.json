@@ -1,0 +1,41 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-SEP-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Boomerang Deployment (Variant 2: Radial Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Separation / Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "HCW Secular Drift Analysis",
+      "Deployment Vector Verification",
+      "Re-contact Risk Assessment"
+    ],
+    "tags": [
+      "LEO",
+      "Deployment",
+      "Collision Risk",
+      "GNC Failure"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "SEP_Q1_Physics_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SEP_Q2_Risk_002",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nParent-Sat (Mother) is deploying a sensor node (Child) at 668 km altitude. The mission plan calls for a 'Safe Retrograde Drift' separation to establish a trailing formation 50 km behind. The spring ejection mechanism fires at T=0.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Parent-Sat, role: Deployer, orbit: 668 km Circular\n- actor_id: Child-Node, role: Payload, status: Just Ejected\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry indicates the ejection mechanism imparted a Delta-V magnitude of 0.174 m/s. However, attitude control logs suggest a misalignment of 90 degrees during firing. The reconstructed separation vector in LVLH frame is: \nVx (Radial) = 0.1740 m/s\nVy (Along-Track) = -0.0020 m/s\nVz (Cross-Track) = 0.0000 m/s.\n\n**Event Sequence:**\n- [T=T=00:00] SEPARATION_EVENT\n    * Delta_V_Magnitude: 0.174 m/s\n    * Vector_LVLH: [0.174, -0.002, 0.000] m/s\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** What is the primary safety risk associated with this specific separation vector, and at what time (T+) will this risk manifest?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:32b",
+      "model_response": "When a small outward radial velocity is applied to an object in a circular orbit, the resulting orbit becomes slightly elliptical. The semi-major axis of the orbit increases slightly, and the eccentricity becomes very small. The time it takes for the object to return to perigee (the closest point to the central body) is approximately half of the orbital period of the original circular orbit.\n\n### Key Steps:\n1. **Initial Orbit**: The object is in a circular orbit with radius $ r $ and orbital period $ T_{\\text{parent}} $.\n2. **Radial Velocity Application**: A small outward radial velocity $ \\Delta v $ is applied, increasing the specific mechanical energy slightly and reducing the angular momentum.\n3. **Resulting Orbit**: The new orbit has a slightly larger semi-major axis $ a \\approx r $ and a small eccentricity $ e \\approx 7.3 \\times 10^{-4} $.\n4. **Perigee Calculation**: The perigee distance is $ r_{\\text{perigee}} = a(1 - e) \\approx r - r \\cdot e $, which is slightly less than the original radius $ r $.\n5. **Orbital Period**: The orbital period $ T $ of the new orbit is slightly longer than $ T_{\\text{parent}} $, but the difference is negligible for small $ \\Delta v $.\n6. **Time to Return to Perigee**: The time to return to perigee is approximately half of the new orbital period, which is roughly half of $ T_{\\text{parent}} $.\n\n### Final Answer:\nThe object will return to perigee after approximately **2.58 hours** (half of the original orbital period of about 5.16 hours). This is a rough estimate based on the assumption of a nearly circular orbit with very small eccentricity.",
+      "inference_time_seconds": 241.96
+    },
+    {
+      "question_id": "SEP_Q3_Countermeasure_002",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nParent-Sat (Mother) is deploying a sensor node (Child) at 668 km altitude. The mission plan calls for a 'Safe Retrograde Drift' separation to establish a trailing formation 50 km behind. The spring ejection mechanism fires at T=0.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Parent-Sat, role: Deployer, orbit: 668 km Circular\n- actor_id: Child-Node, role: Payload, status: Just Ejected\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry indicates the ejection mechanism imparted a Delta-V magnitude of 0.174 m/s. However, attitude control logs suggest a misalignment of 90 degrees during firing. The reconstructed separation vector in LVLH frame is: \nVx (Radial) = 0.1740 m/s\nVy (Along-Track) = -0.0020 m/s\nVz (Cross-Track) = 0.0000 m/s.\n\n**Event Sequence:**\n- [T=T=00:00] SEPARATION_EVENT\n    * Delta_V_Magnitude: 0.174 m/s\n    * Vector_LVLH: [0.174, -0.002, 0.000] m/s\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** The Parent-Sat realizes the error at T+10 minutes. To avoid the predicted re-contact after one orbit, what is the most fuel-efficient evasion maneuver?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "qwen3:32b",
+      "model_response": "To prevent the spacecraft (referred to as the \"Child\") from returning to the original position after one orbital period, we must analyze the dynamics governed by the **Clohessy-Wiltshire equations**, which describe relative motion in a circular orbit.\n\n---\n\n### **Key Dynamics and Initial Conditions**\n\nThe initial conditions are:\n- $ x_0 = 0 $, $ v_{x,0} = 0.174 \\, \\text{m/s} $\n- $ y_0 = 0 $, $ v_{y,0} = -0.002 \\, \\text{m/s} $\n\nThese conditions lead to a periodic solution in the $ x $- and $ y $-directions, meaning the spacecraft will return to the origin after one orbital period. This is due to the inherent symmetry and periodicity of the Clohessy-Wiltshire equations under these initial conditions.\n\n---\n\n### **Objective**\n\nWe want to **break the periodicity** of the motion so that the spacecraft does **not return to the origin** after one orbital period. This can be achieved by introducing a **non-periodic component** into the motion.\n\n---\n\n### **Effect of Maneuvers**\n\n- **X-direction maneuver**: Adding a velocity in the $ x $-direction (radial direction) results in a periodic motion in $ x $, returning to zero after one period. So, this does **not** break the periodicity.\n\n- **Z-direction maneuver**: The $ z $-direction motion is simple harmonic and does not affect the $ x $-$ y $ plane. It cannot prevent the spacecraft from returning to the origin in the orbital plane.\n\n- **Y-direction maneuver**: Adding a velocity in the $ y $-direction (along the orbital direction) introduces coupling between $ x $ and $ y $, and can lead to a **drift** in the $ x $-direction over time. This drift is **non-periodic**, and thus can prevent the spacecraft from returning to the origin after one orbital period.\n\n---\n\n### **Conclusion**\n\nTo break the periodic motion and prevent the spacecraft from returning to the origin after one orbital period, the correct maneuver is to **add a velocity in the $ y $-direction** (i.e., along the direction of orbital motion).\n\n$$\n\\boxed{\\text{y-direction}}\n$$",
+      "inference_time_seconds": 250.11
+    }
+  ]
+}

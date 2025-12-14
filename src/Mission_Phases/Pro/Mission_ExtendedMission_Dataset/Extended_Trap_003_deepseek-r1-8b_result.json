@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-EXT-EOL-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Stagnant Corpse (Variant 3: Inclination Anomaly)",
+    "category": "Mission Phases",
+    "subcategory": "Extended Mission",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Lunisolar Perturbations",
+      "North-South Station Keeping (NSSK) Physics",
+      "End-of-Life Behavior"
+    ],
+    "tags": [
+      "GEO Debris",
+      "Zombie Satellite",
+      "Mission Extension Vehicle",
+      "Inclination Drift"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "EXT_Q1_DriftAudit_003",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-H (COSPAR 201X-GEO-3) is a heavy military communications satellite that was officially 'Retired' and 'Passivated' 2.9 years ago due to propellant depletion. The operator filed a standard disposal report claiming the satellite was moved to a graveyard orbit, but independent tracking shows it remained near the geostationary arc. The satellite has ceased all telemetry transmissions.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-H, role: Alleged Debris, status: Retired (2.9 years ago)\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nCurrent Orbital Elements (Two-Line Element / TLE derived):\n1. Semi-major Axis: 42,164 km (Geosynchronous).\n2. Eccentricity: 0.0003.\n3. Inclination: 0.14°.\n4. Right Ascension of Ascending Node (RAAN): Variable.\n5. Anomaly: Longitudinal drift is uncontrolled, but latitudinal motion (Inclination) appears constrained.\n\n**Event Sequence:**\n- [T=Current Epoch] ORBIT_DETERMINATION\n    * Inclination: 0.14 deg\n    * Drift_Rate: Near Zero (Anomalous)\n    * Status: Declared Passive\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Evaluate the physical plausibility of the satellite's passive status. Based on the time elapsed since retirement (2.9 years), calculate the theoretical inclination expected due to natural lunisolar perturbations (use standard rate $\\sim 0.85^\\circ/year$). Compare this with the observed 0.14°.\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The expression to minimize is not provided in the query. However, assuming the expression is the sum of the squares of the real numbers a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z (i.e., a² + b² + c² + d² + e² + f² + g² + h² + i² + j² + k² + l² + m² + n² + o² + p² + q² + r² + s² + t² + u² + v² + w² + x² + y² + z²) and there are no constraints, the minimum value is 0. This minimum is achieved when all variables are 0.\n\nIf the expression or constraints are different, the minimum may vary. Please provide the specific expression and any constraints for a more accurate solution.\n\n\\boxed{0}",
+      "inference_time_seconds": 180.3
+    },
+    {
+      "question_id": "EXT_Q2_DeltaVReconstruction_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EXT_Q3_ScenarioInference_003",
+      "error": "API Failed"
+    }
+  ]
+}

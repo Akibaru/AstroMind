@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "SDA-COLLISION-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Retrograde Ghost (Variant 2: Gabbard Asymmetry)",
+    "category": "Collision and Fragmentation",
+    "subcategory": "Event Reconstruction",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Gabbard Diagram Interpretation",
+      "Momentum Conservation",
+      "NASA Breakup Model"
+    ],
+    "tags": [
+      "Space Forensics",
+      "ASAT Verification",
+      "Gabbard Diagram",
+      "Hypervelocity Impact"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "COL_Q1_EnergySource_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "COL_Q2_MomentumVector_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "COL_Q3_Forensics_002",
+      "error": "API Failed"
+    }
+  ]
+}

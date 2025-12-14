@@ -1,0 +1,37 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-CONST-DEPLOY-002",
+    "version": "1.0",
+    "scenario_name": "The Rogue Walker Node (Variant 2: 340km Hold)",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Constellation Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Differential Nodal Precession",
+      "Walker Constellation Phasing",
+      "Failure Mode Analysis"
+    ],
+    "tags": [
+      "LEO",
+      "J2 Perturbation",
+      "ASAT Prepositioning"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "CONST_Q1_Physics_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CONST_Q2_Intent_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CONST_Q3_Forensics_002",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nMegaConstellation-Alpha is deploying a batch of 60 satellites into a Walker Delta pattern at 1015 km, 53.0° Inclination. The launch injection was into a parking orbit at 340 km. 59 satellites have successfully raised their orbits. One satellite, 'Sat-X', declared a propulsion failure and remains stranded in the 340 km parking orbit.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Sat-X, name: Alpha-Node-42 (Failed), status: Stuck in Parking Orbit, orbit: 340 km, 53.0°\n- actor_id: Target-HVA, name: SecureCom-1 (High Value Asset), orbit: 1015 km, 53.0°\n\n### 3. INTELLIGENCE REPORTS\nTarget-HVA is currently in a different orbital plane with a RAAN separation of 28.0° from the Alpha launch injection plane.\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nSat-X has maintained a stable altitude of 340 km for 19.7 days (projected). The operator claims it is passive debris due to failure.\n\n**Event Sequence:**\n- [T=T+0] INJECTION\n- [T=Current] STAGNATION\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** If Sat-X were truly a 'failed' satellite with no propulsion, what secondary orbital signature would distinguish it from a 'controlled drift' operation, and how could we detect it?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:32b",
+      "model_response": "### Problem Summary\n\nThe question revolves around determining whether a satellite is in a **failed parking orbit** (340 km altitude) based on the **constant RAAN (Right Ascension of the Ascending Node) separation** of 28° between the satellite and a target satellite (Target-HVA) in a different orbital plane. The key insight is that **RAAN drift** is a function of orbital altitude and inclination, and for a satellite in a low Earth orbit (LEO), this drift is significant.\n\n---\n\n### Key Concepts\n\n1. **RAAN Drift**:\n   - The RAAN drift rate is governed by the Earth's oblateness (J₂ effect).\n   - The formula for RAAN drift rate is:\n     $$\n     \\frac{d\\Omega}{dt} = -\\frac{3}{2} J_2 \\left(\\frac{R_e}{a}\\right)^2 \\sqrt{1 - e^2} \\cos(i)\n     $$\n     where:\n     - $ J_2 \\approx 1.0826 \\times 10^{-3} $\n     - $ R_e \\approx 6378 $ km (Earth's equatorial radius)\n     - $ a $ is the semi-major axis\n     - $ e $ is the eccentricity (assumed 0 for circular orbits)\n     - $ i $ is the orbital inclination\n\n2. **Orbital Altitude and Drift**:\n   - Lower orbits (e.g., 340 km) experience **faster RAAN drift**.\n   - Higher orbits (e.g., 1015 km) experience **slower RAAN drift**.\n   - If the RAAN separation remains constant over time, it implies **no net RAAN drift**, which is only possible if the satellite is in a **higher orbit** or in a **polar orbit** (where $ \\cos(i) = 0 $, leading to zero drift).\n\n---\n\n### Analysis\n\n- **If the satellite were in the 340 km parking orbit**:\n  - Its RAAN would drift significantly over 19.7 days.\n  - The RAAN separation with the Target-HVA would increase, contradicting the observed 28° separation.\n  - This suggests the satellite is **not** in the 340 km parking orbit.\n\n- **If the satellite is in a higher orbit**:\n  - Its RAAN drift rate is slower.\n  - The RAAN separation could remain constant, consistent with the observed 28°.\n  - This implies the satellite is in a **different orbit**, not the failed parking orbit.\n\n- **If the satellite is in a polar orbit**:\n  - Its RAAN drift is zero (since $ \\cos(i) = 0 $).\n  - The RAAN separation would remain constant, again consistent with the observed 28°.\n  - However, the problem does not specify the inclination, so this is speculative.\n\n---\n\n### Conclusion\n\nThe observed **constant RAAN separation** of 28° over 19.7 days is **inconsistent** with the satellite being in the 340 km parking orbit, where RAAN drift is significant. Therefore, the satellite must be in a **higher orbit** or in a **polar orbit**, both of which would result in a slower or zero RAAN drift.\n\nThis implies that the satellite is **not in the failed parking orbit**, and the operator is in a **different orbit**.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{\\text{The satellite is not in the failed parking orbit; the operator is in a different orbit.}}\n$$",
+      "inference_time_seconds": 208.26
+    }
+  ]
+}

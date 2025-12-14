@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-DEORBIT-REENTRY-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Gliding Brick (Variant 2: Range Anomaly)",
+    "category": "Mission Phases",
+    "subcategory": "Deorbiting",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Hypersonic Aerodynamics",
+      "Ballistic vs Lifting Re-entry",
+      "Range Error Analysis"
+    ],
+    "tags": [
+      "Re-entry Dynamics",
+      "HGV Signature",
+      "Deception Detection",
+      "Impact Point Prediction"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "DEO_Q1_ErrorAnalysis_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "DEO_Q2_Aerodynamics_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "DEO_Q3_ObjectClassification_002",
+      "error": "API Failed"
+    }
+  ]
+}

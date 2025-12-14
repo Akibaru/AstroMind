@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "NONCOOP-CAPTURE-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Coulomb Heist (Variant 3: Electrostatic Tractor)",
+    "category": "Non-cooperative Activities",
+    "subcategory": "On-orbit Capture",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Coulomb's Law vs Newton's Law of Gravitation",
+      "Spacecraft Charging Physics",
+      "Non-contact Actuation"
+    ],
+    "tags": [
+      "Electrostatic Tractor",
+      "Touchless Capture",
+      "Gravity Tractor Debunk",
+      "GEO Environment"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "CAP_Q1_GravityCheck_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CAP_Q2_MechanismID_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CAP_Q3_SignatureDetection_003",
+      "error": "API Failed"
+    }
+  ]
+}

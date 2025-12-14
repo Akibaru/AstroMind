@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "ANO-SUB-FAIL-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Phantom Thruster (Variant 2: Thermal-Dynamic Coupling)",
+    "category": "Anomalies",
+    "subcategory": "Subsystem Failures",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Arrhenius Rate Law",
+      "Cross-Subsystem Diagnosis",
+      "Rocket Equation (Micro-scale)"
+    ],
+    "tags": [
+      "Thermal Runaway",
+      "Phantom Torque",
+      "Outgassing",
+      "AOCS Saturation"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "FAIL_Q1_DiagnosisFilter_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "FAIL_Q2_PhysicsVerification_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "FAIL_Q3_RootCause_002",
+      "error": "API Failed"
+    }
+  ]
+}

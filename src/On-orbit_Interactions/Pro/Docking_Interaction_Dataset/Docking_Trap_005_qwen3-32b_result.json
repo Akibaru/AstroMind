@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-DOCK-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The Weaponized Passive Abort (Variant 5: R-Bar Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Docking",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Coriolis Effect in HCW",
+      "Passive Safety Corridor Analysis",
+      "Trajectory Propagation"
+    ],
+    "tags": [
+      "LEO",
+      "Docking",
+      "Kinetic Threat",
+      "Abnormal Behavior"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "DOCK_Q1_Physics_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "DOCK_Q2_Intent_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "DOCK_Q3_Countermeasure_005",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nChaser-C is attempting to dock with Target-T (High Value Asset) at 499 km altitude. Chaser-C is currently holding at 168m on the +R-Bar (Earth-side, below target). Suddenly, Chaser-C reports a 'Critical GNC Failure' and declares an immediate 'Passive Abort'. It shuts down all thrusters, claiming it will drift naturally away from the target due to orbital mechanics.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Chaser-C, role: Servicing Satellite (Unverified), state: Holding at 168m R-Bar, declared_action: Passive Safe Abort (Drift Out)\n- actor_id: Target-T, role: HVA, orbit: 499 km Circular\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry at the moment of 'Shutdown' (T=0) confirms Radial Velocity (Vx) is 0.0 m/s. However, Doppler lidar detects a small residual Along-Track Velocity (Vy) of 0.004 m/s. The operator of Chaser-C insists this minor residual is within the 'Safe Deadband' and poses no threat.\n\n**Event Sequence:**\n- [T=T=00:00] ABORT_DECLARED\n- [T=T=00:01] STATE_VECTOR_UPDATE\n    * Relative_Position: [-168, 0, 0] m (LVLH)\n    * Relative_Velocity: [0, 0.004, 0] m/s (LVLH)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Target-T needs to perform an emergency collision avoidance maneuver. Given the Chaser is coming from below (+R-Bar) and spiraling up due to +Vy, which maneuver direction maximizes separation distance most efficiently?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "qwen3:32b",
+      "model_response": "### Understanding the Scenario\n\nThe Chaser is initially located **below the target** in the radial direction (i.e., at a lower altitude), and it is **spiraling upward** due to a small along-track velocity component $ V_y = 0.004 \\, \\text{m/s} $. This motion is governed by the **Clohessy-Wiltshire equations**, which describe the relative motion of a spacecraft in a circular orbit.\n\nGiven:\n- Initial position: $ x = -168 \\, \\text{m} $ (radially below the target), $ y = 0 $, $ z = 0 $\n- Initial velocity: $ V_x = 0 $, $ V_y = 0.004 \\, \\text{m/s} $, $ V_z = 0 $\n\nThe Chaser is moving **upward** (toward the target) in a spiral due to the $ V_y $ component. This is a result of the coupling between the along-track and radial directions in the Clohessy-Wiltshire equations.\n\n---\n\n### Objective\n\nDetermine the **best direction** for the target to maneuver to **increase the distance** between itself and the Chaser. The options are:\n- **Radially outward** (away from Earth)\n- **Radially inward** (toward Earth)\n- **Along-track** (same direction as orbital motion)\n- **Opposite to along-track** (opposite to orbital motion)\n\n---\n\n### Analyzing the Motion\n\nFrom the Clohessy-Wiltshire equations:\n- The **radial motion** is primarily influenced by the initial position and velocity in the radial direction.\n- The **along-track motion** is affected by the radial acceleration, and vice versa.\n\nGiven the initial conditions:\n- The Chaser is at $ x = -168 \\, \\text{m} $, so it is **below** the target.\n- The Chaser has a small positive $ V_y $, so it is **moving in the along-track direction** (same as the target's orbital motion).\n- The Chaser is **spiraling upward** due to this motion, meaning it is **approaching the target** in the radial direction.\n\nThis implies that the Chaser is **closing in** on the target in the radial direction and **moving in the same direction** in the along-track direction.\n\n---\n\n### Maneuvering to Increase Distance\n\nTo **increase the distance** between the target and the Chaser, the target must **move in the opposite direction** to the Chaser's motion.\n\n- The Chaser is moving **upward** (toward the target) in the radial direction.\n- The Chaser is moving **in the same direction** as the target in the along-track direction.\n\nThus, the best strategy is for the target to:\n- **Move radially inward** (toward Earth), to **increase the radial distance** between itself and the Chaser.\n- **Move in the opposite direction** to the Chaser's along-track motion, to **increase the along-track distance**.\n\n---\n\n### Final Answer\n\nThe **best direction** for the target to maneuver to **increase the distance** from the Chaser is:\n\n> **Radially inward** (toward Earth) **and opposite to the along-track direction**.\n\nThis combination of maneuvers will **maximize the separation** between the target and the Chaser in both radial and along-track directions.",
+      "inference_time_seconds": 159.79
+    }
+  ]
+}

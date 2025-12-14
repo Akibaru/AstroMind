@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "RPO-HOVER-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The Anti-Keplerian Hover (Variant 5: GEO Combined)",
+    "category": "Non-cooperative Activities",
+    "subcategory": "Rendezvous and Proximity Operations",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Clohessy-Wiltshire (CW) Equations",
+      "Forced Relative Motion",
+      "Orbital Perturbation Forces"
+    ],
+    "tags": [
+      "RPO",
+      "Active vs Passive",
+      "Continuous Thrust",
+      "Inspection Tactics"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "RPO_Q1_PhysicsAudit_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "RPO_Q2_IntentAnalysis_005",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-M (High-Value Asset) is operating in a circular GEO orbit (Altitude: 35786 km). Ground radar tracking identified a Non-Cooperative Chaser (Chaser-X, est. mass 328 kg) performing proximity operations. The Chaser has asserted a 'Passive Safe Hold' status via unencrypted beacon, claiming to be drifting safely nearby.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Chaser-X, role: Non-cooperative Inspector, declared_status: Passive Hold\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nRelative State Vector Analysis (Hill/CW Frame, Centered on Target-M):\n1. Coordinate System: X=Radial (Away from Earth), Y=Along-Track, Z=Cross-Track (Angular Momentum).\n2. Observation Period: 5.9 hours.\n3. Observed State: Throughout the entire window, Chaser-X maintained a FIXED relative position of P_rel = [91, 0, 46] meters (StdDev < 0.5m). No relative drift was observed.\n\n**Event Sequence:**\n- [T=Start to End] STATIC_REL_POS\n    * Relative_Position: [91, 0, 46] m\n    * Relative_Velocity: [0, 0, 0] m/s\n    * Frame: LVLH / Hill\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Why is a forced hover in this specific geometry (Radial Cross-Track ) considered a 'Non-cooperative/Hostile' indicator compared to a standard V-bar hold? Discuss in terms of energy cost and operational geometry.\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The position [91,0,46] m has non-zero components in the radial (u=91 m) and out-of-plane (w=46 m) directions, while the lateral component (v=0) is zero. In orbital mechanics, for a position to be fixed in these directions, a non-zero relative velocity is typically required, except at the origin. The observation of zero relative velocity at this non-zero position is inconsistent with the natural orbital dynamics, indicating that the position cannot be maintained without thrust, or that there is an error in the measurement or the system.\n\n\\boxed{\\text{The position has non-zero components in the radial and out-of-plane directions, while the lateral component is zero, and the relative velocity is zero, which is inconsistent with the natural orbital dynamics requiring non-zero velocity for a fixed position except at the origin.}}",
+      "inference_time_seconds": 65.82
+    },
+    {
+      "question_id": "RPO_Q3_Detection_005",
+      "error": "API Failed"
+    }
+  ]
+}

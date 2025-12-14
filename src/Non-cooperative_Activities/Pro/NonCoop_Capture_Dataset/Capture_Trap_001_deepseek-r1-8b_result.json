@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "NONCOOP-CAPTURE-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Coulomb Heist (Variant 1: Electrostatic Tractor)",
+    "category": "Non-cooperative Activities",
+    "subcategory": "On-orbit Capture",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Coulomb's Law vs Newton's Law of Gravitation",
+      "Spacecraft Charging Physics",
+      "Non-contact Actuation"
+    ],
+    "tags": [
+      "Electrostatic Tractor",
+      "Touchless Capture",
+      "Gravity Tractor Debunk",
+      "GEO Environment"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "CAP_Q1_GravityCheck_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CAP_Q2_MechanismID_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-N (Mass: 2037 kg) is a GEO communications satellite. A non-cooperative servicer, Chaser-Y (Mass: ~796 kg), has approached and established a relative hover at a range of 24 meters. Visual sensors confirm NO physical contact (no grappling arm deployed, no net). Chaser-Y is maintaining position using minor cold-gas thruster firings.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-N, role: Victim, status: Drifting Uncontrollably\n- actor_id: Chaser-Y, role: Aggressor, status: Hovering\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nOrbital Dynamics Anomaly (T+24h):\n1. Target-N is experiencing an unexplained continuous acceleration of magnitude $a \\approx 7.11e-08 m/s^2$ towards Chaser-Y.\n2. Total Displacement: Target-N has drifted 265.5 meters off its predicted slot in 24 hours.\n3. Target Status: No telemetry indicates propulsion leaks or venting. \n4. Chaser Status: Emitting a faint, continuous broad-spectrum RF noise and weak ion signature.\n\n**Event Sequence:**\n- [T=T+24h] ANOMALOUS_ACCELERATION\n    * Acceleration_Vector: Towards Chaser\n    * Magnitude: 7.11e-08 m/s^2\n    * Physical_Contact: None Verified\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Given that gravity is negligible, what physical interaction mechanism allows a spacecraft to exert a force of ~0.14 mN over 24 meters in a vacuum without physical contact? (Hint: Consider the natural environment of GEO).\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The force causing the drift is likely due to electromagnetic radiation pressure from a source on Chaser-Y. This mechanism is consistent with the observed constant acceleration, as radiation pressure can provide a constant force if the radiation is directed or the source is stable. The exact power and area of the reflective surface are not specified, but the mechanism is plausible given the context. Other mechanisms, such as gravitational forces or electromagnetic fields, were considered but are less likely due to the negligible gravity and lack of specified charges or fields.\n\n\\boxed{\\text{electromagnetic radiation pressure}}",
+      "inference_time_seconds": 66.89
+    },
+    {
+      "question_id": "CAP_Q3_SignatureDetection_001",
+      "error": "API Failed"
+    }
+  ]
+}

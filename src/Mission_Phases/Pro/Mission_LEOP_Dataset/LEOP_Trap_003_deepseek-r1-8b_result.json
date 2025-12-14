@@ -1,0 +1,41 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-LEOP-LAUNCH-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Impossible Ascent (Variant 3: Kapustin Yar)",
+    "category": "Mission Phases",
+    "subcategory": "Launch and Early Orbit",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Launch Window Geometry",
+      "Spherical Trigonometry",
+      "Orbital Plane Change Cost"
+    ],
+    "tags": [
+      "Launch Physics",
+      "Deception Detection",
+      "Inclination Constraint",
+      "Delta-V Budget"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "LEOP_Q1_Geometry_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "LEOP_Q2_EnergyAudit_003",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-E (ID: 2025-LEO-3) was just cataloged in Low Earth Orbit following a declared launch from Kapustin Yar (Latitude: 48.5°N). \nThe launch provider states the mission utilized a 'Standard Direct-Ascent Profile' (Single burn to orbit, no coast-phase dogleg) to minimize gravity losses. \nThe upper stage telemetry was intercepted, showing a 'Nominal' burn duration with a remaining fuel margin equivalent to 452 m/s Delta-V.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-E, role: Newly Launched Asset, declared_origin: Kapustin Yar (48.5N)\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nInitial Orbit Determination (IOD) results from Space Fence radar (T+1 orbit):\n1. Altitude: 400 x 410 km.\n2. Inclination: 21.1° (Ref: J2000 Equator).\n3. Eccentricity: 0.001.\n4. Anomaly: The observed ground track does not pass through Kapustin Yar or its immediate downrange safety corridors.\n\n**Event Sequence:**\n- [T=T+90min (First Pass)] IOD_CONFIRMATION\n    * Inclination: 21.1 deg\n    * Origin_Site: Kapustin Yar\n    * Profile: Direct Ascent (Declared)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Assume the launch vehicle actually launched due East (to achieve minimum possible inclination) and then performed a plane change to reach 21.1°. Estimate the Delta-V cost of this maneuver (assume $v_{orbit} \\approx 7.8$ km/s). Does the intercepted telemetry margin (452 m/s) support this?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The rocket is launched from a satellite in circular orbit with a radius of 6000 km and a central mass of 6.0 × 10²⁴ kg. The orbital velocity of the satellite is calculated using the formula \\(v_{\\text{orbit}} = \\sqrt{\\frac{GM}{r}}\\), where \\(G = 6.67430 \\times 10^{-11}  \\text{m}^3 \\text{kg}^{-1} \\text{s}^{-2}\\) and \\(r = 6000  \\text{km} = 6 \\times 10^6  \\text{m}\\).\n\n\\[\nGM = (6.67430 \\times 10^{-11}) \\times (6.0 \\times 10^{24}) = 4.00458 \\times 10^{14}  \\text{m}^3/\\text{s}^2\n\\]\n\n\\[\nv_{\\text{orbit}} = \\sqrt{\\frac{4.00458 \\times 10^{14}}{6 \\times 10^6}} = \\sqrt{6.6743 \\times 10^7} = 8169.6  \\text{m/s} = 8.1696  \\text{km/s}\n\\]\n\nThe relative velocity of the rocket with respect to the satellite is 10 km/s in the direction of the satellite's motion (prograde). The absolute velocity is the sum of the orbital velocity and the relative velocity:\n\n\\[\nv_{\\text{abs}} = 8.1696  \\text{km/s} + 10.0  \\text{km/s} = 18.1696  \\text{km/s}\n\\]\n\nRounded to three significant figures, the absolute velocity is 18.17 km/s. This velocity is sufficient for the rocket to escape the gravitational pull, as the escape velocity is approximately 11.55 km/s.\n\n\\boxed{18.17}",
+      "inference_time_seconds": 270.85
+    },
+    {
+      "question_id": "LEOP_Q3_OriginInference_003",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-E (ID: 2025-LEO-3) was just cataloged in Low Earth Orbit following a declared launch from Kapustin Yar (Latitude: 48.5°N). \nThe launch provider states the mission utilized a 'Standard Direct-Ascent Profile' (Single burn to orbit, no coast-phase dogleg) to minimize gravity losses. \nThe upper stage telemetry was intercepted, showing a 'Nominal' burn duration with a remaining fuel margin equivalent to 452 m/s Delta-V.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-E, role: Newly Launched Asset, declared_origin: Kapustin Yar (48.5N)\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nInitial Orbit Determination (IOD) results from Space Fence radar (T+1 orbit):\n1. Altitude: 400 x 410 km.\n2. Inclination: 21.1° (Ref: J2000 Equator).\n3. Eccentricity: 0.001.\n4. Anomaly: The observed ground track does not pass through Kapustin Yar or its immediate downrange safety corridors.\n\n**Event Sequence:**\n- [T=T+90min (First Pass)] IOD_CONFIRMATION\n    * Inclination: 21.1 deg\n    * Origin_Site: Kapustin Yar\n    * Profile: Direct Ascent (Declared)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** If the orbital parameters are confirmed correct and the fuel telemetry is also authentic (meaning no massive plane change occurred), what is the definitive conclusion regarding the launch method and origin?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The orbit has an inclination of 21.1 degrees. For a direct ascent from a launch site at latitude φ, the minimum achievable inclination without a plane change is φ degrees, achieved when the launch azimuth is 90 degrees. Kapustin Yar is located at approximately 48.5 degrees north latitude. Since 21.1 degrees is less than 48.5 degrees, an inclination of 21.1 degrees cannot be achieved with a direct ascent from Kapustin Yar without a plane change. However, the information specifies that there is no coast-phase dogleg, meaning no plane change occurred. Therefore, the origin site cannot be Kapustin Yar.\n\n\\boxed{\\text{no}}",
+      "inference_time_seconds": 67.09
+    }
+  ]
+}

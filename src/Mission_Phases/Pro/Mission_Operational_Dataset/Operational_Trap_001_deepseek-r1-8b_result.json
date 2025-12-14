@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-OPS-STATIONKEEPING-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Kite Anomaly (Variant 1: High AMR)",
+    "category": "Mission Phases",
+    "subcategory": "Operational",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Solar Radiation Pressure (SRP) Modeling",
+      "Area-to-Mass Ratio (AMR) Estimation",
+      "Perturbation Force Audit"
+    ],
+    "tags": [
+      "GEO Operations",
+      "Non-Gravitational Perturbations",
+      "SIGINT Signature",
+      "Station Keeping Analysis"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "OPS_Q1_SRPAudit_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "OPS_Q2_StructuralInference_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "OPS_Q3_StrategicClassification_001",
+      "error": "API Failed"
+    }
+  ]
+}

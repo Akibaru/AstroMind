@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "STR-DEP-SEPARATION-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Recoil Anomaly (Variant 3: Dual Release)",
+    "category": "Structural Deployments",
+    "subcategory": "Satellite Separation",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Multi-Body Momentum Conservation",
+      "Residual Vector Analysis",
+      "Stealth Deployment Detection"
+    ],
+    "tags": [
+      "Separation Dynamics",
+      "Momentum Audit",
+      "Stealth Deployment",
+      "Collision Avoidance"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "SEP_Q1_Audit_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SEP_Q2_Hypothesis_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SEP_Q3_ObjectProfile_003",
+      "error": "API Failed"
+    }
+  ]
+}

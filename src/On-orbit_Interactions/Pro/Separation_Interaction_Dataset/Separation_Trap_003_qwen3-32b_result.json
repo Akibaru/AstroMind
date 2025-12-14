@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-SEP-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Boomerang Deployment (Variant 3: Radial Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Separation / Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "HCW Secular Drift Analysis",
+      "Deployment Vector Verification",
+      "Re-contact Risk Assessment"
+    ],
+    "tags": [
+      "LEO",
+      "Deployment",
+      "Collision Risk",
+      "GNC Failure"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "SEP_Q1_Physics_003",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nParent-Sat (Mother) is deploying a sensor node (Child) at 652 km altitude. The mission plan calls for a 'Safe Retrograde Drift' separation to establish a trailing formation 50 km behind. The spring ejection mechanism fires at T=0.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Parent-Sat, role: Deployer, orbit: 652 km Circular\n- actor_id: Child-Node, role: Payload, status: Just Ejected\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry indicates the ejection mechanism imparted a Delta-V magnitude of 0.383 m/s. However, attitude control logs suggest a misalignment of 90 degrees during firing. The reconstructed separation vector in LVLH frame is: \nVx (Radial) = 0.3833 m/s\nVy (Along-Track) = 0.0001 m/s\nVz (Cross-Track) = 0.0000 m/s.\n\n**Event Sequence:**\n- [T=T=00:00] SEPARATION_EVENT\n    * Delta_V_Magnitude: 0.383 m/s\n    * Vector_LVLH: [0.383, 0.000, 0.000] m/s\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Based on the observed separation vector [0.383, 0.000, 0.000] m/s, calculate the relative position of the Child satellite after exactly one orbital period. Does this match the 'Safe Drift' mission plan?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:32b",
+      "model_response": "### Analysis of the Problem\n\nThe spacecraft is initially in a circular orbit with a radius $ a = 7023 \\, \\text{km} $ and orbital angular velocity $ \\omega $. A payload is ejected with a radial velocity $ \\Delta V_x = 0.383 \\, \\text{m/s} $. The mission objective is to place the payload in a trailing formation 50 km behind the spacecraft. However, the ejection is in the **radial direction**, not the **along-track direction**, which is necessary to achieve a trailing formation.\n\nTo evaluate the outcome, we use the **Clohessy-Wiltshire equations**, which describe the relative motion of a spacecraft in a circular orbit under small perturbations. These equations are valid for small relative velocities and distances compared to the orbital radius.\n\n---\n\n### Clohessy-Wiltshire Solution for Radial Ejection\n\nThe Clohessy-Wiltshire equation for the radial position $ x(t) $ of the payload after time $ t $, with initial conditions $ x(0) = 0 $, $ \\dot{x}(0) = \\Delta V_x $, and $ y(0) = \\dot{y}(0) = 0 $, is:\n\n$$\nx(t) = \\frac{\\Delta V_x}{\\omega^2} \\left( 3 \\cos(\\omega t) - 1 \\right) + \\frac{\\Delta V_x}{\\omega} \\sin(\\omega t)\n$$\n\nAfter one orbital period $ T = \\frac{2\\pi}{\\omega} $, we have:\n\n$$\nx(T) = \\frac{\\Delta V_x}{\\omega^2} \\left( 3 \\cos(2\\pi) - 1 \\right) + \\frac{\\Delta V_x}{\\omega} \\sin(2\\pi)\n$$\n\n$$\nx(T) = \\frac{\\Delta V_x}{\\omega^2} (3 - 1) = \\frac{2 \\Delta V_x}{\\omega^2}\n$$\n\n---\n\n### Numerical Calculation\n\nGiven:\n- $ \\Delta V_x = 0.383 \\, \\text{m/s} $\n- $ \\omega = \\sqrt{\\frac{\\mu}{a^3}} $, where $ \\mu = 3.986 \\times 10^{14} \\, \\text{m}^3/\\text{s}^2 $, $ a = 7023 \\times 10^3 \\, \\text{m} $\n\nCompute $ \\omega $:\n\n$$\n\\omega = \\sqrt{\\frac{3.986 \\times 10^{14}}{(7023 \\times 10^3)^3}} \\approx 0.001073 \\, \\text{rad/s}\n$$\n\nNow compute $ x(T) $:\n\n$$\nx(T) = \\frac{2 \\times 0.383}{(0.001073)^2} \\approx \\frac{0.766}{1.151 \\times 10^{-6}} \\approx 665,500 \\, \\text{m} = 665.5 \\, \\text{km}\n$$\n\n---\n\n### Conclusion\n\nAfter one orbital period, the payload is approximately **665.5 km in the radial direction** from the spacecraft. This is **far from the desired 50 km trailing formation**, which requires a velocity change in the **along-track direction**, not the radial direction.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{665.5 \\, \\text{km}}\n$$\n\nThis result does **not match** the mission plan of a 50 km trailing formation.",
+      "inference_time_seconds": 156.19
+    },
+    {
+      "question_id": "SEP_Q2_Risk_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SEP_Q3_Countermeasure_003",
+      "error": "API Failed"
+    }
+  ]
+}

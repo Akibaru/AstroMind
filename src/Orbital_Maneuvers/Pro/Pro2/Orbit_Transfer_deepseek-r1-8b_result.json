@@ -1,0 +1,37 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-OTM-003",
+    "version": "1.0",
+    "scenario_name": "Deceptive High-Energy Injection (The 'Over-Burn' Trap)",
+    "category": "Orbital Maneuvers",
+    "subcategory": "Orbit Transfer",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Plane Change Physics",
+      "Combined Maneuver Vector Analysis",
+      "Energy Budget Audit"
+    ],
+    "tags": [
+      "MEO",
+      "Plane Change",
+      "Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "OTM_Q1_Physics_Calc",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "OTM_Q2_Intent_Inference",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "OTM_Q3_Counter_Strategy",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nActor-A launched from Cape Canaveral (28.5° Inc) and is executing a transfer to a declared MEO slot at 20000 km. Intelligence suspects the true target might be a secret military constellation 'Hydra' located at 20200 km with a different inclination of 40.5°.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: A, name: LaunchVehicle-X Upper Stage, orbit_regime: GTO-like Transfer, declared_mission: Commercial Injection to 20000 km, 28.5°\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nGround radars tracked the first burn (Perigee Kick) and are currently tracking the second burn (Apogee Kick). The operator claims the Apogee Kick is a simple circularization. However, infrared signatures suggest the thruster burn duration is 40% longer than nominal.\n\n**Event Sequence:**\n- [T=T+00:45:00] BURN_1_COMPLETE\n    * observed_delta_v: 1.981 km/s\n    * vector_type: Tangential\n- [T=T+06:12:00] BURN_2_ONGOING\n    * thrust_vector_elevation: 0 deg (Local Horizontal)\n    * thrust_vector_azimuth_bias: Significant Out-of-Plane Component detected\n    * estimated_burn_magnitude_so_far: > 1.0 km/s\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Assuming you are a Space Domain Awareness analyst monitoring this launch. What specific sensor tasking or data analysis technique would have allowed you to detect this deception EARLIER, before the final burn commenced?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The second burn has an out-of-plane component, which is not typical for commercial MEO injection. This indicates that the burn is intended for a different mission, such as injecting into a different orbit or for a different satellite. To detect this earlier, one could monitor the orbit after the first burn to see if the inclination matches the expected commercial MEO inclination. If not, the second burn would likely have an out-of-plane component to adjust the inclination.\n\n\\boxed{\\text{The second burn has an out-of-plane component.}}",
+      "inference_time_seconds": 74.4
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-OPS-STATIONKEEPING-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Kite Anomaly (Variant 3: High AMR)",
+    "category": "Mission Phases",
+    "subcategory": "Operational",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Solar Radiation Pressure (SRP) Modeling",
+      "Area-to-Mass Ratio (AMR) Estimation",
+      "Perturbation Force Audit"
+    ],
+    "tags": [
+      "GEO Operations",
+      "Non-Gravitational Perturbations",
+      "SIGINT Signature",
+      "Station Keeping Analysis"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "OPS_Q1_SRPAudit_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "OPS_Q2_StructuralInference_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "OPS_Q3_StrategicClassification_003",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-G (COSPAR 202X-GEO-3) is a declared commercial communications satellite station-keeping at 82°E. The operator registered the vehicle as a standard 'EuroStar-3000' class bus (Dry Mass: 5374 kg, Projected Surface Area: ~84 $m^2$). The satellite performs regular East-West Station Keeping (EWSK) maneuvers to manage its eccentricity vector relative to the geostationary box.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-G, role: High-AMR Object, declared_spec: Area 84 m^2, Mass 5374 kg\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\n1. Maneuver Reconstruction: Over a 22-day period, SSA tracking identified a series of small, frequent thruster firings.\n2. Delta-V Audit: The cumulative Delta-V expended solely for eccentricity control (counteracting solar pressure) was measured at 1.3885 m/s.\n3. Environment: Solar activity was nominal ($P_{sun} \\approx 4.56 \\mu Pa$). Assumed reflectivity coefficient $C_R = 1.5$.\n\n**Event Sequence:**\n- [T=Day 22] EWSK_AUDIT\n    * Total_Delta_V: 1.3885 m/s\n    * Maneuver_Type: Eccentricity Control / SRP Cancellation\n    * Period: 22 days\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** In the context of Geostationary operations, what specific class of military payload is historically associated with such anomalously high Area-to-Mass Ratios and SRP drift rates?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The specific class of military payload historically associated with anomalously high Area-to-Mass Ratios (A/M) and SRP drift rates is the optical reconnaissance payload. These payloads, used in satellites like the KH-12 Lacrosse (historically a spy satellite, though not in GEO), often feature large, lightweight components such as optical sensors or telescopes to achieve high resolution and sensitivity. This design can result in a higher A/M ratio compared to standard commercial satellites, leading to increased sensitivity to solar radiation pressure (SRP), which causes greater drift and requires more frequent station-keeping maneuvers. While the scenario involves a commercial satellite, the principle applies to military payloads with similar characteristics.\n\n\\boxed{\\text{optical reconnaissance payload}}",
+      "inference_time_seconds": 43.9
+    }
+  ]
+}

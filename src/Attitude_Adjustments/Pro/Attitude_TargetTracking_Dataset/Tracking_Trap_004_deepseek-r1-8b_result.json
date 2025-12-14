@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-ATT-TRACK-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The 'Phantom Torque' Tracking (Variant 4: Over-Actuated)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Target Tracking",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Euler's Rotation Equations",
+      "Actuator Saturation Analysis",
+      "Bang-Bang Control Theory"
+    ],
+    "tags": [
+      "Non-cooperative",
+      "Agile Maneuvering",
+      "Technical Deception",
+      "CMG vs RWA"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "TRACK_Q1_Dynamics_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "TRACK_Q2_SystemID_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "TRACK_Q3_Signature_004",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-B (COSPAR ID 202X-XXX) is a declared remote sensing satellite operated by a commercial entity. Official filings state it utilizes standard 'Type-RWA-50' Reaction Wheels for attitude control (Datasheet Limit: Max Torque = 0.24 N·m). \nDuring a recent pass over the Pacific, ground radar observed Target-B executing a rapid 'Slew-and-Stare' maneuver to track a transient hypersonic thermal signature.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-B, role: Non-cooperative Agile Sat, declared_specs: Max Torque 0.24 Nm\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry and Radar Cross Section (RCS) analysis reconstructed the attitude profile:\n1. Maneuver Type: Rapid Reorientation (Slew) to acquire target.\n2. Slew Magnitude: 56 degrees.\n3. Maneuver Duration: 51.8 seconds (from rest to rest).\n4. Stability: No overshoot or settling time observed (Perfect Bang-Bang profile).\n\nIntelligence on Mass Properties (High Confidence):\nInertia Tensor: Ixx=280.3, Iyy=469.7, Izz=350.0 kg·m².\n\n**Event Sequence:**\n- [T=T+00 to T+51.8] FAST_SLEW_DETECTION\n    * Delta_Angle: 56 deg\n    * Duration: 51.8 s\n    * Profile: Trapezoidal/Bang-Bang\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** To hypothesize that the satellite is using Control Moment Gyros (CMGs) instead of Reaction Wheels to achieve this torque, what specific distinctive feature should we search for in the high-frequency vibration (micro-tremor) power spectral density (PSD) data?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The distinctive feature of the micro-tremor when using a Control Moment Gyroscope (CMG) is the presence of high-frequency components in the vibration spectrum. This is due to the spinning of the CMG's momentum wheels, which can introduce specific high-frequency noise into the micro-tremor. In contrast, Reaction Wheels typically produce lower-frequency vibrations from motor operation and gearing.\n\n\\boxed{\\text{high-frequency components}}",
+      "inference_time_seconds": 48.85
+    }
+  ]
+}

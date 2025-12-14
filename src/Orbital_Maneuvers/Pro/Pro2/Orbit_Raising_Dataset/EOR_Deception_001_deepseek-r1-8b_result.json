@@ -1,0 +1,37 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-EOR-DECEPT-001",
+    "version": "1.0",
+    "scenario_name": "The Impossible Thrust (Variant 1: 200mN)",
+    "category": "Orbital Maneuvers",
+    "subcategory": "Orbit Raising",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Low-Thrust Dynamics",
+      "Energy Budget Audit",
+      "Multi-modal Sensor Fusion"
+    ],
+    "tags": [
+      "GTO-GEO",
+      "Electric Propulsion",
+      "Hybrid Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "EOR_Q1_Physics_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EOR_Q2_Intent_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nSatellite-A (Mass 2000.0 kg) is performing an Electric Orbit Raising (EOR) maneuver from GTO to GEO. The operator declares the use of a Hall Effect Thruster with 200 mN thrust and 1500 s Isp. Continuous thrusting is scheduled for the next 10 days.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: A, name: Sat-A, propulsion_declared: 200 mN Hall Thruster\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTracking data over the 10-day period indicates a total semi-major axis increase corresponding to an effective Delta-V of 100.70 m/s. The operator claims the thruster is performing nominally, but thermal sensors detected a brief, intense heat spike on Day 5, coincident with a gap in telemetry coverage.\n\n**Event Sequence:**\n- [T=Day 0-10] CONTINUOUS_THRUST\n- [T=Day 5] THERMAL_ANOMALY\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Given the 'Heat Spike' anomaly and the Delta-V discrepancy, what is the most likely operational strategy being employed? Why hide a chemical burn inside an electric orbit raising phase?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The discrepancy between the expected Delta-v from the Hall thruster alone and the observed total Delta-v is due to the use of chemical propulsion during part of the Electric Orbit Raise (EOR) burn. The Hall thruster provided approximately 86.56 m/s, but the observed total Delta-v was 100.70 m/s, indicating an additional 14.14 m/s was achieved. This additional Delta-v is consistent with a chemical propulsion event, as chemical rockets can provide higher thrust but have lower specific impulse compared to Hall thrusters. The heat spike detected on Day 5 is indicative of a chemical propulsion burn, which aligns with this explanation.",
+      "inference_time_seconds": 60.85
+    },
+    {
+      "question_id": "EOR_Q3_Countermeasure_001",
+      "error": "API Failed"
+    }
+  ]
+}

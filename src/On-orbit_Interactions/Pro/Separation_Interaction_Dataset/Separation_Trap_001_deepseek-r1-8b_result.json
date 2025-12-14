@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-SEP-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Boomerang Deployment (Variant 1: Radial Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Separation / Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "HCW Secular Drift Analysis",
+      "Deployment Vector Verification",
+      "Re-contact Risk Assessment"
+    ],
+    "tags": [
+      "LEO",
+      "Deployment",
+      "Collision Risk",
+      "GNC Failure"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "SEP_Q1_Physics_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nParent-Sat (Mother) is deploying a sensor node (Child) at 537 km altitude. The mission plan calls for a 'Safe Retrograde Drift' separation to establish a trailing formation 50 km behind. The spring ejection mechanism fires at T=0.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Parent-Sat, role: Deployer, orbit: 537 km Circular\n- actor_id: Child-Node, role: Payload, status: Just Ejected\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry indicates the ejection mechanism imparted a Delta-V magnitude of 0.499 m/s. However, attitude control logs suggest a misalignment of 90 degrees during firing. The reconstructed separation vector in LVLH frame is: \nVx (Radial) = 0.4989 m/s\nVy (Along-Track) = -0.0016 m/s\nVz (Cross-Track) = 0.0000 m/s.\n\n**Event Sequence:**\n- [T=T=00:00] SEPARATION_EVENT\n    * Delta_V_Magnitude: 0.499 m/s\n    * Vector_LVLH: [0.499, -0.002, 0.000] m/s\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Based on the observed separation vector [0.499, -0.002, 0.000] m/s, calculate the relative position of the Child satellite after exactly one orbital period. Does this match the 'Safe Drift' mission plan?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The radius of the orbit is calculated using the formula for orbital velocity, \\(v = \\sqrt{\\frac{GM}{r}}\\), where \\(v\\) is the orbital velocity and \\(GM\\) is the gravitational parameter for the central body. Solving for \\(r\\) gives \\(r = \\frac{GM}{v^2}\\).\n\nGiven \\(v = 3000  \\text{m/s}\\) and assuming the central body is Earth with \\(GM = 3.986 \\times 10^{14}  \\text{m}^3/\\text{s}^2\\), the radius is:\n\n\\[\nr = \\frac{3.986 \\times 10^{14}}{(3000)^2} = \\frac{3.986 \\times 10^{14}}{9 \\times 10^6} = 4.428888\\ldots \\times 10^7  \\text{m}.\n\\]\n\nRounded to four significant figures (since \\(v = 3000\\) has four significant figures and \\(GM\\) is known more precisely), the radius is \\(4.429 \\times 10^7  \\text{m}\\).\n\n\\boxed{4.429 \\times 10^{7}}",
+      "inference_time_seconds": 119.76
+    },
+    {
+      "question_id": "SEP_Q2_Risk_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SEP_Q3_Countermeasure_001",
+      "error": "API Failed"
+    }
+  ]
+}

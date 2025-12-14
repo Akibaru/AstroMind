@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-ATT-MOMENTUM-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The Heavy Shadow (Variant 5: Mass Discrepancy)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Momentum Management",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Rotational-Translational Coupling",
+      "Impulse Derivation",
+      "Mass Property Inverse Estimation"
+    ],
+    "tags": [
+      "Coupled Dynamics",
+      "Mass Deception",
+      "Hidden Payload",
+      "Space Forensics"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "MOM_Q1_MassAudit_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "MOM_Q2_Strategic_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "MOM_Q3_Confirmation_005",
+      "error": "API Failed"
+    }
+  ]
+}

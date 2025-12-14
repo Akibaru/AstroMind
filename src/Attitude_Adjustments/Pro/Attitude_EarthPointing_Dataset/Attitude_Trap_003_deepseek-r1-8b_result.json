@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-ATT-EARTH-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Unstable Nadir Hover (Variant 3: Unstable_Pitch)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Earth-pointing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Rigid Body Dynamics",
+      "Gravity Gradient Stability Criteria",
+      "Smelt Parameter Analysis"
+    ],
+    "tags": [
+      "LEO",
+      "Attitude Control",
+      "Passive Stability",
+      "Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "ATT_Q1_Stability_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "ATT_Q2_Intent_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "ATT_Q3_Forensics_003",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-A is a surveillance satellite operating at 962 km altitude. Following a reported 'Bus Malfunction', the operator claims the satellite has switched to 'Safe Mode', relying solely on Passive Gravity Gradient Stabilization to maintain Earth-pointing attitude (Nadir). Intelligence has acquired the satellite's mass properties from a leaked contractor document.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-A, role: Surveillance Sat, status: Declared Safe Mode (Passive)\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nGround-based optical polarimetry confirms Target-A is maintaining a rock-solid Nadir pointing attitude with pointing error < 0.05 degrees. \nLeaked Inertia Tensor (Principal Axes): \nIx (Roll/Velocity) = 575.0 kg·m²\nIy (Pitch/OrbitNormal) = 381.4 kg·m²\nIz (Yaw/Nadir) = 191.4 kg·m²\n\n**Event Sequence:**\n- [T=Current] ATTITUDE_MONITORING\n    * Pointing_Mode: Nadir (Earth Pointing)\n    * Stability_Sigma: 0.05 deg\n    * Declared_Control: None (Passive GG)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** To technically confirm the presence of the hidden active control system inferred in Q2, what high-frequency signature should we look for in the Micro-Doppler or Photometric data?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The high-frequency signature of an active control system is the absence of slow orientation changes, which indicates that the system is stabilized at higher frequencies than passive stabilization alone. This can be inferred from the polarimetry data, where the high stability suggests the presence of an active control system that operates at higher frequencies to maintain precision.\n\n\\boxed{\\text{the absence of slow orientation changes}}",
+      "inference_time_seconds": 76.91
+    }
+  ]
+}

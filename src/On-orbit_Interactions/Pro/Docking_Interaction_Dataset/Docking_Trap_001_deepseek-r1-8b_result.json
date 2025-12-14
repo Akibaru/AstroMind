@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-DOCK-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Weaponized Passive Abort (Variant 1: R-Bar Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Docking",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Coriolis Effect in HCW",
+      "Passive Safety Corridor Analysis",
+      "Trajectory Propagation"
+    ],
+    "tags": [
+      "LEO",
+      "Docking",
+      "Kinetic Threat",
+      "Abnormal Behavior"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "DOCK_Q1_Physics_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "DOCK_Q2_Intent_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "DOCK_Q3_Countermeasure_001",
+      "error": "API Failed"
+    }
+  ]
+}

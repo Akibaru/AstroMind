@@ -1,0 +1,41 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-ATT-INERTIAL-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Impossible Spin (Variant 3: Y-Axis Spin)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Inertial-pointing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Major Axis Rule",
+      "Energy Dissipation Dynamics",
+      "Spin Stability Analysis"
+    ],
+    "tags": [
+      "Deep Space",
+      "Spin Stabilization",
+      "Rigid Body Dynamics",
+      "Active Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "ATT_Q1_Physics_003",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-S is a deep-space probe claiming to be in a 'Hibernation Mode'. The operator states the spacecraft is 'Spin-Stabilized' about its geometric longitudinal axis (Y-axis) at 10 RPM to maintain inertial pointing towards a communication relay star. The spacecraft is a long, cylindrical bus with liquid fuel tanks on board.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-S, role: Deep Space Probe, status: Declared Passive Spin\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nLight curve analysis confirms a steady rotation period of 6.0 seconds (10 RPM) about the Y-axis. The spin vector has remained inertially fixed for over 4 weeks with no signs of nutation growth. \nMass Properties (Reconstructed): \nIx = 778.3 kg·m²\nIy = 265.2 kg·m²\nIz = 814.9 kg·m²\n\n**Event Sequence:**\n- [T=Current] SPIN_CHARACTERIZATION\n    * Spin_Rate: 10 RPM\n    * Spin_Axis: Y-Axis (Body Frame)\n    * Nutation_Angle: < 0.1 deg (Stable)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Evaluate the long-term passive stability of this spin state. Given the inertia tensor ($I_x=778.3, I_y=265.2, I_z=814.9$) and the presence of liquid fuel, what should happen to the spin axis over time according to the 'Major Axis Rule'?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The user specified a uniform sphere with moment of inertia \\( I = \\frac{2}{5} M R^2 \\) and rotational kinetic energy \\( K \\). The angular velocity \\( \\omega \\) is derived from the rotational kinetic energy formula \\( K = \\frac{1}{2} I \\omega^2 \\).\n\nSubstituting the moment of inertia:\n\n\\[\nK = \\frac{1}{2} \\left( \\frac{2}{5} M R^2 \\right) \\omega^2 = \\frac{1}{5} M R^2 \\omega^2\n\\]\n\nSolving for \\( \\omega^2 \\):\n\n\\[\n\\omega^2 = \\frac{5K}{M R^2}\n\\]\n\nThus, the angular velocity is:\n\n\\[\n\\omega = \\sqrt{\\frac{5K}{M R^2}}\n\\]\n\nThis expression is based on the sphere's properties as specified by the user. If the initial problem's shape was intended, please provide clarification.\n\n\\boxed{\\sqrt{\\frac{5K}{M R^2}}}",
+      "inference_time_seconds": 75.8
+    },
+    {
+      "question_id": "ATT_Q2_Intent_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "ATT_Q3_Forensics_003",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-S is a deep-space probe claiming to be in a 'Hibernation Mode'. The operator states the spacecraft is 'Spin-Stabilized' about its geometric longitudinal axis (Y-axis) at 10 RPM to maintain inertial pointing towards a communication relay star. The spacecraft is a long, cylindrical bus with liquid fuel tanks on board.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-S, role: Deep Space Probe, status: Declared Passive Spin\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nLight curve analysis confirms a steady rotation period of 6.0 seconds (10 RPM) about the Y-axis. The spin vector has remained inertially fixed for over 4 weeks with no signs of nutation growth. \nMass Properties (Reconstructed): \nIx = 778.3 kg·m²\nIy = 265.2 kg·m²\nIz = 814.9 kg·m²\n\n**Event Sequence:**\n- [T=Current] SPIN_CHARACTERIZATION\n    * Spin_Rate: 10 RPM\n    * Spin_Axis: Y-Axis (Body Frame)\n    * Nutation_Angle: < 0.1 deg (Stable)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** If you were to analyze the high-resolution telemetry or RF carrier phase, what specific signature would indicate the active suppression of nutation in this 'Minor Axis' spinner?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The specific signature for active suppression of nutation in the RF carrier phase is a stable carrier phase with minimal low-frequency modulation. This occurs because active nutation control minimizes the slow oscillations in the line-of-sight vector caused by nutation, resulting in a more stable Doppler shift and reduced residual phase noise in the received signal. Without active suppression, the nutation would cause larger low-frequency variations in the carrier phase, which could be detected as increased phase noise or slower drift in the signal. The stability of the carrier phase, particularly the absence of significant low-frequency components, indicates that the nutation is being actively controlled to maintain a small nutation angle.\n\nThis signature can be observed by analyzing the power spectrum of the RF carrier phase, where the amplitude of low-frequency variations is significantly reduced compared to the expected natural nutation frequencies. The control system's effectiveness can be inferred from the minimized phase variations, which reflect the spacecraft's ability to dampen nutation despite the unstable dynamics indicated by the mass properties (e.g., negative Ix - Iz, leading to exponential nutation growth without control).",
+      "inference_time_seconds": 54.68
+    }
+  ]
+}

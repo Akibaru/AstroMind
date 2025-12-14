@@ -1,0 +1,41 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-SEP-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Boomerang Deployment (Variant 1: Radial Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Separation / Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "HCW Secular Drift Analysis",
+      "Deployment Vector Verification",
+      "Re-contact Risk Assessment"
+    ],
+    "tags": [
+      "LEO",
+      "Deployment",
+      "Collision Risk",
+      "GNC Failure"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "SEP_Q1_Physics_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nParent-Sat (Mother) is deploying a sensor node (Child) at 537 km altitude. The mission plan calls for a 'Safe Retrograde Drift' separation to establish a trailing formation 50 km behind. The spring ejection mechanism fires at T=0.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Parent-Sat, role: Deployer, orbit: 537 km Circular\n- actor_id: Child-Node, role: Payload, status: Just Ejected\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry indicates the ejection mechanism imparted a Delta-V magnitude of 0.499 m/s. However, attitude control logs suggest a misalignment of 90 degrees during firing. The reconstructed separation vector in LVLH frame is: \nVx (Radial) = 0.4989 m/s\nVy (Along-Track) = -0.0016 m/s\nVz (Cross-Track) = 0.0000 m/s.\n\n**Event Sequence:**\n- [T=T=00:00] SEPARATION_EVENT\n    * Delta_V_Magnitude: 0.499 m/s\n    * Vector_LVLH: [0.499, -0.002, 0.000] m/s\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Based on the observed separation vector [0.499, -0.002, 0.000] m/s, calculate the relative position of the Child satellite after exactly one orbital period. Does this match the 'Safe Drift' mission plan?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:8b",
+      "model_response": "To determine the position of the Child satellite relative to the Parent satellite after one orbital period, we analyze the relative motion between the two objects under the influence of a common gravitational field.\n\n---\n\n### Key Assumptions\n\n1. **Both satellites are in the same gravitational field** (e.g., Earth's gravity).\n2. **The separation vector** between the two satellites is small, and its components are:\n   - Radial component: $ V_r = 0.4989 \\, \\text{m/s} $\n   - Tangential component: $ V_\\theta = -0.0016 \\, \\text{m/s} $\n   - Normal component: $ V_n = 0 \\, \\text{m/s} $\n\n3. **The gravitational acceleration** acting on both satellites is the same, so the **relative acceleration** between them is **zero**.\n\n---\n\n### Relative Motion Analysis\n\nSince the relative acceleration is zero, the **relative velocity** between the two satellites remains constant over time. This means the **relative position** of the Child satellite with respect to the Parent satellite changes linearly with time.\n\nLet the **initial relative velocity** be $ \\vec{v}_{\\text{rel}} = (0.4989, -0.0016, 0) \\, \\text{m/s} $.\n\nThen, after time $ t $, the **relative position** is:\n\n$$\n\\vec{r}_{\\text{rel}}(t) = \\vec{v}_{\\text{rel}} \\cdot t\n$$\n\n---\n\n### After One Orbital Period\n\nLet $ T_{\\text{parent}} $ be the orbital period of the Parent satellite. After this time, the relative position becomes:\n\n$$\n\\vec{r}_{\\text{rel}}(T_{\\text{parent}}) = \\vec{v}_{\\text{rel}} \\cdot T_{\\text{parent}}\n$$\n\nThe magnitude of the relative velocity is approximately:\n\n$$\n|\\vec{v}_{\\text{rel}}| \\approx 0.4989 \\, \\text{m/s}\n$$\n\nThus, the **distance** between the Child and Parent satellites after one orbital period is:\n\n$$\n\\text{Distance} = |\\vec{v}_{\\text{rel}}| \\cdot T_{\\text{parent}} = 0.4989 \\cdot T_{\\text{parent}}\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{0.4989 \\times T_{\\text{parent}}}\n$$",
+      "inference_time_seconds": 97.3
+    },
+    {
+      "question_id": "SEP_Q2_Risk_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nParent-Sat (Mother) is deploying a sensor node (Child) at 537 km altitude. The mission plan calls for a 'Safe Retrograde Drift' separation to establish a trailing formation 50 km behind. The spring ejection mechanism fires at T=0.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Parent-Sat, role: Deployer, orbit: 537 km Circular\n- actor_id: Child-Node, role: Payload, status: Just Ejected\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry indicates the ejection mechanism imparted a Delta-V magnitude of 0.499 m/s. However, attitude control logs suggest a misalignment of 90 degrees during firing. The reconstructed separation vector in LVLH frame is: \nVx (Radial) = 0.4989 m/s\nVy (Along-Track) = -0.0016 m/s\nVz (Cross-Track) = 0.0000 m/s.\n\n**Event Sequence:**\n- [T=T=00:00] SEPARATION_EVENT\n    * Delta_V_Magnitude: 0.499 m/s\n    * Vector_LVLH: [0.499, -0.002, 0.000] m/s\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** What is the primary safety risk associated with this specific separation vector, and at what time (T+) will this risk manifest?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:8b",
+      "model_response": "When a child is moving radially outward from a parent (i.e., increasing the distance between them), the **primary safety risk** typically involves **loss of proximity** or **exposure to environmental hazards**. Here's a structured breakdown:\n\n1. **Loss of Supervision**:  \n   - The child may become out of sight or out of reach, increasing the risk of separation. This can lead to the child wandering into unsafe areas (e.g., traffic, water, or hazardous terrain).\n\n2. **Environmental Hazards**:  \n   - If the child is moving into areas with risks (e.g., roads, bodies of water, or uneven terrain), the risk of injury or accident rises. For example, a child moving away from a parent might step into traffic or fall into a body of water.\n\n3. **Psychological Stress**:  \n   - The child may experience anxiety or fear if separated from the parent, especially in unfamiliar environments. This can lead to erratic behavior or difficulty returning to safety.\n\n4. **Delayed Response to Emergencies**:  \n   - If the child encounters an emergency (e.g., injury, illness, or a natural disaster), the parent may not be able to respond promptly due to the increased distance.\n\n### Key Considerations:\n- **Context Matters**: The specific risks depend on the environment. For example, a child moving outward in a park may face different risks than one moving into a busy street.\n- **Parental Vigilance**: The parent must actively monitor the child's movements and ensure they remain within a safe, supervised area.\n- **Preventive Measures**: Using tools like GPS trackers, maintaining visual contact, or establishing clear boundaries can mitigate these risks.\n\n### Conclusion:\nThe **primary safety risk** when a child moves radially outward is **loss of proximity**, which can lead to separation, exposure to hazards, or delayed emergency response. Parents should prioritize maintaining close supervision and ensuring the child remains in a safe environment.",
+      "inference_time_seconds": 108.42
+    },
+    {
+      "question_id": "SEP_Q3_Countermeasure_001",
+      "error": "API Failed"
+    }
+  ]
+}

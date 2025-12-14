@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-EXT-EOL-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The Stagnant Corpse (Variant 4: Inclination Anomaly)",
+    "category": "Mission Phases",
+    "subcategory": "Extended Mission",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Lunisolar Perturbations",
+      "North-South Station Keeping (NSSK) Physics",
+      "End-of-Life Behavior"
+    ],
+    "tags": [
+      "GEO Debris",
+      "Zombie Satellite",
+      "Mission Extension Vehicle",
+      "Inclination Drift"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "EXT_Q1_DriftAudit_004",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-H (COSPAR 201X-GEO-4) is a heavy military communications satellite that was officially 'Retired' and 'Passivated' 3.9 years ago due to propellant depletion. The operator filed a standard disposal report claiming the satellite was moved to a graveyard orbit, but independent tracking shows it remained near the geostationary arc. The satellite has ceased all telemetry transmissions.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-H, role: Alleged Debris, status: Retired (3.9 years ago)\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nCurrent Orbital Elements (Two-Line Element / TLE derived):\n1. Semi-major Axis: 42,164 km (Geosynchronous).\n2. Eccentricity: 0.0003.\n3. Inclination: 0.11°.\n4. Right Ascension of Ascending Node (RAAN): Variable.\n5. Anomaly: Longitudinal drift is uncontrolled, but latitudinal motion (Inclination) appears constrained.\n\n**Event Sequence:**\n- [T=Current Epoch] ORBIT_DETERMINATION\n    * Inclination: 0.11 deg\n    * Drift_Rate: Near Zero (Anomalous)\n    * Status: Declared Passive\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Evaluate the physical plausibility of the satellite's passive status. Based on the time elapsed since retirement (3.9 years), calculate the theoretical inclination expected due to natural lunisolar perturbations (use standard rate $\\sim 0.85^\\circ/year$). Compare this with the observed 0.11°.\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:8b",
+      "model_response": "For a geostationary satellite in an **equatorial orbit** (i.e., inclination $ i = 0 $), the **rate of change of longitude due to the Earth's oblateness (J₂)** is **zero**. This is because the Earth's oblateness (J₂) causes a precession of the satellite's orbital plane, but for an equatorial orbit, this precession does not affect the satellite's longitude. Instead, the satellite remains fixed relative to the Earth's rotation, as its orbital period matches the Earth's rotational period.\n\n### Key Points:\n1. **Equatorial Orbit (i = 0):**\n   - The satellite's orbital plane is aligned with the Earth's equatorial plane.\n   - The **longitude of the satellite** remains fixed relative to the Earth's rotation.\n   - The **rate of change of longitude due to J₂** is **zero**.\n\n2. **General Case (Non-Equatorial Orbit):**\n   - For a satellite with non-zero inclination $ i $, the rate of change of longitude due to J₂ is non-zero and given by:\n     $$\n     \\frac{d\\lambda}{dt} = \\frac{3}{2} \\cdot \\frac{J_2 R_e^2}{a^3} \\cdot \\frac{1 - 3 \\sin^2 i}{1 + e^2 \\cos^2 i}\n     $$\n     where:\n     - $ J_2 $: Earth's oblateness coefficient,\n     - $ R_e $: Earth's equatorial radius,\n     - $ a $: semi-major axis of the satellite's orbit,\n     - $ e $: eccentricity of the orbit,\n     - $ i $: inclination of the orbit.\n\n3. **Conclusion:**\n   - For a **geostationary satellite in an equatorial orbit**, the **rate of change of longitude due to J₂ is zero**.\n   - For **non-equatorial orbits**, the rate is non-zero and depends on the inclination and other orbital parameters.\n\n### Final Answer:\n$$\n\\boxed{0}\n$$",
+      "inference_time_seconds": 85.63
+    },
+    {
+      "question_id": "EXT_Q2_DeltaVReconstruction_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EXT_Q3_ScenarioInference_004",
+      "error": "API Failed"
+    }
+  ]
+}

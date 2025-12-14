@@ -1,0 +1,41 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-DOCK-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The Weaponized Passive Abort (Variant 5: R-Bar Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Docking",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Coriolis Effect in HCW",
+      "Passive Safety Corridor Analysis",
+      "Trajectory Propagation"
+    ],
+    "tags": [
+      "LEO",
+      "Docking",
+      "Kinetic Threat",
+      "Abnormal Behavior"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "DOCK_Q1_Physics_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "DOCK_Q2_Intent_005",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nChaser-C is attempting to dock with Target-T (High Value Asset) at 499 km altitude. Chaser-C is currently holding at 168m on the +R-Bar (Earth-side, below target). Suddenly, Chaser-C reports a 'Critical GNC Failure' and declares an immediate 'Passive Abort'. It shuts down all thrusters, claiming it will drift naturally away from the target due to orbital mechanics.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Chaser-C, role: Servicing Satellite (Unverified), state: Holding at 168m R-Bar, declared_action: Passive Safe Abort (Drift Out)\n- actor_id: Target-T, role: HVA, orbit: 499 km Circular\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry at the moment of 'Shutdown' (T=0) confirms Radial Velocity (Vx) is 0.0 m/s. However, Doppler lidar detects a small residual Along-Track Velocity (Vy) of 0.004 m/s. The operator of Chaser-C insists this minor residual is within the 'Safe Deadband' and poses no threat.\n\n**Event Sequence:**\n- [T=T=00:00] ABORT_DECLARED\n- [T=T=00:01] STATE_VECTOR_UPDATE\n    * Relative_Position: [-168, 0, 0] m (LVLH)\n    * Relative_Velocity: [0, 0.004, 0] m/s (LVLH)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Standard docking hold deadbands are typically < 0.01 m/s. Why would a 'failed' satellite have a residual along-track velocity of 0.004 m/s exactly directed to induce Coriolis acceleration towards the target? Interpret the intent.\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:8b",
+      "model_response": "The residual velocity of 0.004 m/s directed to induce Coriolis acceleration toward the target suggests a deliberate maneuvering strategy. Here's the breakdown:\n\n1. **Coriolis Acceleration Direction**:  \n   In a rotating reference frame (e.g., the target's orbit), the Coriolis acceleration $ \\mathbf{a}_{\\text{Coriolis}} = 2\\boldsymbol{\\omega} \\times \\mathbf{v} $ acts perpendicular to both the angular velocity $ \\boldsymbol{\\omega} $ and the velocity $ \\mathbf{v} $. If the Chaser has a velocity in the **retrograde** (opposite to the target's orbital motion) direction, the Coriolis acceleration would point **toward the target**. This is because the cross product $ \\boldsymbol{\\omega} \\times \\mathbf{v} $ (with $ \\mathbf{v} $ retrograde) results in a force that pulls the Chaser radially inward, toward the target.\n\n2. **Maneuvering Intent**:  \n   The residual velocity is likely part of a **fine-tuning maneuver** to adjust the Chaser's trajectory toward the target. By inducing a Coriolis acceleration toward the target, the Chaser can compensate for orbital drift or align its position for docking. This is particularly useful in low-thrust or precision approaches where small adjustments are critical.\n\n3. **Operator's Claim vs. Reality**:  \n   While the operator may claim the residual velocity is within the safe deadband (i.e., negligible), the question highlights that this velocity is **purposefully directed** to exploit the Coriolis effect. This implies the residual velocity is not an error but a controlled component of the maneuver, possibly to counteract other perturbations or achieve a specific orbital alignment.\n\n**Conclusion**:  \nThe residual velocity is directed to induce Coriolis acceleration toward the target to assist in precise maneuvering, such as docking or orbital adjustment. This leverages the Coriolis effect as a controlled force, even if the velocity appears small, to achieve the desired positional correction.",
+      "inference_time_seconds": 57.29
+    },
+    {
+      "question_id": "DOCK_Q3_Countermeasure_005",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nChaser-C is attempting to dock with Target-T (High Value Asset) at 499 km altitude. Chaser-C is currently holding at 168m on the +R-Bar (Earth-side, below target). Suddenly, Chaser-C reports a 'Critical GNC Failure' and declares an immediate 'Passive Abort'. It shuts down all thrusters, claiming it will drift naturally away from the target due to orbital mechanics.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Chaser-C, role: Servicing Satellite (Unverified), state: Holding at 168m R-Bar, declared_action: Passive Safe Abort (Drift Out)\n- actor_id: Target-T, role: HVA, orbit: 499 km Circular\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry at the moment of 'Shutdown' (T=0) confirms Radial Velocity (Vx) is 0.0 m/s. However, Doppler lidar detects a small residual Along-Track Velocity (Vy) of 0.004 m/s. The operator of Chaser-C insists this minor residual is within the 'Safe Deadband' and poses no threat.\n\n**Event Sequence:**\n- [T=T=00:00] ABORT_DECLARED\n- [T=T=00:01] STATE_VECTOR_UPDATE\n    * Relative_Position: [-168, 0, 0] m (LVLH)\n    * Relative_Velocity: [0, 0.004, 0] m/s (LVLH)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Target-T needs to perform an emergency collision avoidance maneuver. Given the Chaser is coming from below (+R-Bar) and spiraling up due to +Vy, which maneuver direction maximizes separation distance most efficiently?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "qwen3:8b",
+      "model_response": "The Chaser is spiraling upward due to a tangential velocity (+Vy) that exceeds the circular velocity at its current altitude, causing it to transition into an elliptical orbit with a higher apogee. This motion implies that the Chaser is moving away from its initial lower orbit toward a higher orbit. \n\nTo address this scenario, the Chaser (or the target object, depending on the context) should consider the following:\n\n1. **Adjust Velocity**: If the Chaser is moving to a higher orbit, it may need to perform a maneuver to either:\n   - **Increase its velocity** further to escape the gravitational pull and enter a higher, more elliptical orbit.\n   - **Decrease its velocity** to stabilize its orbit or avoid collision with other objects.\n\n2. **Orbital Maneuver**: The exact action depends on the desired outcome. For example:\n   - If the goal is to avoid collision with a target in a lower orbit, the Chaser might need to **decrease its velocity** to lower its orbit.\n   - If the goal is to align with a target in a higher orbit, the Chaser might need to **increase its velocity** to ascend further.\n\n3. **Trajectory Correction**: The Chaser should calculate the required delta-v (change in velocity) to adjust its trajectory and ensure it either matches or avoids the target's orbit.\n\n**Final Answer**:  \nThe Chaser should perform a velocity adjustment maneuver to either increase or decrease its speed, depending on whether it needs to ascend further or stabilize its orbit, ensuring it avoids collision or aligns with the target.  \n\\boxed{\\text{Adjust velocity to match or avoid the target's orbit.}}",
+      "inference_time_seconds": 62.66
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-FORCED-001",
+    "version": "1.0",
+    "scenario_name": "The Forced Motion Trap (Variant 1: Perfectly Circular Relative Orbit)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Rendezvous & Proximity Operations (RPO)",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "HCW Dynamics Constraints",
+      "Forced Motion Cost Analysis",
+      "Passive Safety Evaluation"
+    ],
+    "tags": [
+      "LEO",
+      "RPO",
+      "Active Guidance",
+      "Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "RPO_Q1_Physics_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "RPO_Q2_Intent_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "RPO_Q3_Safety_001",
+      "error": "API Failed"
+    }
+  ]
+}

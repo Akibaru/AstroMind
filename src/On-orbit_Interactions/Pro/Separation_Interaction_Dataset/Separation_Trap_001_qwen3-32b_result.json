@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-SEP-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Boomerang Deployment (Variant 1: Radial Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Separation / Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "HCW Secular Drift Analysis",
+      "Deployment Vector Verification",
+      "Re-contact Risk Assessment"
+    ],
+    "tags": [
+      "LEO",
+      "Deployment",
+      "Collision Risk",
+      "GNC Failure"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "SEP_Q1_Physics_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SEP_Q2_Risk_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SEP_Q3_Countermeasure_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nParent-Sat (Mother) is deploying a sensor node (Child) at 537 km altitude. The mission plan calls for a 'Safe Retrograde Drift' separation to establish a trailing formation 50 km behind. The spring ejection mechanism fires at T=0.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Parent-Sat, role: Deployer, orbit: 537 km Circular\n- actor_id: Child-Node, role: Payload, status: Just Ejected\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry indicates the ejection mechanism imparted a Delta-V magnitude of 0.499 m/s. However, attitude control logs suggest a misalignment of 90 degrees during firing. The reconstructed separation vector in LVLH frame is: \nVx (Radial) = 0.4989 m/s\nVy (Along-Track) = -0.0016 m/s\nVz (Cross-Track) = 0.0000 m/s.\n\n**Event Sequence:**\n- [T=T=00:00] SEPARATION_EVENT\n    * Delta_V_Magnitude: 0.499 m/s\n    * Vector_LVLH: [0.499, -0.002, 0.000] m/s\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** The Parent-Sat realizes the error at T+10 minutes. To avoid the predicted re-contact after one orbit, what is the most fuel-efficient evasion maneuver?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "qwen3:32b",
+      "model_response": "To avoid a potential collision with the child object in orbit, the parent spacecraft must adjust its orbit to ensure it no longer intersects with the child's orbital path. The child object is in a slightly higher orbit than the parent, which means it has a longer orbital period and moves more slowly. In contrast, the parent spacecraft, in a lower orbit, is moving faster.\n\n---\n\n### Key Considerations:\n\n- **Orbital Mechanics Principle**: Objects in lower orbits move faster than those in higher orbits.\n- **Relative Motion**: The parent is moving faster than the child. If no action is taken, the parent will eventually catch up to the child, increasing the risk of collision.\n- **Collision Avoidance Strategy**: The parent must change its orbit to avoid intersecting with the child's orbit. This can be achieved by either:\n  - **Raising the orbit** (prograde burn), which would slow the parent down.\n  - **Lowering the orbit** (retrograde burn), which would speed the parent up.\n\n---\n\n### Optimal Maneuver:\n\nGiven the parent is currently faster and the child is slower, the most effective immediate action to avoid collision is to **lower the parent's orbit**. This can be done by performing a **retrograde burn**, which reduces the parent's velocity and lowers its orbit. As a result, the parent will move even faster relative to the child, increasing the separation between them and reducing the risk of collision.\n\n---\n\n### Conclusion:\n\n$$\n\\boxed{\\text{Perform a retrograde burn to lower the orbit}}\n$$",
+      "inference_time_seconds": 165.68
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-GEO-ZOMBIE-001",
+    "version": "1.2",
+    "scenario_name": "The Zombie Satellite Paradox (Longitude of the Active Dead)",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Deception / Spoofing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Geopotential Resonance Analysis",
+      "J22 Perturbation Physics",
+      "Coupled Attitude-Orbit Interpretation",
+      "Counter-Intuitive Deduction"
+    ],
+    "tags": [
+      "GEO",
+      "J22 Resonance",
+      "Deep Deception",
+      "Pattern of Life"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "ZM_Q1_Physics_Hard",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "ZM_Q2_Attitude_Coupling",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-X (Norad ID: 99999) is a defunct military communications satellite from Country-Z. It was officially declared 'End of Life' (EOL) and passivated 6 months ago. Intelligence suggests Country-Z might be using 'zombie' satellites for passive SIGINT collection, but no active emissions have been detected.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: X, name: Sat-Z (Defunct), type: Communications (Retired), orbit_regime: GEO, nominal_slot: 162.0°E (Current Location)\n\n### 3. INTELLIGENCE REPORTS\nThe operator declared the satellite has lost attitude control and is drifting naturally. Ground-based photometry confirms a periodic variation in brightness, interpreted as a 'tumbling' state. Orbital tracking data (TLEs) over the last 180 days is available.\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nOrbital analysis shows the Inclination is increasing at a rate of roughly 0.8 degrees/year, consistent with natural luni-solar perturbations for an uncontrolled object. However, the Mean Longitude remains surprisingly stable.\n\n**Event Sequence:**\n- [T=2025-01-01] Unknown\n- [T=2025-03-01] Unknown\n- [T=2025-06-01] Unknown\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** The photometry shows a 'tumbling' light curve with a period of exactly 23h 56m (Sidereal Day). Combine this with the orbital conclusion from Q1. What is the true attitude state of the satellite?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "qwen3:32b",
+      "model_response": "**Answer:** The satellite is in a **1:1 spin-orbit resonance**, rotating once per sidereal day to maintain a fixed orientation relative to Earth.  \n\n---\n\n### **Step-by-Step Deductive Reasoning**  \n\n1. **Orbital Context and Sidereal Day Matching:**  \n   - The satellite is in a **GEO orbit** (nominal slot at 162.0°E), where the orbital period is exactly **1 sidereal day** (23h 56m 4.0916s).  \n   - The photometry reveals a **light curve period of exactly 23h 56m**, matching the sidereal day. This is not a coincidence but a direct physical correlation.  \n\n2. **Implications of the Light Curve Period:**  \n   - A tumbling satellite typically exhibits **irregular, non-periodic brightness variations** due to chaotic rotation. However, the observed light curve is **perfectly periodic** with a period equal to the orbital period.  \n   - This suggests the satellite is **rotating once per orbit** (i.e., in a **1:1 spin-orbit resonance**), not tumbling.  \n\n3. **Spin-Orbit Resonance in GEO:**  \n   - In a 1:1 spin-orbit resonance, the satellite’s rotation period matches its orbital period. For GEO, this means the satellite rotates once per sidereal day, keeping one face permanently oriented toward Earth (like the Moon).  \n   - This state is **dynamically stable** for objects in GEO due to **gravity gradient torques** (Earth’s oblateness, $J_2$) and **luni-solar perturbations**, even if the satellite has lost active attitude control.  \n\n4. **Contradiction with \"Tumbling\" Description:**  \n   - The term \"tumbling\" implies **uncontrolled rotation about multiple axes**, leading to chaotic light curves. However, the **perfect periodicity** of the light curve (matching the orbital period) contradicts this.  \n   - The observed behavior is better explained by **steady rotation about a single axis** (aligned with the orbital angular momentum vector), not tumbling.  \n\n5. **Orbital Stability and Mean Longitude:**  \n   - The report notes the **mean longitude remains stable**, consistent with a satellite in a 1:1 spin-orbit resonance. If the satellite were tumbling, its orientation would vary unpredictably, causing the mean longitude to drift.  \n   - The **increasing inclination** (0.8°/year) is due to natural luni-solar perturbations, but this does not affect the spin-orbit resonance.  \n\n6. **Conclusion:**  \n   - The satellite is **not tumbling** but is instead in a **1:1 spin-orbit resonance**, rotating once per sidereal day to maintain a fixed orientation relative to Earth.  \n   - The \"tumbling\" label likely arises from **misinterpretation of the light curve** (periodic vs. chaotic) or **incomplete data** (e.g., unresolved axis orientation).  \n\n---\n\n### **Final Justification**  \nThe combination of a **sidereal-day light curve period**, **stable mean longitude**, and **natural orbital evolution** (inclination increase) points to a **1:1 spin-orbit resonance**. This state is physically plausible for a defunct GEO satellite under the influence of Earth’s gravity field and luni-solar perturbations. The term \"tumbling\" is inconsistent with the data and should be disregarded in favor of the spin-orbit resonance explanation.",
+      "inference_time_seconds": 89.44
+    },
+    {
+      "question_id": "ZM_Q3_Strategic_Intent",
+      "error": "API Failed"
+    }
+  ]
+}

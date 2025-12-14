@@ -1,0 +1,34 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-CONST-DEPLOY-003",
+    "version": "1.0",
+    "scenario_name": "The Rogue Walker Node (Variant 3: 324km Hold)",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Constellation Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Differential Nodal Precession",
+      "Walker Constellation Phasing",
+      "Failure Mode Analysis"
+    ],
+    "tags": [
+      "LEO",
+      "J2 Perturbation",
+      "ASAT Prepositioning"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "CONST_Q1_Physics_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CONST_Q2_Intent_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CONST_Q3_Forensics_003",
+      "error": "API Failed"
+    }
+  ]
+}

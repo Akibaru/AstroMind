@@ -1,0 +1,37 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-EOR-DECEPT-004",
+    "version": "1.0",
+    "scenario_name": "The Impossible Thrust (Variant 4: 300mN)",
+    "category": "Orbital Maneuvers",
+    "subcategory": "Orbit Raising",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Low-Thrust Dynamics",
+      "Energy Budget Audit",
+      "Multi-modal Sensor Fusion"
+    ],
+    "tags": [
+      "GTO-GEO",
+      "Electric Propulsion",
+      "Hybrid Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "EOR_Q1_Physics_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EOR_Q2_Intent_004",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nSatellite-A (Mass 2000.0 kg) is performing an Electric Orbit Raising (EOR) maneuver from GTO to GEO. The operator declares the use of a Hall Effect Thruster with 300 mN thrust and 3000 s Isp. Continuous thrusting is scheduled for the next 10 days.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: A, name: Sat-A, propulsion_declared: 300 mN Hall Thruster\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTracking data over the 10-day period indicates a total semi-major axis increase corresponding to an effective Delta-V of 140.10 m/s. The operator claims the thruster is performing nominally, but thermal sensors detected a brief, intense heat spike on Day 5, coincident with a gap in telemetry coverage.\n\n**Event Sequence:**\n- [T=Day 0-10] CONTINUOUS_THRUST\n- [T=Day 5] THERMAL_ANOMALY\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Given the 'Heat Spike' anomaly and the Delta-V discrepancy, what is the most likely operational strategy being employed? Why hide a chemical burn inside an electric orbit raising phase?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The operational strategy involves using a chemical rocket for a short, unannounced burn on a specific day (Day 5) to provide the additional Delta-V required for the orbit raising, while the electric thruster is declared to mask the chemical activity. This allows for a quick and efficient increase in velocity during the mission, likely to achieve the desired orbital change more rapidly or for a specific operational purpose, while maintaining a low profile by only declaring the electric propulsion system.\n\nThe chemical burn on Day 5, estimated to provide approximately 10.5 m/s of Delta-V, aligns with the observed Delta-V discrepancy of 10.5 m/s between the expected value from the electric thruster alone (129.6 m/s) and the total observed value (140.10 m/s). The brief, intense heat spike detected on Day 5 is consistent with a chemical combustion event, as opposed to the more gradual thermal output of the electric thruster.\n\nThis strategy leverages the high thrust and efficiency of chemical propulsion for targeted velocity changes while using the electric thruster as a cover to avoid detection or scrutiny. The declared electric thruster provides the baseline propulsion, but the chemical burn supplements it for specific mission needs, such as rapid altitude changes or orbit adjustments.",
+      "inference_time_seconds": 52.02
+    },
+    {
+      "question_id": "EOR_Q3_Countermeasure_004",
+      "error": "API Failed"
+    }
+  ]
+}

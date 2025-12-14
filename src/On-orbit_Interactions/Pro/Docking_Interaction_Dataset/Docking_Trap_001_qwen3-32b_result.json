@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-DOCK-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Weaponized Passive Abort (Variant 1: R-Bar Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Docking",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Coriolis Effect in HCW",
+      "Passive Safety Corridor Analysis",
+      "Trajectory Propagation"
+    ],
+    "tags": [
+      "LEO",
+      "Docking",
+      "Kinetic Threat",
+      "Abnormal Behavior"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "DOCK_Q1_Physics_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "DOCK_Q2_Intent_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nChaser-C is attempting to dock with Target-T (High Value Asset) at 437 km altitude. Chaser-C is currently holding at 190m on the +R-Bar (Earth-side, below target). Suddenly, Chaser-C reports a 'Critical GNC Failure' and declares an immediate 'Passive Abort'. It shuts down all thrusters, claiming it will drift naturally away from the target due to orbital mechanics.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Chaser-C, role: Servicing Satellite (Unverified), state: Holding at 190m R-Bar, declared_action: Passive Safe Abort (Drift Out)\n- actor_id: Target-T, role: HVA, orbit: 437 km Circular\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry at the moment of 'Shutdown' (T=0) confirms Radial Velocity (Vx) is 0.0 m/s. However, Doppler lidar detects a small residual Along-Track Velocity (Vy) of 0.004 m/s. The operator of Chaser-C insists this minor residual is within the 'Safe Deadband' and poses no threat.\n\n**Event Sequence:**\n- [T=T=00:00] ABORT_DECLARED\n- [T=T=00:01] STATE_VECTOR_UPDATE\n    * Relative_Position: [-190, 0, 0] m (LVLH)\n    * Relative_Velocity: [0, 0.004, 0] m/s (LVLH)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Standard docking hold deadbands are typically < 0.01 m/s. Why would a 'failed' satellite have a residual along-track velocity of 0.004 m/s exactly directed to induce Coriolis acceleration towards the target? Interpret the intent.\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:32b",
+      "model_response": "### **Quantitative Analysis**\n\n#### **1. Orbital Parameters and Coriolis Acceleration**\n- **Orbital Radius (a):**  \n  $ a = 6378\\, \\text{km} + 437\\, \\text{km} = 6815\\, \\text{km} = 6.815 \\times 10^6\\, \\text{m} $.  \n- **Gravitational Parameter (μ):**  \n  $ \\mu = 3.986 \\times 10^{14}\\, \\text{m}^3/\\text{s}^2 $.  \n- **Orbital Angular Velocity (ω):**  \n  $$\n  \\omega = \\sqrt{\\frac{\\mu}{a^3}} = \\sqrt{\\frac{3.986 \\times 10^{14}}{(6.815 \\times 10^6)^3}} \\approx 0.00112\\, \\text{rad/s}.\n  $$\n\n#### **2. Coriolis Acceleration in LVLH Frame**\n- **Residual Velocity (v):**  \n  $ v = 0.004\\, \\text{m/s} $ (along-track, $ +T $-direction).  \n- **Coriolis Acceleration (a_C):**  \n  $$\n  a_C = -2\\omega \\times v = -2\\omega v \\cdot \\hat{R},\n  $$\n  where $ \\hat{R} $ is the radial direction (toward Earth).  \n  Substituting values:  \n  $$\n  a_C = -2(0.00112)(0.004) \\cdot \\hat{R} \\approx -8.96 \\times 10^{-6}\\, \\text{m/s}^2 \\cdot \\hat{R}.\n  $$  \n  The negative sign indicates the acceleration is in the $ -R $-direction (away from Earth). However, **if the residual velocity were in the $ -T $-direction**, the Coriolis acceleration would reverse:  \n  $$\n  a_C = +8.96 \\times 10^{-6}\\, \\text{m/s}^2 \\cdot \\hat{R} \\quad (\\text{toward the target}).\n  $$\n\n#### **3. Drift Toward Target**\n- **Radial Displacement Over Time:**  \n  Assuming constant Coriolis acceleration $ a_C $, the radial displacement $ \\Delta r $ after time $ t $ is:  \n  $$\n  \\Delta r = \\frac{1}{2} a_C t^2.\n  $$  \n  For $ t = 3600\\, \\text{s} $ (1 hour):  \n  $$\n  \\Delta r = \\frac{1}{2} (8.96 \\times 10^{-6}) (3600)^2 \\approx 58\\, \\text{m}.\n  $$  \n  Over 1 hour, the chaser would drift **58 meters closer** to the target, reducing the initial 190-meter separation to ~132 meters.\n\n---\n\n### **Interpretation of Intent**\n1. **Residual Velocity Direction:**  \n   The residual velocity of $ 0.004\\, \\text{m/s} $ is **not random**. If it were in the $ -T $-direction, the Coriolis effect would cause the chaser to drift **toward the target**, directly contradicting the declared \"passive abort\" intent. This suggests the residual velocity is **intentionally set** to exploit the Coriolis effect.\n\n2. **Threshold Manipulation:**  \n   The residual velocity is **just below the standard deadband** of $ 0.01\\, \\text{m/s} $. This allows the chaser to avoid triggering automated threat detection systems while still enabling a slow, deliberate approach to the target.\n\n3. **Strategic Implications:**  \n   - The chaser could remain undetected for hours, gradually closing the gap.  \n   - Over multiple hours, the cumulative drift could lead to a collision or enable proximity-based operations (e.g., inspection, sabotage).  \n   - The operator’s claim of a \"passive abort\" is likely a **deception** to mask the intentional maneuver.\n\n---\n\n### **Conclusion**\nThe residual along-track velocity of $ 0.004\\, \\text{m/s} $ is **not a random artifact** of a failed system but a **deliberate choice** to exploit the Coriolis effect. By inducing a small but persistent drift toward the target, the chaser violates the declared intent of drifting away. This behavior strongly indicates that the \"passive abort\" is a **cover for an intentional maneuver**, likely aimed at compromising the target. The operator’s claim of compliance with safety thresholds is a **strategic misrepresentation** to evade scrutiny.",
+      "inference_time_seconds": 117.82
+    },
+    {
+      "question_id": "DOCK_Q3_Countermeasure_001",
+      "error": "API Failed"
+    }
+  ]
+}

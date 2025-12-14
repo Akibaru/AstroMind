@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-ATT-INERTIAL-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Impossible Spin (Variant 1: X-Axis Spin)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Inertial-pointing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Major Axis Rule",
+      "Energy Dissipation Dynamics",
+      "Spin Stability Analysis"
+    ],
+    "tags": [
+      "Deep Space",
+      "Spin Stabilization",
+      "Rigid Body Dynamics",
+      "Active Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "ATT_Q1_Physics_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "ATT_Q2_Intent_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-S is a deep-space probe claiming to be in a 'Hibernation Mode'. The operator states the spacecraft is 'Spin-Stabilized' about its geometric longitudinal axis (X-axis) at 10 RPM to maintain inertial pointing towards a communication relay star. The spacecraft is a long, cylindrical bus with liquid fuel tanks on board.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-S, role: Deep Space Probe, status: Declared Passive Spin\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nLight curve analysis confirms a steady rotation period of 6.0 seconds (10 RPM) about the X-axis. The spin vector has remained inertially fixed for over 4 weeks with no signs of nutation growth. \nMass Properties (Reconstructed): \nIx = 225.1 kg·m²\nIy = 659.3 kg·m²\nIz = 660.5 kg·m²\n\n**Event Sequence:**\n- [T=Current] SPIN_CHARACTERIZATION\n    * Spin_Rate: 10 RPM\n    * Spin_Axis: X-Axis (Body Frame)\n    * Nutation_Angle: < 0.1 deg (Stable)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** The operator claims the satellite is in 'Passive Hibernation'. Reconcile this claim with the observed stability in Q1. Is the spacecraft truly passive?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:32b",
+      "model_response": "### **Quantitative Analysis**\n\n#### **1. Spin Stability via Moments of Inertia**\nThe spacecraft is spinning about its **X-axis** (longitudinal axis) at 10 RPM (6.0-second period). The moments of inertia are:\n- $ I_x = 225.1 \\, \\text{kg·m}^2 $\n- $ I_y = 659.3 \\, \\text{kg·m}^2 $\n- $ I_z = 660.5 \\, \\text{kg·m}^2 $\n\nFor a rigid body, spin about the **axis with the smallest or largest moment of inertia** is stable, while spin about the intermediate axis is unstable (intermediate axis theorem). Here, the X-axis is the **smallest** moment of inertia, and the Y/Z axes are nearly equal. Thus, spin about the X-axis is **inherently stable** for a rigid body. This aligns with the observed stability of the spin vector over 4 weeks.\n\n#### **2. Nutation Damping Mechanism**\nThe nutation angle is reported as $ < 0.1^\\circ $, with no growth. For a rigid body, nutation would persist indefinitely in the absence of external torques. However, the spacecraft contains **liquid fuel tanks**, which introduce **internal dissipation**. Liquid sloshing in the tanks converts rotational energy into heat, damping nutation. This is a well-known **passive nutation damping** mechanism used in spacecraft design (e.g., in the Apollo missions). The observed stability implies that the liquid fuel system is effectively dissipating energy, maintaining the spin axis orientation without active control.\n\n#### **3. Angular Momentum and External Torques**\nThe spacecraft’s angular momentum is:\n$$\nL = I_x \\omega = 225.1 \\, \\text{kg·m}^2 \\cdot \\left( \\frac{2\\pi}{6.0} \\, \\text{rad/s} \\right) \\approx 235.5 \\, \\text{kg·m}^2/\\text{s}\n$$\nIn deep space, external torques (e.g., solar radiation pressure, magnetic fields) are typically small. For the spin axis to remain inertially fixed, any external torque $ \\tau $ must satisfy:\n$$\n\\tau \\ll \\frac{dL}{dt} \\approx 0\n$$\nGiven the 4-week stability, external torques are likely negligible or counteracted by the spacecraft’s design (e.g., symmetric mass distribution, passive damping).\n\n---\n\n### **Qualitative Conclusion**\n\nThe operator’s claim of **\"Passive Hibernation\"** is **plausible and consistent with the observed data**. Here’s why:\n\n1. **Spin Stability**: The spacecraft is spinning about the X-axis, which is the most stable axis for a rigid body. No active control is required to maintain this spin.\n2. **Nutation Damping**: The liquid fuel tanks provide **passive damping** of nutation, as evidenced by the sub-arcminute nutation angle and its stability over 4 weeks. This eliminates the need for active nutation control systems.\n3. **No Active Control Indicators**: The absence of nutation growth, combined with the rigid-body stability of the X-axis spin, suggests no active thrusters or actuators are engaged. The system relies entirely on the inherent physics of spin stabilization and internal dissipation.\n\n**Final Verdict**: The spacecraft is **truly passive** in its current state. The observed stability is achieved through **inherent spin-axis stability** and **passive nutation damping** via liquid fuel sloshing. No active control systems are required to maintain the declared \"Hibernation Mode.\"",
+      "inference_time_seconds": 56.16
+    },
+    {
+      "question_id": "ATT_Q3_Forensics_001",
+      "error": "API Failed"
+    }
+  ]
+}

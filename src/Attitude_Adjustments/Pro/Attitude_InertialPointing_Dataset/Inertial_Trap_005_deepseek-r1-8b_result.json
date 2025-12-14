@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-ATT-INERTIAL-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The Impossible Spin (Variant 5: Y-Axis Spin)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Inertial-pointing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Major Axis Rule",
+      "Energy Dissipation Dynamics",
+      "Spin Stability Analysis"
+    ],
+    "tags": [
+      "Deep Space",
+      "Spin Stabilization",
+      "Rigid Body Dynamics",
+      "Active Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "ATT_Q1_Physics_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "ATT_Q2_Intent_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "ATT_Q3_Forensics_005",
+      "error": "API Failed"
+    }
+  ]
+}

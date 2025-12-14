@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-EXT-EOL-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The Stagnant Corpse (Variant 4: Inclination Anomaly)",
+    "category": "Mission Phases",
+    "subcategory": "Extended Mission",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Lunisolar Perturbations",
+      "North-South Station Keeping (NSSK) Physics",
+      "End-of-Life Behavior"
+    ],
+    "tags": [
+      "GEO Debris",
+      "Zombie Satellite",
+      "Mission Extension Vehicle",
+      "Inclination Drift"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "EXT_Q1_DriftAudit_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EXT_Q2_DeltaVReconstruction_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EXT_Q3_ScenarioInference_004",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-H (COSPAR 201X-GEO-4) is a heavy military communications satellite that was officially 'Retired' and 'Passivated' 3.9 years ago due to propellant depletion. The operator filed a standard disposal report claiming the satellite was moved to a graveyard orbit, but independent tracking shows it remained near the geostationary arc. The satellite has ceased all telemetry transmissions.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-H, role: Alleged Debris, status: Retired (3.9 years ago)\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nCurrent Orbital Elements (Two-Line Element / TLE derived):\n1. Semi-major Axis: 42,164 km (Geosynchronous).\n2. Eccentricity: 0.0003.\n3. Inclination: 0.11°.\n4. Right Ascension of Ascending Node (RAAN): Variable.\n5. Anomaly: Longitudinal drift is uncontrolled, but latitudinal motion (Inclination) appears constrained.\n\n**Event Sequence:**\n- [T=Current Epoch] ORBIT_DETERMINATION\n    * Inclination: 0.11 deg\n    * Drift_Rate: Near Zero (Anomalous)\n    * Status: Declared Passive\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** If the satellite is verified to be electronically dead (no telemetry), what external mechanical intervention best explains the suppression of inclination drift? (Hint: Consider recent commercial and military on-orbit servicing capabilities).\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The external intervention is a gravitational interaction with a servicing vehicle to suppress the inclination drift. This could involve the servicing vehicle applying a gravitational force or torque to adjust the orbital parameters, ensuring the inclination remains stable. However, for a standard geostationary orbit, inclination is typically stable without intervention, so the specific mechanism may depend on the context of the mission and technology used. \n\n\\boxed{\\text{gravitational interaction with a servicing vehicle}}",
+      "inference_time_seconds": 67.39
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "STR-DEP-COMPONENT-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Harmonic Anomaly (Variant 1: Frequency Shift)",
+    "category": "Structural Deployments",
+    "subcategory": "Component Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Modal Analysis",
+      "Stiffness-Length Scaling",
+      "Sensor Noise vs Physical Reality"
+    ],
+    "tags": [
+      "Vibration Analysis",
+      "Partial Deployment",
+      "Payload Impact",
+      "ADCS"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "CMP_Q1_ModalAudit_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CMP_Q2_StatusInference_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CMP_Q3_MissionImpact_001",
+      "error": "API Failed"
+    }
+  ]
+}

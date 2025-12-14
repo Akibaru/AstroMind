@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-TEST-THERMAL-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The Dark Fire (Variant 4: Transient Thermal)",
+    "category": "Mission Phases",
+    "subcategory": "On-orbit Testing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Transient Heat Transfer",
+      "Thermal Inertia Calculation",
+      "Battery Discharge Analysis"
+    ],
+    "tags": [
+      "Thermal Anomaly",
+      "Directed Energy Weapon",
+      "Power Systems",
+      "Eclipse Ops"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "TEST_Q1_PowerAudit_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "TEST_Q2_BusConstraint_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "TEST_Q3_PayloadID_004",
+      "error": "API Failed"
+    }
+  ]
+}

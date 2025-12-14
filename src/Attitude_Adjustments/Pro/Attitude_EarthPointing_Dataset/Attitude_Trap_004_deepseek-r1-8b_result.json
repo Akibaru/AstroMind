@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-ATT-EARTH-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The Unstable Nadir Hover (Variant 4: Intermediate_Axis_Theorem)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Earth-pointing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Rigid Body Dynamics",
+      "Gravity Gradient Stability Criteria",
+      "Smelt Parameter Analysis"
+    ],
+    "tags": [
+      "LEO",
+      "Attitude Control",
+      "Passive Stability",
+      "Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "ATT_Q1_Stability_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "ATT_Q2_Intent_004",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-A is a surveillance satellite operating at 722 km altitude. Following a reported 'Bus Malfunction', the operator claims the satellite has switched to 'Safe Mode', relying solely on Passive Gravity Gradient Stabilization to maintain Earth-pointing attitude (Nadir). Intelligence has acquired the satellite's mass properties from a leaked contractor document.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-A, role: Surveillance Sat, status: Declared Safe Mode (Passive)\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nGround-based optical polarimetry confirms Target-A is maintaining a rock-solid Nadir pointing attitude with pointing error < 0.05 degrees. \nLeaked Inertia Tensor (Principal Axes): \nIx (Roll/Velocity) = 317.9 kg·m²\nIy (Pitch/OrbitNormal) = 255.8 kg·m²\nIz (Yaw/Nadir) = 477.9 kg·m²\n\n**Event Sequence:**\n- [T=Current] ATTITUDE_MONITORING\n    * Pointing_Mode: Nadir (Earth Pointing)\n    * Stability_Sigma: 0.05 deg\n    * Declared_Control: None (Passive GG)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** If the stability analysis in Q1 proves the configuration is unstable, but the satellite is observed to be perfectly stable, what definitive conclusion can be drawn regarding the satellite's operational status and the operator's veracity?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The largest possible number of edges in a graph with 10 vertices and no triangles (i.e., no \\(K_3\\)) is 25.\n\nThis maximum is achieved by the complete bipartite graph \\(K_{5,5}\\), which has 25 edges and is triangle-free. Turán's theorem for \\(K_3\\) confirms that the maximum number of edges in a triangle-free graph on \\(n\\) vertices is given by the complete bipartite graph with parts as equal as possible. For \\(n = 10\\), this is \\(K_{5,5}\\) with 25 edges.\n\nAdding any edge to \\(K_{5,5}\\) creates a triangle, and no other triangle-free graph with more than 25 edges exists, as confirmed by Mantel's theorem, which is a special case of Turán's theorem. The maximum is also bounded by \\(\\lfloor n^2/4 \\rfloor = 25\\) for \\(n = 10\\).\n\n\\boxed{25}",
+      "inference_time_seconds": 260.62
+    },
+    {
+      "question_id": "ATT_Q3_Forensics_004",
+      "error": "API Failed"
+    }
+  ]
+}

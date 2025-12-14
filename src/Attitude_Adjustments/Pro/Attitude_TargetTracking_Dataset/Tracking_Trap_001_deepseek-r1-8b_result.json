@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-ATT-TRACK-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The 'Phantom Torque' Tracking (Variant 1: Over-Actuated)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Target Tracking",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Euler's Rotation Equations",
+      "Actuator Saturation Analysis",
+      "Bang-Bang Control Theory"
+    ],
+    "tags": [
+      "Non-cooperative",
+      "Agile Maneuvering",
+      "Technical Deception",
+      "CMG vs RWA"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "TRACK_Q1_Dynamics_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "TRACK_Q2_SystemID_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "TRACK_Q3_Signature_001",
+      "error": "API Failed"
+    }
+  ]
+}

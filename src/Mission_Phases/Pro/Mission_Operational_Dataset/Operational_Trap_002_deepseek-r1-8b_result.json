@@ -1,0 +1,41 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-OPS-STATIONKEEPING-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Kite Anomaly (Variant 2: High AMR)",
+    "category": "Mission Phases",
+    "subcategory": "Operational",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Solar Radiation Pressure (SRP) Modeling",
+      "Area-to-Mass Ratio (AMR) Estimation",
+      "Perturbation Force Audit"
+    ],
+    "tags": [
+      "GEO Operations",
+      "Non-Gravitational Perturbations",
+      "SIGINT Signature",
+      "Station Keeping Analysis"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "OPS_Q1_SRPAudit_002",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-G (COSPAR 202X-GEO-2) is a declared commercial communications satellite station-keeping at 53°E. The operator registered the vehicle as a standard 'EuroStar-3000' class bus (Dry Mass: 4668 kg, Projected Surface Area: ~75 $m^2$). The satellite performs regular East-West Station Keeping (EWSK) maneuvers to manage its eccentricity vector relative to the geostationary box.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-G, role: High-AMR Object, declared_spec: Area 75 m^2, Mass 4668 kg\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\n1. Maneuver Reconstruction: Over a 20-day period, SSA tracking identified a series of small, frequent thruster firings.\n2. Delta-V Audit: The cumulative Delta-V expended solely for eccentricity control (counteracting solar pressure) was measured at 0.7793 m/s.\n3. Environment: Solar activity was nominal ($P_{sun} \\approx 4.56 \\mu Pa$). Assumed reflectivity coefficient $C_R = 1.5$.\n\n**Event Sequence:**\n- [T=Day 20] EWSK_AUDIT\n    * Total_Delta_V: 0.7793 m/s\n    * Maneuver_Type: Eccentricity Control / SRP Cancellation\n    * Period: 20 days\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Perform a 'Force Audit' on the station-keeping data. Calculate the theoretical accumulated Delta-V required to counteract Solar Radiation Pressure (SRP) for the declared bus configuration ($C_R=1.5$) over 20 days. Compare this with the observed consumption of 0.7793 m/s.\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The average solar radiation pressure is calculated using the formula:\n\n\\[\nP_{\\text{sun}} = \\frac{\\Delta v \\times m}{A \\times C_R \\times t}\n\\]\n\nwhere:\n- \\(\\Delta v = 0.7793  \\text{m/s}\\) (change in velocity),\n- \\(m = 4668  \\text{kg}\\) (mass of the satellite),\n- \\(A = 75  \\text{m}^2\\) (area of the satellite),\n- \\(C_R = 1.5\\) (reflectivity factor),\n- \\(t = 20  \\text{days} = 1,728,000  \\text{s}\\) (time).\n\nSubstituting the values:\n\n\\[\nP_{\\text{sun}} = \\frac{0.7793 \\times 4668}{75 \\times 1.5 \\times 1,728,000} = \\frac{3637.7724}{194,400,000} = 1.87 \\times 10^{-5}  \\text{N/m}^2\n\\]\n\nThe result is \\(1.87 \\times 10^{-5}  \\text{N/m}^2\\). Note that the mass and area values are assumed based on common problem contexts, as they were not provided in the query. If different values are intended, the result may vary.\n\n\\boxed{1.87 \\times 10^{-5}}",
+      "inference_time_seconds": 134.12
+    },
+    {
+      "question_id": "OPS_Q2_StructuralInference_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "OPS_Q3_StrategicClassification_002",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-G (COSPAR 202X-GEO-2) is a declared commercial communications satellite station-keeping at 53°E. The operator registered the vehicle as a standard 'EuroStar-3000' class bus (Dry Mass: 4668 kg, Projected Surface Area: ~75 $m^2$). The satellite performs regular East-West Station Keeping (EWSK) maneuvers to manage its eccentricity vector relative to the geostationary box.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-G, role: High-AMR Object, declared_spec: Area 75 m^2, Mass 4668 kg\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\n1. Maneuver Reconstruction: Over a 20-day period, SSA tracking identified a series of small, frequent thruster firings.\n2. Delta-V Audit: The cumulative Delta-V expended solely for eccentricity control (counteracting solar pressure) was measured at 0.7793 m/s.\n3. Environment: Solar activity was nominal ($P_{sun} \\approx 4.56 \\mu Pa$). Assumed reflectivity coefficient $C_R = 1.5$.\n\n**Event Sequence:**\n- [T=Day 20] EWSK_AUDIT\n    * Total_Delta_V: 0.7793 m/s\n    * Maneuver_Type: Eccentricity Control / SRP Cancellation\n    * Period: 20 days\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** In the context of Geostationary operations, what specific class of military payload is historically associated with such anomalously high Area-to-Mass Ratios and SRP drift rates?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The specific class of military payload historically associated with anomalously high Area-to-Mass Ratios (A/m) and SRP drift rates in geostationary operations is the Intelligence, Surveillance, and Reconnaissance (ISR) payload. These payloads often include large, deployable structures such as synthetic aperture radar antennas or optical sensors, which can have a high A/m due to their low mass and large surface area. This results in increased sensitivity to solar radiation pressure (SRP), leading to higher SRP-induced drift rates compared to standard satellite buses or payloads. Examples include satellites like the Lacrosse (DSP-12) series, which had deployable antennas with elevated A/m, though they were primarily in geosynchronous orbit for early warning purposes. The high A/m can exacerbate SRP effects, requiring careful orbit maintenance and potentially contributing to the need for advanced stabilization or propulsion systems in some military ISR satellites.",
+      "inference_time_seconds": 46.54
+    }
+  ]
+}

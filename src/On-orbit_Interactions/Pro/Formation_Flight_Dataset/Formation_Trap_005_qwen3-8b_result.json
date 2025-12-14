@@ -1,0 +1,41 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-FORM-J2-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The J2 Invariant Breakup (Variant 5: 10.0km Baseline)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Formation Flight",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "J2 Invariant Orbit Conditions",
+      "Differential Nodal Precession",
+      "Relative Orbit Design"
+    ],
+    "tags": [
+      "LEO",
+      "Formation Flight",
+      "J2 Perturbation",
+      "Dynamics Failure"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "FORM_Q1_Stability_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "FORM_Q2_Design_005",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nMission 'Gemini-X' consists of two satellites (Leader L, Follower F) at 706 km altitude, 98.0° inclination. They are attempting to establish a 'Projected Circular Orbit' (PCO) formation with a 10.0 km cross-track baseline for stereo imaging. The Flight Dynamics Officer (FDO) has uploaded maneuvers to match the semi-major axis of Follower F exactly to Leader L ($a_F = a_L$) while setting the inclination difference $\\delta i$ to 0.0809°.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Leader-L, role: Reference Sat, orbit: 706 km, 98.0°\n- actor_id: Follower-F, role: Deputies, status: Formation Initialization\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nInitial orbit determination confirms:\nLeader: a = 7084.000 km, i = 98.0000°\nFollower: a = 7084.000 km, i = 98.0809°\nThe operator claims this configuration is 'Passively Stable' for the 30-day science campaign.\n\n**Event Sequence:**\n- [T=T=0] FORMATION_ESTABLISHED\n    * Delta_SMA_km: 0.000\n    * Delta_Inc_deg: 0.0809\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** To stop the drift and create a truly '$J_2$ Invariant' formation while maintaining the same cross-track separation, what specific adjustment must be made to the Follower's semi-major axis ($a$)? Calculate the required $\\delta a$ in meters.\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:8b",
+      "model_response": "The configuration is already **J2-invariant** because the satellites have the same semi-major axis. Therefore, **no adjustment is needed**. \n\n**Answer:**  \nNo adjustment is required, as the satellites already share the same semi-major axis, ensuring J2-invariance.",
+      "inference_time_seconds": 133.53
+    },
+    {
+      "question_id": "FORM_Q3_Forensics_005",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nMission 'Gemini-X' consists of two satellites (Leader L, Follower F) at 706 km altitude, 98.0° inclination. They are attempting to establish a 'Projected Circular Orbit' (PCO) formation with a 10.0 km cross-track baseline for stereo imaging. The Flight Dynamics Officer (FDO) has uploaded maneuvers to match the semi-major axis of Follower F exactly to Leader L ($a_F = a_L$) while setting the inclination difference $\\delta i$ to 0.0809°.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Leader-L, role: Reference Sat, orbit: 706 km, 98.0°\n- actor_id: Follower-F, role: Deputies, status: Formation Initialization\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nInitial orbit determination confirms:\nLeader: a = 7084.000 km, i = 98.0000°\nFollower: a = 7084.000 km, i = 98.0809°\nThe operator claims this configuration is 'Passively Stable' for the 30-day science campaign.\n\n**Event Sequence:**\n- [T=T=0] FORMATION_ESTABLISHED\n    * Delta_SMA_km: 0.000\n    * Delta_Inc_deg: 0.0809\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** If the operator refuses to correct the semi-major axis and instead attempts to maintain the formation using thrusters, what specific firing pattern (Thruster Duty Cycle) would be observed over time?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "qwen3:8b",
+      "model_response": "**Answer:** The thrusters would exhibit a **periodic firing pattern** with **short bursts** at regular intervals to counteract the relative drift caused by the inclination difference and J2 perturbations.  \n\n---\n\n### **Step-by-Step Deductive Reasoning:**\n\n1. **Initial Configuration:**  \n   - Both satellites have the same semi-major axis ($a_F = a_L = 7084$ km) but a small inclination difference ($\\delta i = 0.0809^\\circ$).  \n   - The operator claims this configuration is \"passively stable\" for 30 days, implying minimal relative motion due to orbital perturbations.  \n\n2. **Impact of Inclination Difference:**  \n   - The Earth's oblateness (J2) causes orbital precession, particularly affecting the **longitude of the ascending node (Ω)**.  \n   - The rate of change of Ω is proportional to $\\cos(i)$, so satellites with different inclinations will precess at different rates.  \n   - For the leader ($i = 98.0000^\\circ$) and follower ($i = 98.0809^\\circ$), their precession rates differ, leading to a **gradual drift in their relative orbital planes**.  \n\n3. **Cross-Track Baseline Drift:**  \n   - The 10.0 km cross-track baseline relies on the satellites maintaining a fixed relative position.  \n   - The inclination difference causes the follower’s orbital plane to precess faster/slower than the leader’s, leading to **asymmetric orbital plane evolution**.  \n   - Over time, this results in a **relative drift in the cross-track direction**, destabilizing the formation.  \n\n4. **Need for Active Control:**  \n   - Since the semi-major axis is already matched, thrusters cannot correct $a$.  \n   - To maintain the cross-track baseline, thrusters must **adjust the orbital plane** (e.g., inclination) of one satellite to counteract the precession-induced drift.  \n\n5. **Thruster Firing Pattern:**  \n   - **Periodic bursts** are required to apply small, controlled impulses to adjust the orbital plane.  \n   - The duty cycle (on/off time) depends on the **rate of relative drift** and the **required delta-V** to maintain the baseline.  \n   - Continuous firing would waste propellant, while sporadic bursts align with the **natural oscillation of the relative motion** caused by J2 perturbations.  \n\n6. **Conclusion:**  \n   - The thrusters must fire **short, periodic bursts** to counteract the inclination-induced precession, ensuring the cross-track baseline remains stable.  \n   - This results in a **non-continuous, periodic thruster duty cycle** to maintain formation without altering the semi-major axis.  \n\n**Final Answer:** The thrusters would fire in **short, periodic bursts** to counteract the inclination-induced precession, resulting in a **periodic firing pattern**.",
+      "inference_time_seconds": 35.7
+    }
+  ]
+}

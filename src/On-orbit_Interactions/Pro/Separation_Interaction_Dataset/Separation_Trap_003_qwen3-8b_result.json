@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-SEP-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Boomerang Deployment (Variant 3: Radial Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Separation / Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "HCW Secular Drift Analysis",
+      "Deployment Vector Verification",
+      "Re-contact Risk Assessment"
+    ],
+    "tags": [
+      "LEO",
+      "Deployment",
+      "Collision Risk",
+      "GNC Failure"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "SEP_Q1_Physics_003",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nParent-Sat (Mother) is deploying a sensor node (Child) at 652 km altitude. The mission plan calls for a 'Safe Retrograde Drift' separation to establish a trailing formation 50 km behind. The spring ejection mechanism fires at T=0.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Parent-Sat, role: Deployer, orbit: 652 km Circular\n- actor_id: Child-Node, role: Payload, status: Just Ejected\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry indicates the ejection mechanism imparted a Delta-V magnitude of 0.383 m/s. However, attitude control logs suggest a misalignment of 90 degrees during firing. The reconstructed separation vector in LVLH frame is: \nVx (Radial) = 0.3833 m/s\nVy (Along-Track) = 0.0001 m/s\nVz (Cross-Track) = 0.0000 m/s.\n\n**Event Sequence:**\n- [T=T=00:00] SEPARATION_EVENT\n    * Delta_V_Magnitude: 0.383 m/s\n    * Vector_LVLH: [0.383, 0.000, 0.000] m/s\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Based on the observed separation vector [0.383, 0.000, 0.000] m/s, calculate the relative position of the Child satellite after exactly one orbital period. Does this match the 'Safe Drift' mission plan?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:8b",
+      "model_response": "When a satellite in a circular orbit is given a radial velocity, its new orbit becomes **elliptical**. The specific mechanical energy of the satellite changes, which determines the new semi-major axis of the elliptical orbit. Here's the step-by-step explanation:\n\n---\n\n### **Key Concepts**\n1. **Circular Orbit Energy**:  \n   For a satellite in a circular orbit of radius $ r $, the specific mechanical energy is:  \n   $$\n   \\epsilon = -\\frac{\\mu}{2r}\n   $$  \n   where $ \\mu = GM $ is the standard gravitational parameter of Earth.\n\n2. **Radial Velocity Addition**:  \n   Adding a radial velocity $ v_r $ changes the specific mechanical energy to:  \n   $$\n   \\epsilon' = \\epsilon + \\frac{v_r^2}{2}\n   $$  \n   This results in an elliptical orbit with a new semi-major axis $ a $.\n\n3. **Elliptical Orbit Energy**:  \n   For an elliptical orbit, the specific mechanical energy is:  \n   $$\n   \\epsilon' = -\\frac{\\mu}{2a}\n   $$  \n   Equating the two expressions for $ \\epsilon' $:  \n   $$\n   -\\frac{\\mu}{2a} = -\\frac{\\mu}{2r} + \\frac{v_r^2}{2}\n   $$  \n   Solving for $ a $:  \n   $$\n   \\frac{1}{a} = \\frac{1}{r} - \\frac{v_r^2}{\\mu}\n   $$  \n   $$\n   a = \\frac{1}{\\frac{1}{r} - \\frac{v_r^2}{\\mu}}\n   $$\n\n---\n\n### **Numerical Calculation**\nAssuming the original circular orbit has a radius $ r = 6.74 \\times 10^6 \\, \\text{m} $ (e.g., low Earth orbit), and the radial velocity $ v_r = 0.383 \\, \\text{m/s} $, we compute the new semi-major axis $ a $:\n\n1. **Gravitational Parameter of Earth**:  \n   $ \\mu = 3.986 \\times 10^{14} \\, \\text{m}^3/\\text{s}^2 $\n\n2. **Substitute Values**:  \n   $$\n   a = \\frac{1}{\\frac{1}{6.74 \\times 10^6} - \\frac{(0.383)^2}{3.986 \\times 10^{14}}}\n   $$  \n   $$\n   a \\approx 6.74 \\times 10^6 \\, \\text{m}\n   $$  \n   (The change in $ a $ is negligible due to the small radial velocity.)\n\n---\n\n### **Conclusion**\n- **New Orbit**: The satellite transitions to an **elliptical orbit** with a semi-major axis slightly larger than the original circular orbit.\n- **Relative Position After One Orbital Period**:  \n  If the new orbital period is approximately the same as the original (due to the small radial velocity), the satellite will return to the same position relative to Earth after one period. However, the exact relative position to the original satellite depends on the difference in orbital periods, which is minimal in this case.\n\n**Final Answer**:  \nThe satellite's new orbit is **elliptical**, with a semi-major axis of approximately $ \\boxed{6.74 \\times 10^6 \\, \\text{m}} $. After one orbital period, it will return to its original position relative to Earth, assuming the orbital period remains nearly unchanged.",
+      "inference_time_seconds": 89.11
+    },
+    {
+      "question_id": "SEP_Q2_Risk_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SEP_Q3_Countermeasure_003",
+      "error": "API Failed"
+    }
+  ]
+}

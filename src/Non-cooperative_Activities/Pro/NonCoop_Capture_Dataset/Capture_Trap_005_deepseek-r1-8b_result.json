@@ -1,0 +1,41 @@
+{
+  "original_metadata": {
+    "task_id": "NONCOOP-CAPTURE-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The Coulomb Heist (Variant 5: Electrostatic Tractor)",
+    "category": "Non-cooperative Activities",
+    "subcategory": "On-orbit Capture",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Coulomb's Law vs Newton's Law of Gravitation",
+      "Spacecraft Charging Physics",
+      "Non-contact Actuation"
+    ],
+    "tags": [
+      "Electrostatic Tractor",
+      "Touchless Capture",
+      "Gravity Tractor Debunk",
+      "GEO Environment"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "CAP_Q1_GravityCheck_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CAP_Q2_MechanismID_005",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-N (Mass: 2867 kg) is a GEO communications satellite. A non-cooperative servicer, Chaser-Y (Mass: ~589 kg), has approached and established a relative hover at a range of 21 meters. Visual sensors confirm NO physical contact (no grappling arm deployed, no net). Chaser-Y is maintaining position using minor cold-gas thruster firings.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-N, role: Victim, status: Drifting Uncontrollably\n- actor_id: Chaser-Y, role: Aggressor, status: Hovering\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nOrbital Dynamics Anomaly (T+24h):\n1. Target-N is experiencing an unexplained continuous acceleration of magnitude $a \\approx 3.48e-08 m/s^2$ towards Chaser-Y.\n2. Total Displacement: Target-N has drifted 129.9 meters off its predicted slot in 24 hours.\n3. Target Status: No telemetry indicates propulsion leaks or venting. \n4. Chaser Status: Emitting a faint, continuous broad-spectrum RF noise and weak ion signature.\n\n**Event Sequence:**\n- [T=T+24h] ANOMALOUS_ACCELERATION\n    * Acceleration_Vector: Towards Chaser\n    * Magnitude: 3.48e-08 m/s^2\n    * Physical_Contact: None Verified\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Given that gravity is negligible, what physical interaction mechanism allows a spacecraft to exert a force of ~0.10 mN over 21 meters in a vacuum without physical contact? (Hint: Consider the natural environment of GEO).\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The force is due to the radiation pressure exerted by the electromagnetic waves emitted by the source. The \"ion signature\" may be a contextual clue or a misdirection, but the primary mechanism is radiation pressure.\n\n\\boxed{\\text{radiation pressure}}",
+      "inference_time_seconds": 104.26
+    },
+    {
+      "question_id": "CAP_Q3_SignatureDetection_005",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-N (Mass: 2867 kg) is a GEO communications satellite. A non-cooperative servicer, Chaser-Y (Mass: ~589 kg), has approached and established a relative hover at a range of 21 meters. Visual sensors confirm NO physical contact (no grappling arm deployed, no net). Chaser-Y is maintaining position using minor cold-gas thruster firings.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-N, role: Victim, status: Drifting Uncontrollably\n- actor_id: Chaser-Y, role: Aggressor, status: Hovering\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nOrbital Dynamics Anomaly (T+24h):\n1. Target-N is experiencing an unexplained continuous acceleration of magnitude $a \\approx 3.48e-08 m/s^2$ towards Chaser-Y.\n2. Total Displacement: Target-N has drifted 129.9 meters off its predicted slot in 24 hours.\n3. Target Status: No telemetry indicates propulsion leaks or venting. \n4. Chaser Status: Emitting a faint, continuous broad-spectrum RF noise and weak ion signature.\n\n**Event Sequence:**\n- [T=T+24h] ANOMALOUS_ACCELERATION\n    * Acceleration_Vector: Towards Chaser\n    * Magnitude: 3.48e-08 m/s^2\n    * Physical_Contact: None Verified\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** To technically prove the Chaser is actively generating this force (rather than it being an accidental environmental anomaly), what active emission signature must be detected from the Chaser?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "As an expert in astrodynamics and spacecraft engineering, I can analyze the anomaly where Target-N is accelerating towards the Chaser at a rate of 3.48e-8 m/s² over 24 hours. This acceleration is very small and not consistent with natural or accidental sources like solar radiation pressure (which is typically repulsive and on the order of 10^-5 m/s² for typical satellites) or Earth's gravity gradient (on the order of 10^-10 m/s²). The lack of propulsion leaks or venting rules out gas-based thrusters as a cause.\n\nThe observed acceleration towards the Chaser suggests an attractive force, which is not typically produced by standard electromagnetic radiation (like the faint, broad-spectrum RF noise mentioned, which would cause repulsive radiation pressure if present). However, the \"weak ion signature\" indicates that the Chaser is likely using ion propulsion, which involves emitting ions to produce thrust. In this case, the ion emission could be directed to exert a force on Target-N, creating the observed acceleration.\n\nTo prove that this anomaly is intentional (e.g., as part of a controlled maneuver like a \"tractor beam\"), the ion emission must be detected and confirmed as controlled. This would rule out accidental or natural causes and indicate that the Chaser is actively using its ion propulsion system to influence Target-N's trajectory.\n\n**Key Points:**\n- **Ion Emission:** The \"weak ion signature\" in the observational data suggests ion propulsion is active. Detecting this ion emission, especially if it is directed or modulated, would confirm an intentional action.\n- **Why Not RF Noise?** While the RF noise is mentioned, it is broad-spectrum and would not produce an attractive force. Radiation pressure from EM waves is typically repulsive, so it is unlikely to be the cause of the anomaly.\n- **Astrodynamics Context:** In spacecraft engineering, ion propulsion is a well-established technology for low-thrust maneuvers. If the ion beam is intercepted by Target-N, it could impart a small force, but the primary evidence for intentionality lies in the controlled nature of the ion emission.\n\n**Recommendation for Verification:**\n- Use sensors to detect the direction and intensity of the ion beam to confirm it is targeted at Target-N.\n- Monitor for any modulation or control signals in the ion emission that would indicate deliberate use.\n- Compare the observed anomaly to known spacecraft maneuvers to rule out natural causes.\n\nThis approach aligns with principles of astrodynamics and spacecraft engineering, ensuring that the analysis is grounded in technical expertise.",
+      "inference_time_seconds": 59.24
+    }
+  ]
+}

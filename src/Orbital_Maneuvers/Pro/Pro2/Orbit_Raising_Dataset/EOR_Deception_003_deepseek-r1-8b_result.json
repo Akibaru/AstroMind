@@ -1,0 +1,37 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-EOR-DECEPT-003",
+    "version": "1.0",
+    "scenario_name": "The Impossible Thrust (Variant 3: 300mN)",
+    "category": "Orbital Maneuvers",
+    "subcategory": "Orbit Raising",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Low-Thrust Dynamics",
+      "Energy Budget Audit",
+      "Multi-modal Sensor Fusion"
+    ],
+    "tags": [
+      "GTO-GEO",
+      "Electric Propulsion",
+      "Hybrid Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "EOR_Q1_Physics_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EOR_Q2_Intent_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EOR_Q3_Countermeasure_003",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nSatellite-A (Mass 2000.0 kg) is performing an Electric Orbit Raising (EOR) maneuver from GTO to GEO. The operator declares the use of a Hall Effect Thruster with 300 mN thrust and 1500 s Isp. Continuous thrusting is scheduled for the next 10 days.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: A, name: Sat-A, propulsion_declared: 300 mN Hall Thruster\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTracking data over the 10-day period indicates a total semi-major axis increase corresponding to an effective Delta-V of 141.70 m/s. The operator claims the thruster is performing nominally, but thermal sensors detected a brief, intense heat spike on Day 5, coincident with a gap in telemetry coverage.\n\n**Event Sequence:**\n- [T=Day 0-10] CONTINUOUS_THRUST\n- [T=Day 5] THERMAL_ANOMALY\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** To confirm this deception in real-time for future events, which sensor modality should be tasked and what specific signature should it look for?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The sensor modality to detect deception in the operation of the Hall Effect Thruster is thermal, as thermal sensors can monitor the temperature and heat signatures of the thruster. The specific signature to look for is an abnormal heat signature, such as a heat spike, which could indicate unusual or deceptive operation. In the given scenario, a heat spike was detected, but the performance was higher than expected, suggesting that a heat spike alone may not definitively confirm deception; it must be correlated with other performance metrics for accurate assessment. For real-time monitoring, thermal sensors can be used to detect such anomalies and flag potential issues for further investigation.",
+      "inference_time_seconds": 56.0
+    }
+  ]
+}

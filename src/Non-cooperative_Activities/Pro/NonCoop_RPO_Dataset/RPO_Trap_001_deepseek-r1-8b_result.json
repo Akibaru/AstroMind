@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "RPO-HOVER-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Anti-Keplerian Hover (Variant 1: GEO Radial (R-bar))",
+    "category": "Non-cooperative Activities",
+    "subcategory": "Rendezvous and Proximity Operations",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Clohessy-Wiltshire (CW) Equations",
+      "Forced Relative Motion",
+      "Orbital Perturbation Forces"
+    ],
+    "tags": [
+      "RPO",
+      "Active vs Passive",
+      "Continuous Thrust",
+      "Inspection Tactics"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "RPO_Q1_PhysicsAudit_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "RPO_Q2_IntentAnalysis_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "RPO_Q3_Detection_001",
+      "error": "API Failed"
+    }
+  ]
+}

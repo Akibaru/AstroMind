@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-COLA-TRAP-002",
+    "version": "1.1",
+    "scenario_name": "The Herding Trap (Variant 2: 1000m Trap)",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Collision Avoidance",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Multi-Object Conjunction Analysis",
+      "Adversarial Strategy Inference",
+      "Automated Response Logic Reverse-Engineering"
+    ],
+    "tags": [
+      "LEO",
+      "COLA",
+      "Adversarial AI",
+      "Kinetic Threat"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "COLA_Q1_Analysis_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "COLA_Q2_Decision_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "COLA_Q3_Forensics_002",
+      "error": "API Failed"
+    }
+  ]
+}

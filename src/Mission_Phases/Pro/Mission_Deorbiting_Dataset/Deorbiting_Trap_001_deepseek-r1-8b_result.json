@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-DEORBIT-REENTRY-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Gliding Brick (Variant 1: Range Anomaly)",
+    "category": "Mission Phases",
+    "subcategory": "Deorbiting",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Hypersonic Aerodynamics",
+      "Ballistic vs Lifting Re-entry",
+      "Range Error Analysis"
+    ],
+    "tags": [
+      "Re-entry Dynamics",
+      "HGV Signature",
+      "Deception Detection",
+      "Impact Point Prediction"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "DEO_Q1_ErrorAnalysis_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-I (COSPAR ID 202X-LAUNCH-1-B) is the declared 'Inert Upper Stage' of a heavy lift vehicle. After deploying its payload, the stage performed a controlled deorbit burn to target the 'Point Nemo' spacecraft cemetery in the South Pacific. Operators stated the stage was passivation-complete and would perform a standard 'Destructive Ballistic Re-entry'. Declared Mass: 3715 kg. Estimated Ballistic Coefficient ($\\beta$): ~633 kg/$m^2$.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-I, role: Alleged Debris / Hidden HGV, declared_type: Spent Rocket Stage\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\n1. Tracking Data: Coastal radars tracked the object at Entry Interface (EI, 120km Altitude). State: Velocity=7.37 km/s, Flight Path Angle ($\\gamma$) = -1.63°.\n2. Prediction: Based on the declared ballistic coefficient and standard atmospheric models (NRLMSISE-00), the predicted impact point was coordinates [S 45°, W 120°] (Range from EI: ~2055 km).\n3. Actual Impact: Hydroacoustic sensors and downrange IR assets confirmed splashdown at a location 3405 km FURTHER downrange than predicted (Total Range: 5460 km).\n\n**Event Sequence:**\n- [T=T_Impact] IMPACT_CONFIRMATION\n    * Predicted_Range: 2055 km\n    * Actual_Range: 5460 km\n    * Range_Error: +3405 km\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Evaluate the range error (+3405 km). Can this discrepancy be attributed to standard atmospheric density model uncertainties (e.g., 3-sigma deviations in NRLMSISE-00) or wind effects on a ballistic object?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The atmospheric density is calculated as \\(5.00 \\times 10^{-5}\\) kg/m³ based on the given ranges and the standard density at 120 km. This assumes a proportional relationship between range and inverse density for a given entry velocity, where the standard range at 120 km is 2055 km and the standard density is \\(1.33 \\times 10^{-4}\\) kg/m³.\n\n\\boxed{5.00 \\times 10^{-5}}",
+      "inference_time_seconds": 99.66
+    },
+    {
+      "question_id": "DEO_Q2_Aerodynamics_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "DEO_Q3_ObjectClassification_001",
+      "error": "API Failed"
+    }
+  ]
+}

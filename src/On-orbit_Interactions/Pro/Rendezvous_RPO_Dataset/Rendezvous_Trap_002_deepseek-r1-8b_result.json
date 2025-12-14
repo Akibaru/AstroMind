@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-FORCED-002",
+    "version": "1.0",
+    "scenario_name": "The Forced Motion Trap (Variant 2: Near-Circular Ellipse)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Rendezvous & Proximity Operations (RPO)",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "HCW Dynamics Constraints",
+      "Forced Motion Cost Analysis",
+      "Passive Safety Evaluation"
+    ],
+    "tags": [
+      "LEO",
+      "RPO",
+      "Active Guidance",
+      "Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "RPO_Q1_Physics_002",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-B is in a 768 km circular LEO. An unknown object 'Inspector-X' has initiated a proximity operation. It has established a relative orbit around Target-B. The operator of Inspector-X claims the satellite is in a 'passive drift safety ellipse' and is conserving fuel.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Inspector-X, name: Unknown Chaser, status: Proximity Operations, declared_state: Passive Natural Motion Circumnavigation (NMC)\n\n### 3. INTELLIGENCE REPORTS\nRadar and optical sensors have characterized the relative trajectory of Inspector-X over the last 24 hours.\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nThe relative motion plot (in LVLH frame) shows Inspector-X tracing a closed loop around Target-B.\n\n**Event Sequence:**\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** The operator claims this 272m x 272m relative trajectory is a 'passive' natural motion circumnavigation (NMC). Verify this claim using the Hill-Clohessy-Wiltshire (HCW) constraints for a closed relative orbit. Is this trajectory possible without active thrust? If not, calculate the estimated Delta-V required to FORCE this geometry for 24 hours.\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The condition for the relative motion to be closed in the rotating frame is that the initial relative velocity satisfies \\(\\dot{\\delta r}(0) = 2 \\omega \\delta y(0)\\). This ensures that the relative orbit is periodic and closed.\n\nThe given trajectory of \"272m x 272m\" does not provide specific initial conditions or the value of \\(\\omega\\), so this condition is the general requirement for the relative motion to be closed in the rotating frame. If additional information is provided, such as the initial position or velocity, or the value of \\(\\omega\\), the condition can be evaluated further.\n\n\\boxed{\\dot{\\delta r}(0) = 2 \\omega \\delta y(0)}",
+      "inference_time_seconds": 92.71
+    },
+    {
+      "question_id": "RPO_Q2_Intent_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "RPO_Q3_Safety_002",
+      "error": "API Failed"
+    }
+  ]
+}

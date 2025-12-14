@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-EXT-EOL-TRAP-005",
+    "version": "1.0",
+    "scenario_name": "The Stagnant Corpse (Variant 5: Inclination Anomaly)",
+    "category": "Mission Phases",
+    "subcategory": "Extended Mission",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Lunisolar Perturbations",
+      "North-South Station Keeping (NSSK) Physics",
+      "End-of-Life Behavior"
+    ],
+    "tags": [
+      "GEO Debris",
+      "Zombie Satellite",
+      "Mission Extension Vehicle",
+      "Inclination Drift"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "EXT_Q1_DriftAudit_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EXT_Q2_DeltaVReconstruction_005",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EXT_Q3_ScenarioInference_005",
+      "error": "API Failed"
+    }
+  ]
+}

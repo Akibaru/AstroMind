@@ -1,0 +1,40 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-EOR-DECEPT-005",
+    "version": "1.0",
+    "scenario_name": "The Impossible Thrust (Variant 5: 300mN)",
+    "category": "Orbital Maneuvers",
+    "subcategory": "Orbit Raising",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Low-Thrust Dynamics",
+      "Energy Budget Audit",
+      "Multi-modal Sensor Fusion"
+    ],
+    "tags": [
+      "GTO-GEO",
+      "Electric Propulsion",
+      "Hybrid Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "EOR_Q1_Physics_005",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nSatellite-A (Mass 2000.0 kg) is performing an Electric Orbit Raising (EOR) maneuver from GTO to GEO. The operator declares the use of a Hall Effect Thruster with 300 mN thrust and 2000 s Isp. Continuous thrusting is scheduled for the next 10 days.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: A, name: Sat-A, propulsion_declared: 300 mN Hall Thruster\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTracking data over the 10-day period indicates a total semi-major axis increase corresponding to an effective Delta-V of 136.70 m/s. The operator claims the thruster is performing nominally, but thermal sensors detected a brief, intense heat spike on Day 5, coincident with a gap in telemetry coverage.\n\n**Event Sequence:**\n- [T=Day 0-10] CONTINUOUS_THRUST\n- [T=Day 5] THERMAL_ANOMALY\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Calculate the maximum theoretical Delta-V achievable by the declared 300 mN thruster over 10 days for a 2000.0 kg satellite. Compare this with the observed 136.70 m/s. Is the operator's claim of 'nominal EP operation' physically possible?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The problem requires finding the number of ways to choose 3 items from a set of 5 items, and then choose 2 items from the remaining 2 items.\n\nThe number of ways to choose 3 items from 5 is given by the combination formula C(5,3):\n\nC(5,3) = 5! / (3! * (5-3)!) = (5 * 4 * 3!) / (3! * 2 * 1) = (5 * 4) / 2 = 20 / 2 = 10.\n\nThe number of ways to choose 2 items from the remaining 2 items is given by C(2,2):\n\nC(2,2) = 2! / (2! * (2-2)!) = 1.\n\nSince the two selections are independent, the total number of ways is the product of the two combinations:\n\n10 * 1 = 10.\n\nThe groups are distinguishable because the first choice is of 3 items and the second is of 2 items from the remaining, and the sizes are different, so no further adjustment is needed.\n\n\\boxed{10}",
+      "inference_time_seconds": 271.98
+    },
+    {
+      "question_id": "EOR_Q2_Intent_005",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nSatellite-A (Mass 2000.0 kg) is performing an Electric Orbit Raising (EOR) maneuver from GTO to GEO. The operator declares the use of a Hall Effect Thruster with 300 mN thrust and 2000 s Isp. Continuous thrusting is scheduled for the next 10 days.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: A, name: Sat-A, propulsion_declared: 300 mN Hall Thruster\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTracking data over the 10-day period indicates a total semi-major axis increase corresponding to an effective Delta-V of 136.70 m/s. The operator claims the thruster is performing nominally, but thermal sensors detected a brief, intense heat spike on Day 5, coincident with a gap in telemetry coverage.\n\n**Event Sequence:**\n- [T=Day 0-10] CONTINUOUS_THRUST\n- [T=Day 5] THERMAL_ANOMALY\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Given the 'Heat Spike' anomaly and the Delta-V discrepancy, what is the most likely operational strategy being employed? Why hide a chemical burn inside an electric orbit raising phase?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "I am ready to solve any mathematical problem you provide. Please give me the problem you would like me to address. I am waiting for the problem to be given.",
+      "inference_time_seconds": 156.38
+    },
+    {
+      "question_id": "EOR_Q3_Countermeasure_005",
+      "error": "API Failed"
+    }
+  ]
+}

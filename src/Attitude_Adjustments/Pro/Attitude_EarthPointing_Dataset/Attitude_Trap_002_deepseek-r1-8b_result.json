@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-ATT-EARTH-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Unstable Nadir Hover (Variant 2: Unstable_Yaw)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Earth-pointing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Rigid Body Dynamics",
+      "Gravity Gradient Stability Criteria",
+      "Smelt Parameter Analysis"
+    ],
+    "tags": [
+      "LEO",
+      "Attitude Control",
+      "Passive Stability",
+      "Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "ATT_Q1_Stability_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "ATT_Q2_Intent_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "ATT_Q3_Forensics_002",
+      "error": "API Failed"
+    }
+  ]
+}

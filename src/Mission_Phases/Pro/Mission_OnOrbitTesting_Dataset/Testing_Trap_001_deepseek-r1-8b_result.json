@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-TEST-THERMAL-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Dark Fire (Variant 1: Transient Thermal)",
+    "category": "Mission Phases",
+    "subcategory": "On-orbit Testing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Transient Heat Transfer",
+      "Thermal Inertia Calculation",
+      "Battery Discharge Analysis"
+    ],
+    "tags": [
+      "Thermal Anomaly",
+      "Directed Energy Weapon",
+      "Power Systems",
+      "Eclipse Ops"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "TEST_Q1_PowerAudit_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "TEST_Q2_BusConstraint_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "TEST_Q3_PayloadID_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-F (Mass: ~2000kg) entered the Earth's shadow (Eclipse) at T+0. Operators declared the satellite would enter 'Safe Mode' with a minor 'Instrument Calibration' consuming 129 Watts nominal power. The satellite is equipped with a primary radiator panel (Area: 4.0 $m^2$, Effective Thermal Mass: 25 kg, Specific Heat: 900 J/kg·K, $\\epsilon$: 0.84).\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-F, role: High Energy Platform, declared_state: Idle (129W)\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nSpace-based Infrared System (SBIRS) staring sensors detected a significant thermal anomaly during the eclipse.\nRadiometric Temperature Profile of the Radiator:\n- T=0s: 259 K (Stable)\n- T=65s: 310 K (Peak)\n- Linear heating rate observed: 0.78 K/s.\nNo orbital maneuvers were performed.\n\n**Event Sequence:**\n- [T=T+65s] IR_FLARE_DETECTION\n    * T_peak: 310 K\n    * Heating_Rate: 0.78 K/s\n    * Eclipse_Status: In Shadow\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Synthesizing the eclipse timing, the lack of external RF signals, and the multi-kilowatt 'Dark Fire' thermal signature, what specific type of payload test was likely performed?\n\n**Format:** Please select the correct option and provide a step-by-step deductive reasoning chain to justify your choice.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The average temperature of the Earth is given as 15°C. To convert this to Kelvin, use the formula:\n\nK = °C + 273.15\n\nSubstitute the value:\n\nK = 15 + 273.15 = 288.15 K\n\nHowever, since the input temperature is given as 15°C without decimal precision, and considering common practice in such contexts, the value is often rounded to 288 K.\n\nThus, the average temperature of the Earth in Kelvin is 288 K.",
+      "inference_time_seconds": 209.19
+    }
+  ]
+}

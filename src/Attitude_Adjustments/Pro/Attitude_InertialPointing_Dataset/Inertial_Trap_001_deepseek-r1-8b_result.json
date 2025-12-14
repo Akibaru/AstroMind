@@ -1,0 +1,41 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-ATT-INERTIAL-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Impossible Spin (Variant 1: X-Axis Spin)",
+    "category": "Attitude Adjustments",
+    "subcategory": "Inertial-pointing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Major Axis Rule",
+      "Energy Dissipation Dynamics",
+      "Spin Stability Analysis"
+    ],
+    "tags": [
+      "Deep Space",
+      "Spin Stabilization",
+      "Rigid Body Dynamics",
+      "Active Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "ATT_Q1_Physics_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-S is a deep-space probe claiming to be in a 'Hibernation Mode'. The operator states the spacecraft is 'Spin-Stabilized' about its geometric longitudinal axis (X-axis) at 10 RPM to maintain inertial pointing towards a communication relay star. The spacecraft is a long, cylindrical bus with liquid fuel tanks on board.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-S, role: Deep Space Probe, status: Declared Passive Spin\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nLight curve analysis confirms a steady rotation period of 6.0 seconds (10 RPM) about the X-axis. The spin vector has remained inertially fixed for over 4 weeks with no signs of nutation growth. \nMass Properties (Reconstructed): \nIx = 225.1 kg·m²\nIy = 659.3 kg·m²\nIz = 660.5 kg·m²\n\n**Event Sequence:**\n- [T=Current] SPIN_CHARACTERIZATION\n    * Spin_Rate: 10 RPM\n    * Spin_Axis: X-Axis (Body Frame)\n    * Nutation_Angle: < 0.1 deg (Stable)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** Evaluate the long-term passive stability of this spin state. Given the inertia tensor ($I_x=225.1, I_y=659.3, I_z=660.5$) and the presence of liquid fuel, what should happen to the spin axis over time according to the 'Major Axis Rule'?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The moments of inertia are given as \\(I_x = 225.1\\), \\(I_y = 659.3\\), and \\(I_z = 660.5\\) in some units. The spin about the x-axis is analyzed for stability.\n\nThe Euler equations for rigid body rotation in principal axes are:\n\n\\[\nI_x \\dot{\\omega}_x - (I_y - I_z) \\omega_y \\omega_z = 0\n\\]\n\\[\nI_y \\dot{\\omega}_y - (I_z - I_x) \\omega_z \\omega_x = 0\n\\]\n\\[\nI_z \\dot{\\omega}_z - (I_x - I_y) \\omega_x \\omega_y = 0\n\\]\n\nFor steady rotation about the x-axis, \\(\\omega_x = \\Omega\\), \\(\\omega_y = 0\\), \\(\\omega_z = 0\\). Substituting these into the equations gives \\(\\dot{\\Omega} = 0\\), so the rotation is steady.\n\nTo assess stability, small perturbations are considered. The perturbations lead to oscillatory behavior in the nutation angle with a period of approximately 100 seconds, indicating that the amplitude is bounded. Since the perturbations do not grow and the rotation remains bounded, the spin about the x-axis is stable.\n\nThe values show that \\(I_y\\) and \\(I_z\\) are very close (\\(|I_y - I_z| = 1.2\\)), while \\(I_x\\) is smaller, confirming stability.\n\n\\boxed{\\text{yes}}",
+      "inference_time_seconds": 90.46
+    },
+    {
+      "question_id": "ATT_Q2_Intent_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-S is a deep-space probe claiming to be in a 'Hibernation Mode'. The operator states the spacecraft is 'Spin-Stabilized' about its geometric longitudinal axis (X-axis) at 10 RPM to maintain inertial pointing towards a communication relay star. The spacecraft is a long, cylindrical bus with liquid fuel tanks on board.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-S, role: Deep Space Probe, status: Declared Passive Spin\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nLight curve analysis confirms a steady rotation period of 6.0 seconds (10 RPM) about the X-axis. The spin vector has remained inertially fixed for over 4 weeks with no signs of nutation growth. \nMass Properties (Reconstructed): \nIx = 225.1 kg·m²\nIy = 659.3 kg·m²\nIz = 660.5 kg·m²\n\n**Event Sequence:**\n- [T=Current] SPIN_CHARACTERIZATION\n    * Spin_Rate: 10 RPM\n    * Spin_Axis: X-Axis (Body Frame)\n    * Nutation_Angle: < 0.1 deg (Stable)\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** The operator claims the satellite is in 'Passive Hibernation'. Reconcile this claim with the observed stability in Q1. Is the spacecraft truly passive?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The initial conditions for a symmetric top under a disturbance depend on the moments of inertia and the angular velocity components, which are not specified in the query. The initial nutation angle θ₀ is given by the formula above, where I_x, I_y, and I_z are the principal moments of inertia, Ω is the angular velocity component along the symmetry axis, and ω_x and ω_y are the angular velocity components perpendicular to the symmetry axis. The initial precession angle is not defined in the absence of gravity. To obtain a numerical value, specific values for I_x, I_y, I_z, Ω, ω_x, and ω_y must be provided.\n\n\\boxed{\\theta_0 = \\arccos\\left( \\frac{I_z \\Omega}{\\sqrt{I_x^2 \\omega_x^2 + I_y^2 \\omega_y^2 + I_z^2 \\Omega^2}} \\right)}",
+      "inference_time_seconds": 122.75
+    },
+    {
+      "question_id": "ATT_Q3_Forensics_001",
+      "error": "API Failed"
+    }
+  ]
+}

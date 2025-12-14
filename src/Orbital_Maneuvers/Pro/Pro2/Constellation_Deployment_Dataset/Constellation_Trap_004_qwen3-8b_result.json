@@ -1,0 +1,37 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-CONST-DEPLOY-004",
+    "version": "1.0",
+    "scenario_name": "The Rogue Walker Node (Variant 4: 346km Hold)",
+    "category": "Non-cooperative and Special Events",
+    "subcategory": "Constellation Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Differential Nodal Precession",
+      "Walker Constellation Phasing",
+      "Failure Mode Analysis"
+    ],
+    "tags": [
+      "LEO",
+      "J2 Perturbation",
+      "ASAT Prepositioning"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "CONST_Q1_Physics_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CONST_Q2_Intent_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "CONST_Q3_Forensics_004",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nMegaConstellation-Alpha is deploying a batch of 60 satellites into a Walker Delta pattern at 1183 km, 53.0° Inclination. The launch injection was into a parking orbit at 346 km. 59 satellites have successfully raised their orbits. One satellite, 'Sat-X', declared a propulsion failure and remains stranded in the 346 km parking orbit.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Sat-X, name: Alpha-Node-42 (Failed), status: Stuck in Parking Orbit, orbit: 346 km, 53.0°\n- actor_id: Target-HVA, name: SecureCom-1 (High Value Asset), orbit: 1183 km, 53.0°\n\n### 3. INTELLIGENCE REPORTS\nTarget-HVA is currently in a different orbital plane with a RAAN separation of 25.0° from the Alpha launch injection plane.\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nSat-X has maintained a stable altitude of 346 km for 14.9 days (projected). The operator claims it is passive debris due to failure.\n\n**Event Sequence:**\n- [T=T+0] INJECTION\n- [T=Current] STAGNATION\n\n\n---\n\n### 5. YOUR MISSION\nYou are a Principal Space Domain Awareness Analyst. Based strictly on the physics, orbital mechanics, and intelligence provided above, answer the following question.\n\n**Question:** If Sat-X were truly a 'failed' satellite with no propulsion, what secondary orbital signature would distinguish it from a 'controlled drift' operation, and how could we detect it?\n\n**Format:** Please provide a detailed quantitative analysis (including rough calculations where necessary) and a definitive qualitative conclusion.",
+      "model_name": "qwen3:8b",
+      "model_response": "### **Quantitative Analysis**\n\n#### **1. Orbital Decay of Sat-X (Passive Debris)**\nSat-X is stranded in a **346 km parking orbit** (semi-major axis $ a_1 = 6371 + 346 = 6717 $ km). The Target-HVA is in a **1183 km orbit** ($ a_2 = 6371 + 1183 = 7554 $ km). Using Kepler’s third law, the orbital period ratio is:\n$$\n\\frac{T_2}{T_1} = \\left( \\frac{a_2}{a_1} \\right)^{3/2} = \\left( \\frac{7554}{6717} \\right)^{3/2} \\approx 1.192\n$$\nThus, the Target’s orbital period is **~1.19 times longer** than Sat-X’s. \n\n**Atmospheric Drag and Decay Rate**:  \nSat-X experiences **higher atmospheric drag** at 346 km compared to the Target at 1183 km. The decay time for a satellite in LEO depends on its ballistic coefficient (mass/area). For a typical satellite with a ballistic coefficient of ~100 kg/m², the decay time at 346 km is approximately **~1–2 months** (depending on solar activity). Over 14.9 days (projected), Sat-X would have **lost ~10–20% of its orbital energy**, leading to a **reduction in semi-major axis**. \n\n**Decay Signature**:  \n- **Semi-Major Axis (a)**: Decreases due to drag.  \n- **Orbital Period (T)**: Decreases proportionally to $ a^{3/2} $.  \n- **Altitude**: Drops by ~10–20% over 14.9 days.  \n\n#### **2. Controlled Drift (Propelled Adjustment)**\nIf Sat-X were under controlled drift, it would require **propulsion to adjust its orbit**. This would manifest as:  \n- **Semi-Major Axis (a)**: Increase (to reach 1183 km) or decrease (to lower orbit).  \n- **Orbital Period (T)**: Corresponding change (e.g., ~1.19 times longer for 1183 km).  \n- **RAAN (Right Ascension of the Ascending Node)**: Adjusted via thrust, potentially aligning with the Target’s constellation.  \n\n**Key Contrast**:  \n- **Passive Decay**: Natural, gradual changes in $ a $, $ T $, and altitude.  \n- **Controlled Drift**: Sudden or deliberate adjustments in orbital parameters, requiring propulsion.  \n\n---\n\n### **Secondary Orbital Signature: Natural Decay vs. Propelled Adjustment**\n\n#### **1. Decay of Semi-Major Axis**\n- **Passive Debris**: Sat-X’s semi-major axis decreases due to atmospheric drag. Over 14.9 days, this would result in a **~10–20% reduction in $ a $** (from 6717 km to ~5980–6050 km).  \n- **Controlled Drift**: Requires propulsion to adjust $ a $, which would not occur naturally.  \n\n#### **2. Orbital Period Changes**\n- **Passive Debris**: $ T $ decreases as $ a $ shrinks. For example, if $ a $ drops by 10%, $ T $ would decrease by ~5% (since $ T \\propto a^{3/2} $).  \n- **Controlled Drift**: $ T $ would change only if propulsion alters $ a $, which would require active intervention.  \n\n#### **3. Altitude and Drag**\n- **Passive Debris**: Sat-X’s altitude decreases, increasing drag and accelerating decay.  \n- **Controlled Drift**: Propulsion could counteract drag, maintaining altitude or adjusting it intentionally.  \n\n---\n\n### **Conclusion**\n\nThe **secondary orbital signature** distinguishing Sat-X as passive debris from a controlled drift is the **natural decay of its semi-major axis and orbital period** due to atmospheric drag. Over time, this decay would be detectable through:  \n- **Reduction in altitude** (from 346 km to ~300–320 km).  \n- **Shortened orbital period** (from ~93 minutes to ~88–90 minutes).  \n- **Gradual alignment with LEO decay models** (e.g., NASA’s JPL Horizons or satellite tracking systems).  \n\nIf Sat-X were under controlled drift, it would require **propulsion to adjust its orbit**, which is inconsistent with the operator’s claim of passive debris. Thus, the **presence of natural decay** is the key differentiator.",
+      "inference_time_seconds": 42.65
+    }
+  ]
+}
