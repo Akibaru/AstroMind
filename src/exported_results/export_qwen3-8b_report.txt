@@ -1,0 +1,18 @@
+==================================================
+🛸 AstroMind Evaluation Report: export_qwen3-8b.json
+==================================================
+
+[Intent Tasks] (N=244)
+  • Accuracy: 45.08%
+
+[Parameter Tasks] (N=118)
+  • Median RE: 0.0483
+  • Mean RE:   1.5044
+
+[Threat Tasks] (N=3)
+  • F1 Proxy:  0.00
+
+[Reasoning Quality] (All Tasks)
+logical_coherence         3.33
+physical_soundness        3.28
+reasoning_completeness    2.56

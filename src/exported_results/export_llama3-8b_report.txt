@@ -1,0 +1,18 @@
+==================================================
+🛸 AstroMind Evaluation Report: export_llama3-8b.json
+==================================================
+
+[Intent Tasks] (N=252)
+  • Accuracy: 13.49%
+
+[Parameter Tasks] (N=145)
+  • Median RE: 0.9119
+  • Mean RE:   3.2338
+
+[Threat Tasks] (N=2)
+  • F1 Proxy:  0.00
+
+[Reasoning Quality] (All Tasks)
+logical_coherence         2.25
+physical_soundness        1.74
+reasoning_completeness    1.54
