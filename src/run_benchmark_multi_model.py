@@ -7,14 +7,16 @@ from tqdm import tqdm
 # --- 核心配置区域 ---
 # 在这里填入你想测试的所有模型列表
 TARGET_MODELS = [
-    "llama3:8b",
-    # "llama3:70b",
-    "qwen3:8b",
-    "qwen3:32b",
-    "deepseek-r1:8b",
-    "mistral:7b",
-    "gpt-oss:20b",
-    # "gemma2:27b",  # 显存够的话可以加大的
+    # "llama3:8b",
+    # "qwen3:8b",
+    # "qwen3:32b",
+    # "deepseek-r1:8b",
+    # "mistral:7b",
+    # "gpt-oss:20b",
+    # 第二批
+    "gemma3:4b",
+    "gemma3:27b",
+    "qwq:32b"
 ]
 
 TARGET_DIR_KEYWORD = "Pro"           # 目标文件夹关键词
