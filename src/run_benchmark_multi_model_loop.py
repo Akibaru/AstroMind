@@ -7,12 +7,16 @@ from tqdm import tqdm
 # --- 核心配置区域 ---
 # 在这里填入你想测试的所有模型列表
 TARGET_MODELS = [
-    # "llama3:8b",
-    # "qwen2.5:7b",
-    "qwen2.5:32b",
-    "deepseek-r1:8b", 
-    "gemma2:9b",
-    "gemma2:27b",
+    "llama3:8b",
+    "qwen3:8b",
+    # "qwen3:32b",
+    "deepseek-r1:8b",
+    # "mistral:7b",
+    # "gpt-oss:20b",
+    # 第二批
+    # "gemma3:4b",
+    # "gemma3:27b",
+    # "qwq:32b"
 ]
 
 TARGET_DIR_KEYWORD = "Pro"           # 目标文件夹关键词
@@ -109,7 +113,7 @@ def call_ollama_api(prompt, model_name):
             {"role": "user", "content": prompt}
         ],
         "stream": False,
-        "options": {"temperature": 0.1, "num_ctx": 8192} 
+        "options": {"temperature": 0.2, "num_ctx": 8192} 
     }
     try:
         response = requests.post(OLLAMA_API_URL, json=payload, timeout=300)
