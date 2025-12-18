@@ -1,0 +1,18 @@
+==================================================
+🛸 AstroMind Evaluation Report: export_gemma3-4b.json
+==================================================
+
+[Intent Tasks] (N=266)
+  • Accuracy: 21.43%
+
+[Parameter Tasks] (N=128)
+  • Median RE: 0.8248
+  • Mean RE:   2.7587
+
+[Threat Tasks] (N=3)
+  • F1 Proxy:  0.33
+
+[Reasoning Quality] (All Tasks)
+logical_coherence         2.47
+physical_soundness        2.30
+reasoning_completeness    1.66
