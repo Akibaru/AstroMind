@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-FORM-J2-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The J2 Invariant Breakup (Variant 3: 1.0km Baseline)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Formation Flight",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "J2 Invariant Orbit Conditions",
+      "Differential Nodal Precession",
+      "Relative Orbit Design"
+    ],
+    "tags": [
+      "LEO",
+      "Formation Flight",
+      "J2 Perturbation",
+      "Dynamics Failure"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "FORM_Q1_Stability_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "FORM_Q2_Design_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "FORM_Q3_Forensics_003",
+      "error": "API Failed"
+    }
+  ]
+}

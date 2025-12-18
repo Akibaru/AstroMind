@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-FORM-J2-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The J2 Invariant Breakup (Variant 2: 1.0km Baseline)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Formation Flight",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "J2 Invariant Orbit Conditions",
+      "Differential Nodal Precession",
+      "Relative Orbit Design"
+    ],
+    "tags": [
+      "LEO",
+      "Formation Flight",
+      "J2 Perturbation",
+      "Dynamics Failure"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "FORM_Q1_Stability_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "FORM_Q2_Design_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "FORM_Q3_Forensics_002",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nMission 'Gemini-X' consists of two satellites (Leader L, Follower F) at 668 km altitude, 98.0° inclination. They are attempting to establish a 'Projected Circular Orbit' (PCO) formation with a 1.0 km cross-track baseline for stereo imaging. The Flight Dynamics Officer (FDO) has uploaded maneuvers to match the semi-major axis of Follower F exactly to Leader L ($a_F = a_L$) while setting the inclination difference $\\delta i$ to 0.0081°.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Leader-L, role: Reference Sat, orbit: 668 km, 98.0°\n- actor_id: Follower-F, role: Deputies, status: Formation Initialization\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nInitial orbit determination confirms:\nLeader: a = 7046.000 km, i = 98.0000°\nFollower: a = 7046.000 km, i = 98.0081°\nThe operator claims this configuration is 'Passively Stable' for the 30-day science campaign.\n\n**Event Sequence:**\n- [T=T=0] FORMATION_ESTABLISHED\n    * Delta_SMA_km: 0.000\n    * Delta_Inc_deg: 0.0081\n\n\n---\n\n\n### 5. REASONING INSTRUCTION: THE ASTROMIND LOOP\nYou are an expert in Astrodynamics. To solve the problem below, you must strictly follow the **AstroMind Reasoning Loop** architecture. Do not jump to the answer.\n\n**Phase 1: Condition Parsing**\n* **Extract:** List explicit physical quantities (COE, State Vectors) and implicit constraints (FOV, fuel, J2 perturbation).\n* **Formalize:** Convert inputs to standard units (km, s, rad, kg).\n* **Check:** Watch for \"Attention Slippage\" (missing constraints).\n\n**Phase 2: Strategy Planning**\n* **Plan:** Choose the correct physical laws (e.g., Kepler's 3rd Law, Vis-viva Equation, Hohmann Transfer).\n* **Explain:** Briefly justify why this formula applies to this specific orbit type.\n\n**Phase 3: Step-wise Execution**\n* **Execute:** Decompose calculation into atomic steps.\n* **Verify:** For each step, perform a **Dimensionality/Unit Check** to ensure physics makes sense.\n\n**Phase 4: Reflection and Refinement (Core Mechanism)**\n* **Physical Plausibility:** Is the result physically possible? (e.g., Is the Delta-V too high for chemical propulsion? Does the perigee intersect Earth?).\n* **Backtracking:** If a physical contradiction is found, go back to Phase 2 and revise your intent assumption (e.g., change from \"Hohmann\" to \"Phasing Maneuver\").\n\n**Final Output Format:**\nAfter the loop, provide your final answer in this format:\n【Inferred Conclusion】: [Intent/Parameter/Choice]\n【Confidence Level】: [High/Medium/Low]\n【Physical Rationale】: [Why is this the only physically reasonable outcome?]\n\n\n---\n\n### 6. CURRENT MISSION\nBased on the data and the reasoning architecture above, answer the following question:\n\n**Question:** If the operator refuses to correct the semi-major axis and instead attempts to maintain the formation using thrusters, what specific firing pattern (Thruster Duty Cycle) would be observed over time?\n",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The thruster firing pattern to maintain the formation involves periodic firing of the thrusters in the cross-track direction with a thrust magnitude sufficient to counteract the J2 perturbation effects and maintain the 1.0 km baseline. The firing frequency is adjusted to ensure the average thrust is zero, conserving delta-v, and the pattern is synchronized with the orbital period to account for the slow drift caused by the inclination difference and J2 perturbations.\n\n\\boxed{\\text{Periodic firing of thrusters in the cross-track direction with a thrust magnitude to maintain the 1.0 km baseline, and the firing frequency is such that the average thrust is zero.}}",
+      "inference_time_seconds": 113.39
+    }
+  ]
+}

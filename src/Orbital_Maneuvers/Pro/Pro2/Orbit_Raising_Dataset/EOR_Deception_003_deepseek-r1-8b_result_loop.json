@@ -1,0 +1,34 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-OM-EOR-DECEPT-003",
+    "version": "1.0",
+    "scenario_name": "The Impossible Thrust (Variant 3: 300mN)",
+    "category": "Orbital Maneuvers",
+    "subcategory": "Orbit Raising",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Low-Thrust Dynamics",
+      "Energy Budget Audit",
+      "Multi-modal Sensor Fusion"
+    ],
+    "tags": [
+      "GTO-GEO",
+      "Electric Propulsion",
+      "Hybrid Deception"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "EOR_Q1_Physics_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EOR_Q2_Intent_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "EOR_Q3_Countermeasure_003",
+      "error": "API Failed"
+    }
+  ]
+}

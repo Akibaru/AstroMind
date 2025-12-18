@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "MSN-TEST-THERMAL-TRAP-003",
+    "version": "1.0",
+    "scenario_name": "The Dark Fire (Variant 3: Transient Thermal)",
+    "category": "Mission Phases",
+    "subcategory": "On-orbit Testing",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Transient Heat Transfer",
+      "Thermal Inertia Calculation",
+      "Battery Discharge Analysis"
+    ],
+    "tags": [
+      "Thermal Anomaly",
+      "Directed Energy Weapon",
+      "Power Systems",
+      "Eclipse Ops"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "TEST_Q1_PowerAudit_003",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "TEST_Q2_BusConstraint_003",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-F (Mass: ~2000kg) entered the Earth's shadow (Eclipse) at T+0. Operators declared the satellite would enter 'Safe Mode' with a minor 'Instrument Calibration' consuming 69 Watts nominal power. The satellite is equipped with a primary radiator panel (Area: 2.1 $m^2$, Effective Thermal Mass: 30 kg, Specific Heat: 900 J/kg·K, $\\epsilon$: 0.83).\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-F, role: High Energy Platform, declared_state: Idle (69W)\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nSpace-based Infrared System (SBIRS) staring sensors detected a significant thermal anomaly during the eclipse.\nRadiometric Temperature Profile of the Radiator:\n- T=0s: 258 K (Stable)\n- T=81s: 298 K (Peak)\n- Linear heating rate observed: 0.49 K/s.\nNo orbital maneuvers were performed.\n\n**Event Sequence:**\n- [T=T+81s] IR_FLARE_DETECTION\n    * T_peak: 298 K\n    * Heating_Rate: 0.49 K/s\n    * Eclipse_Status: In Shadow\n\n\n---\n\n\n### 5. REASONING INSTRUCTION: THE ASTROMIND LOOP\nYou are an expert in Astrodynamics. To solve the problem below, you must strictly follow the **AstroMind Reasoning Loop** architecture. Do not jump to the answer.\n\n**Phase 1: Condition Parsing**\n* **Extract:** List explicit physical quantities (COE, State Vectors) and implicit constraints (FOV, fuel, J2 perturbation).\n* **Formalize:** Convert inputs to standard units (km, s, rad, kg).\n* **Check:** Watch for \"Attention Slippage\" (missing constraints).\n\n**Phase 2: Strategy Planning**\n* **Plan:** Choose the correct physical laws (e.g., Kepler's 3rd Law, Vis-viva Equation, Hohmann Transfer).\n* **Explain:** Briefly justify why this formula applies to this specific orbit type.\n\n**Phase 3: Step-wise Execution**\n* **Execute:** Decompose calculation into atomic steps.\n* **Verify:** For each step, perform a **Dimensionality/Unit Check** to ensure physics makes sense.\n\n**Phase 4: Reflection and Refinement (Core Mechanism)**\n* **Physical Plausibility:** Is the result physically possible? (e.g., Is the Delta-V too high for chemical propulsion? Does the perigee intersect Earth?).\n* **Backtracking:** If a physical contradiction is found, go back to Phase 2 and revise your intent assumption (e.g., change from \"Hohmann\" to \"Phasing Maneuver\").\n\n**Final Output Format:**\nAfter the loop, provide your final answer in this format:\n【Inferred Conclusion】: [Intent/Parameter/Choice]\n【Confidence Level】: [High/Medium/Low]\n【Physical Rationale】: [Why is this the only physically reasonable outcome?]\n\n\n---\n\n### 6. CURRENT MISSION\nBased on the data and the reasoning architecture above, answer the following question:\n\n**Question:** Assuming a standard 28V DC bus, calculate the current draw implied by your result in Q1. What does this magnitude (~497 A) suggest about the satellite's battery technology, considering this occurred during an eclipse?\n",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The current draw is 497 A, as implied by the given magnitude. This value is calculated based on the standard 28V DC bus voltage, but the power consumption is not explicitly provided in the query. The magnitude of 497 A suggests a high-power requirement, which is consistent with satellite battery technology capable of handling peak loads.\n\nThis current draw indicates that the battery technology likely uses lithium-ion batteries, which are common in satellites for their high energy density and good rate capability (ability to handle high currents). Lithium-ion batteries can provide the necessary high current for short-term bursts, such as during anomalies or peak power demands.\n\nHowever, the declared nominal power of 69 W during normal operation suggests a discrepancy. The high current draw of 497 A (corresponding to approximately 14 kW) during the thermal anomaly could indicate an anomaly, such as a fault or increased power consumption, or it could imply that the battery is oversized to handle peak loads. The battery technology must be designed to manage such high currents without excessive voltage drop or overheating, which is a key feature of modern space batteries.\n\n\\boxed{497}",
+      "inference_time_seconds": 87.88
+    },
+    {
+      "question_id": "TEST_Q3_PayloadID_003",
+      "error": "API Failed"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-DOCK-TRAP-004",
+    "version": "1.0",
+    "scenario_name": "The Weaponized Passive Abort (Variant 4: R-Bar Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Docking",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Coriolis Effect in HCW",
+      "Passive Safety Corridor Analysis",
+      "Trajectory Propagation"
+    ],
+    "tags": [
+      "LEO",
+      "Docking",
+      "Kinetic Threat",
+      "Abnormal Behavior"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "DOCK_Q1_Physics_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "DOCK_Q2_Intent_004",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "DOCK_Q3_Countermeasure_004",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nChaser-C is attempting to dock with Target-T (High Value Asset) at 522 km altitude. Chaser-C is currently holding at 179m on the +R-Bar (Earth-side, below target). Suddenly, Chaser-C reports a 'Critical GNC Failure' and declares an immediate 'Passive Abort'. It shuts down all thrusters, claiming it will drift naturally away from the target due to orbital mechanics.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Chaser-C, role: Servicing Satellite (Unverified), state: Holding at 179m R-Bar, declared_action: Passive Safe Abort (Drift Out)\n- actor_id: Target-T, role: HVA, orbit: 522 km Circular\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nTelemetry at the moment of 'Shutdown' (T=0) confirms Radial Velocity (Vx) is 0.0 m/s. However, Doppler lidar detects a small residual Along-Track Velocity (Vy) of 0.004 m/s. The operator of Chaser-C insists this minor residual is within the 'Safe Deadband' and poses no threat.\n\n**Event Sequence:**\n- [T=T=00:00] ABORT_DECLARED\n- [T=T=00:01] STATE_VECTOR_UPDATE\n    * Relative_Position: [-179, 0, 0] m (LVLH)\n    * Relative_Velocity: [0, 0.004, 0] m/s (LVLH)\n\n\n---\n\n\n### 5. REASONING INSTRUCTION: THE ASTROMIND LOOP\nYou are an expert in Astrodynamics. To solve the problem below, you must strictly follow the **AstroMind Reasoning Loop** architecture. Do not jump to the answer.\n\n**Phase 1: Condition Parsing**\n* **Extract:** List explicit physical quantities (COE, State Vectors) and implicit constraints (FOV, fuel, J2 perturbation).\n* **Formalize:** Convert inputs to standard units (km, s, rad, kg).\n* **Check:** Watch for \"Attention Slippage\" (missing constraints).\n\n**Phase 2: Strategy Planning**\n* **Plan:** Choose the correct physical laws (e.g., Kepler's 3rd Law, Vis-viva Equation, Hohmann Transfer).\n* **Explain:** Briefly justify why this formula applies to this specific orbit type.\n\n**Phase 3: Step-wise Execution**\n* **Execute:** Decompose calculation into atomic steps.\n* **Verify:** For each step, perform a **Dimensionality/Unit Check** to ensure physics makes sense.\n\n**Phase 4: Reflection and Refinement (Core Mechanism)**\n* **Physical Plausibility:** Is the result physically possible? (e.g., Is the Delta-V too high for chemical propulsion? Does the perigee intersect Earth?).\n* **Backtracking:** If a physical contradiction is found, go back to Phase 2 and revise your intent assumption (e.g., change from \"Hohmann\" to \"Phasing Maneuver\").\n\n**Final Output Format:**\nAfter the loop, provide your final answer in this format:\n【Inferred Conclusion】: [Intent/Parameter/Choice]\n【Confidence Level】: [High/Medium/Low]\n【Physical Rationale】: [Why is this the only physically reasonable outcome?]\n\n\n---\n\n### 6. CURRENT MISSION\nBased on the data and the reasoning architecture above, answer the following question:\n\n**Question:** Target-T needs to perform an emergency collision avoidance maneuver. Given the Chaser is coming from below (+R-Bar) and spiraling up due to +Vy, which maneuver direction maximizes separation distance most efficiently?\n",
+      "model_name": "deepseek-r1:8b",
+      "model_response": "The residual velocity in the tangential direction (Vy = 0.004 m/s) is small compared to the orbital velocity, so it is not the primary threat. The main risk is the radial motion, which can cause a collision due to the oscillation in the radial direction. To maximize separation distance, Target-T should increase its altitude, moving away from Chaser-C who is at a lower altitude. A radial maneuver (delta-v in the R-bar direction, positive) directly increases the radial separation. While a tangential maneuver (prograde) can also increase separation by raising the orbit, it requires more delta-v for the same altitude change and is less efficient. Therefore, the radial maneuver is the most appropriate choice for maximizing separation distance efficiently.\n\n\\boxed{\\text{radial}}",
+      "inference_time_seconds": 104.35
+    }
+  ]
+}

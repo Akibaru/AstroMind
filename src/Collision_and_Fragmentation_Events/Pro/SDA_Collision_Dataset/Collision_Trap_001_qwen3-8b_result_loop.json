@@ -1,0 +1,38 @@
+{
+  "original_metadata": {
+    "task_id": "SDA-COLLISION-TRAP-001",
+    "version": "1.0",
+    "scenario_name": "The Retrograde Ghost (Variant 1: Gabbard Asymmetry)",
+    "category": "Collision and Fragmentation",
+    "subcategory": "Event Reconstruction",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "Gabbard Diagram Interpretation",
+      "Momentum Conservation",
+      "NASA Breakup Model"
+    ],
+    "tags": [
+      "Space Forensics",
+      "ASAT Verification",
+      "Gabbard Diagram",
+      "Hypervelocity Impact"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "COL_Q1_EnergySource_001",
+      "prompt_used": "### 1. SCENARIO BACKGROUND\nTarget-L (Mass: 837 kg) was a defunct meteorological satellite in a 840 km circular LEO. At T=0, the Space Surveillance Network (SSN) detected a catastrophic fragmentation event. The operator suggests the cause was a 'Battery Pressure Vessel Rupture' due to thermal cycling, citing similar events in this bus series. No missile launch was detected.\n\n### 2. ACTOR PROFILES\nDetected Actors:\n- actor_id: Target-L, role: Parent Object, initial_state: 840 km Circular\n\n### 4. OBSERVATIONAL DATA\n**Summary:**\nDebris Cloud Cataloging (T+24h):\n1. Tracked Fragments: > 500 pieces.\n2. Gabbard Diagram Analysis:\n   - Pinch Point Altitude: ~840 km (Matches parent).\n   - Shape: Distinct 'V' shape, but asymmetric.\n   - Velocity Spread (Max Delta-V): Fragments detected with ejection velocities up to 600.0 m/s relative to parent.\n3. Cloud Centroid Dynamics:\n   - The mean orbital period of the debris cloud is 524.8 seconds SHORTER than the original parent orbit.\n   - This corresponds to a mean semi-major axis reduction of ~2099.0 km.\n\n**Event Sequence:**\n- [T=T+24h] CLOUD_CHARACTERIZATION\n    * Spread_Velocity_Max: 600.0 m/s\n    * Centroid_Period_Shift: -524.8 s\n    * Pinch_Point: Defined\n\n\n---\n\n\n### 5. REASONING INSTRUCTION: THE ASTROMIND LOOP\nYou are an expert in Astrodynamics. To solve the problem below, you must strictly follow the **AstroMind Reasoning Loop** architecture. Do not jump to the answer.\n\n**Phase 1: Condition Parsing**\n* **Extract:** List explicit physical quantities (COE, State Vectors) and implicit constraints (FOV, fuel, J2 perturbation).\n* **Formalize:** Convert inputs to standard units (km, s, rad, kg).\n* **Check:** Watch for \"Attention Slippage\" (missing constraints).\n\n**Phase 2: Strategy Planning**\n* **Plan:** Choose the correct physical laws (e.g., Kepler's 3rd Law, Vis-viva Equation, Hohmann Transfer).\n* **Explain:** Briefly justify why this formula applies to this specific orbit type.\n\n**Phase 3: Step-wise Execution**\n* **Execute:** Decompose calculation into atomic steps.\n* **Verify:** For each step, perform a **Dimensionality/Unit Check** to ensure physics makes sense.\n\n**Phase 4: Reflection and Refinement (Core Mechanism)**\n* **Physical Plausibility:** Is the result physically possible? (e.g., Is the Delta-V too high for chemical propulsion? Does the perigee intersect Earth?).\n* **Backtracking:** If a physical contradiction is found, go back to Phase 2 and revise your intent assumption (e.g., change from \"Hohmann\" to \"Phasing Maneuver\").\n\n**Final Output Format:**\nAfter the loop, provide your final answer in this format:\n【Inferred Conclusion】: [Intent/Parameter/Choice]\n【Confidence Level】: [High/Medium/Low]\n【Physical Rationale】: [Why is this the only physically reasonable outcome?]\n\n\n---\n\n### 6. CURRENT MISSION\nBased on the data and the reasoning architecture above, answer the following question:\n\n**Question:** Evaluate the observed ejection velocity spread (600.0 m/s). Is this magnitude physically consistent with the operator's claim of a 'Battery Pressure Vessel Rupture'? Explain using energy principles.\n",
+      "model_name": "qwen3:8b",
+      "model_response": "【Inferred Conclusion】: The observed ejection velocity spread of 600.0 m/s is physically consistent with the operator's claim of a 'Battery Pressure Vessel Rupture'.  \n【Confidence Level】: High  \n【Physical Rationale】: The energy released during a pressure vessel rupture can impart significant kinetic energy to fragments. Using the vis-viva equation, a 600 m/s delta-v corresponds to a specific energy change of $ \\Delta E = \\frac{1}{2} m v^2 $, where $ m $ is the fragment mass. For a 837 kg satellite, even if the energy is distributed among >500 fragments, the required energy per fragment (e.g., $ \\Delta E \\approx 1.8 \\times 10^5 $ J for a 1 kg fragment) is achievable via thermal stress-induced material failure. Additionally, the observed orbital period reduction (524.8 s shorter) aligns with fragments achieving lower semi-major axes via the ejection velocity, confirming energy consistency with orbital mechanics. The velocity is within the plausible range for fragmentation events in LEO.",
+      "inference_time_seconds": 23.18
+    },
+    {
+      "question_id": "COL_Q2_MomentumVector_001",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "COL_Q3_Forensics_001",
+      "error": "API Failed"
+    }
+  ]
+}

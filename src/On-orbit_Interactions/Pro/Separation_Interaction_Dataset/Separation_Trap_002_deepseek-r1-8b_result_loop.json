@@ -1,0 +1,35 @@
+{
+  "original_metadata": {
+    "task_id": "BHV-RPO-SEP-TRAP-002",
+    "version": "1.0",
+    "scenario_name": "The Boomerang Deployment (Variant 2: Radial Trap)",
+    "category": "On-orbit Interactions",
+    "subcategory": "Separation / Deployment",
+    "difficulty": "Grandmaster",
+    "required_reasoning": [
+      "HCW Secular Drift Analysis",
+      "Deployment Vector Verification",
+      "Re-contact Risk Assessment"
+    ],
+    "tags": [
+      "LEO",
+      "Deployment",
+      "Collision Risk",
+      "GNC Failure"
+    ]
+  },
+  "results": [
+    {
+      "question_id": "SEP_Q1_Physics_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SEP_Q2_Risk_002",
+      "error": "API Failed"
+    },
+    {
+      "question_id": "SEP_Q3_Countermeasure_002",
+      "error": "API Failed"
+    }
+  ]
+}
