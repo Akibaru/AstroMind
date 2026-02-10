@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroMind Event Taxonomy - Network</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.1em;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .network-container {
+            width: 100%;
+            height: 900px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .connection-line {
+            stroke: #95a5a6;
+            stroke-width: 1.5;
+            stroke-opacity: 0.5;
+            fill: none;
+        }
+
+        .category-circle {
+            stroke: white;
+            stroke-width: 4;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        .category-text {
+            font-size: 14px;
+            font-weight: 700;
+            fill: white;
+            text-anchor: middle;
+            dominant-baseline: middle;
+        }
+
+        .subcategory-circle {
+            stroke: white;
+            stroke-width: 2.5;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
+        }
+
+        .subcategory-text {
+            font-size: 11px;
+            font-weight: 600;
+            fill: white;
+            text-anchor: middle;
+            dominant-baseline: middle;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .legend-color {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>AstroMind Spacecraft Event Taxonomy Network</h1>
+        <p class="subtitle">Hierarchical Classification of 8 Categories and 33 Subcategories</p>
+        <div class="controls">
+            <button class="download-btn" onclick="downloadAsPNG()">📥 Download as PNG</button>
+        </div>
+        <div class="network-container" id="networkCanvas">
+            <svg id="networkSVG"></svg>
+        </div>
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #37A2DA;"></div><span>Orbital Maneuvers (15.2%)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #32C5E9;"></div><span>On-orbit Interactions (12.1%)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #E062AE;"></div><span>Non-cooperative (18.2%)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #9FE6B8;"></div><span>Attitude (12.1%)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #FFDB5C;"></div><span>Mission Phases (15.2%)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #fb7293;"></div><span>Collision (9.1%)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ff9f7f;"></div><span>Deployments (12.1%)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #9d96f5;"></div><span>Anomalies (6.1%)</span>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        const categories = [
+            {
+                name: 'Orbital\nManeuvers', percentage: 15.2, color: '#37A2DA', position: { x: 20, y: 25 },
+                subcategories: [
+                    { name: 'Station-\nkeeping', position: { x: 12, y: 15 } },
+                    { name: 'Orbit\nRaising', position: { x: 8, y: 28 } },
+                    { name: 'Orbit\nLowering', position: { x: 14, y: 38 } },
+                    { name: 'Plane\nChanges', position: { x: 28, y: 16 } },
+                    { name: 'Phasing', position: { x: 30, y: 32 } }
+                ]
+            },
+            {
+                name: 'On-orbit\nInteract.', percentage: 12.1, color: '#32C5E9', position: { x: 50, y: 15 },
+                subcategories: [
+                    { name: 'RPO', position: { x: 46, y: 7 } },
+                    { name: 'Docking', position: { x: 56, y: 7 } },
+                    { name: 'Formation\nFlight', position: { x: 60, y: 18 } },
+                    { name: 'Separation', position: { x: 42, y: 22 } }
+                ]
+            },
+            {
+                name: 'Non-\ncooperative', percentage: 18.2, color: '#E062AE', position: { x: 80, y: 25 },
+                subcategories: [
+                    { name: 'RPO\nSurveil.', position: { x: 88, y: 14 } },
+                    { name: 'Kinetic\nASAT', position: { x: 92, y: 26 } },
+                    { name: 'Co-orb.\nASAT', position: { x: 88, y: 38 } },
+                    { name: 'Payload\nManip.', position: { x: 74, y: 36 } },
+                    { name: 'Capture', position: { x: 72, y: 20 } },
+                    { name: 'EVA', position: { x: 78, y: 46 } }
+                ]
+            },
+            {
+                name: 'Attitude\nAdjust.', percentage: 12.1, color: '#9FE6B8', position: { x: 25, y: 60 },
+                subcategories: [
+                    { name: 'Earth\npoint', position: { x: 16, y: 52 } },
+                    { name: 'Inertial\npoint', position: { x: 14, y: 68 } },
+                    { name: 'Target\nTrack', position: { x: 32, y: 52 } },
+                    { name: 'Moment.\nMgmt', position: { x: 34, y: 68 } }
+                ]
+            },
+            {
+                name: 'Mission\nPhases', percentage: 15.2, color: '#FFDB5C', position: { x: 50, y: 68 },
+                subcategories: [
+                    { name: 'LEOP', position: { x: 43, y: 58 } },
+                    { name: 'Testing', position: { x: 46, y: 78 } },
+                    { name: 'Operat.', position: { x: 56, y: 58 } },
+                    { name: 'Extended', position: { x: 58, y: 75 } },
+                    { name: 'Deorbit', position: { x: 50, y: 85 } }
+                ]
+            },
+            {
+                name: 'Collision\nEvents', percentage: 9.1, color: '#fb7293', position: { x: 75, y: 65 },
+                subcategories: [
+                    { name: 'Collision', position: { x: 82, y: 57 } },
+                    { name: 'Disinte-\ngration', position: { x: 82, y: 73 } },
+                    { name: 'Debris', position: { x: 68, y: 68 } }
+                ]
+            },
+            {
+                name: 'Deploy-\nments', percentage: 12.1, color: '#ff9f7f', position: { x: 38, y: 42 },
+                subcategories: [
+                    { name: 'Solar\nPanel', position: { x: 32, y: 45 } },
+                    { name: 'Antenna', position: { x: 44, y: 38 } },
+                    { name: 'Comp.\nDeploy', position: { x: 38, y: 52 } },
+                    { name: 'Sat.Sep.', position: { x: 48, y: 48 } }
+                ]
+            },
+            {
+                name: 'Anomalies', percentage: 6.1, color: '#9d96f5', position: { x: 62, y: 45 },
+                subcategories: [
+                    { name: 'Subsystem', position: { x: 58, y: 36 } },
+                    { name: 'Environ.', position: { x: 68, y: 50 } }
+                ]
+            }
+        ];
+
+        function generateNetwork() {
+            const svg = document.getElementById('networkSVG');
+            const container = document.getElementById('networkCanvas');
+            const width = container.offsetWidth;
+            const height = container.offsetHeight;
+            svg.innerHTML = '';
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+            const baseSize = 85;
+            const maxSize = 130;
+
+            // Draw connections
+            categories.forEach(cat => {
+                const parentX = (cat.position.x / 100) * width;
+                const parentY = (cat.position.y / 100) * height;
+                cat.subcategories.forEach(sub => {
+                    const subX = (sub.position.x / 100) * width;
+                    const subY = (sub.position.y / 100) * height;
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('class', 'connection-line');
+                    line.setAttribute('x1', parentX);
+                    line.setAttribute('y1', parentY);
+                    line.setAttribute('x2', subX);
+                    line.setAttribute('y2', subY);
+                    g.appendChild(line);
+                });
+            });
+
+            // Draw subcategories
+            categories.forEach(cat => {
+                const parentSize = Math.min((cat.percentage / 100) * baseSize * 10, maxSize);
+                const subSize = parentSize * 0.42;
+                cat.subcategories.forEach(sub => {
+                    const subX = (sub.position.x / 100) * width;
+                    const subY = (sub.position.y / 100) * height;
+                    const subGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    circle.setAttribute('class', 'subcategory-circle');
+                    circle.setAttribute('cx', subX);
+                    circle.setAttribute('cy', subY);
+                    circle.setAttribute('r', subSize / 2);
+                    circle.setAttribute('fill', cat.color);
+                    circle.setAttribute('opacity', '0.85');
+
+                    const textLines = sub.name.split('\n');
+                    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    text.setAttribute('class', 'subcategory-text');
+                    text.setAttribute('x', subX);
+                    text.setAttribute('y', subY - ((textLines.length - 1) * 5.5));
+
+                    textLines.forEach((line, i) => {
+                        const tspan = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+                        tspan.setAttribute('x', subX);
+                        tspan.setAttribute('dy', i === 0 ? 0 : 11);
+                        tspan.textContent = line;
+                        text.appendChild(tspan);
+                    });
+
+                    subGroup.appendChild(circle);
+                    subGroup.appendChild(text);
+                    g.appendChild(subGroup);
+                });
+            });
+
+            // Draw main categories
+            categories.forEach(cat => {
+                const size = Math.min((cat.percentage / 100) * baseSize * 10, maxSize);
+                const x = (cat.position.x / 100) * width;
+                const y = (cat.position.y / 100) * height;
+                const catGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('class', 'category-circle');
+                circle.setAttribute('cx', x);
+                circle.setAttribute('cy', y);
+                circle.setAttribute('r', size / 2);
+                circle.setAttribute('fill', cat.color);
+
+                const textLines = cat.name.split('\n');
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('class', 'category-text');
+                text.setAttribute('x', x);
+                text.setAttribute('y', y - ((textLines.length - 1) * 7));
+
+                textLines.forEach((line, i) => {
+                    const tspan = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+                    tspan.setAttribute('x', x);
+                    tspan.setAttribute('dy', i === 0 ? 0 : 14);
+                    tspan.textContent = line;
+                    text.appendChild(tspan);
+                });
+
+                catGroup.appendChild(circle);
+                catGroup.appendChild(text);
+                g.appendChild(catGroup);
+            });
+
+            svg.appendChild(g);
+        }
+
+        function downloadAsPNG() {
+            const container = document.getElementById('networkCanvas');
+            html2canvas(container, { backgroundColor: '#ffffff', scale: 3, logging: false }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'astromind-event-taxonomy-network.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+
+        window.addEventListener('load', generateNetwork);
+        window.addEventListener('resize', generateNetwork);
+    </script>
+</body>
+
+</html>

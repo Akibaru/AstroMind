@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\label{tab:reasoning_loop}
+\caption{\textbf{Impact of Reasoning Loop on 8B Models.} Comparing baseline performance vs. reasoning-enhanced performance. Note the divergence between qualitative improvement (Logic Score) and quantitative degradation (Median RE).}
+\label{tab:reasoning_loop}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{l|cc|cc|cc}
+\toprule
+\multirow{2}{*}{\textbf{Model (8B)}} & \multicolumn{2}{c|}{\textbf{Intent Acc ($\uparrow$)}} & \multicolumn{2}{c|}{\textbf{Median RE ($\downarrow$)}} & \multicolumn{2}{c}{\textbf{Logic Score ($\uparrow$)}} \\
+ & Base & Loop & Base & Loop & Base & Loop \\
+\midrule
+Llama-3 & \textbf{13.5\%} & 2.7\% & \textbf{0.91} & n/a & 2.25 & \textbf{2.55} \\
+DeepSeek-R1 & \textbf{35.3\%} & 16.4\% & \textbf{5.50} & n/a & 2.86 & \textbf{3.72} \\
+Qwen3 & 45.1\% & \textbf{47.4\%} & \textbf{0.05} & 0.96 & 3.33 & \textbf{4.66} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

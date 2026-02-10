@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroMind Event Distribution - Nested Rose Chart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.1em;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .download-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 1150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>AstroMind Event Taxonomy Distribution</h1>
+        <p class="subtitle">Nested Nightingale Rose Chart - 8 Categories with 33 Subcategories</p>
+        <div class="controls">
+            <button class="download-btn" onclick="downloadAsPNG()">📥 Download as PNG</button>
+        </div>
+        <div class="chart-container" id="chartContainer">
+            <svg id="roseChart"></svg>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        const data = [
+            {
+                name: 'Non-cooperative Activities', percentage: 18.2, baseColor: [224, 98, 174],
+                subcats: [
+                    { name: 'RPO Surveil.', pct: 3.0 },
+                    { name: 'Kinetic ASAT', pct: 3.0 },
+                    { name: 'Co-orb. ASAT', pct: 3.0 },
+                    { name: 'Payload Man.', pct: 3.0 },
+                    { name: 'Capture', pct: 3.0 },
+                    { name: 'EVA', pct: 3.2 }
+                ]
+            },
+            {
+                name: 'Orbital Maneuvers', percentage: 15.2, baseColor: [55, 162, 218],
+                subcats: [
+                    { name: 'Station-keep', pct: 3.0 },
+                    { name: 'Orbit Raise', pct: 3.0 },
+                    { name: 'Orbit Lower', pct: 3.0 },
+                    { name: 'Plane Chg', pct: 3.0 },
+                    { name: 'Phasing', pct: 3.2 }
+                ]
+            },
+            {
+                name: 'Mission Phases', percentage: 15.2, baseColor: [255, 195, 60],
+                subcats: [
+                    { name: 'LEOP', pct: 3.0 },
+                    { name: 'Testing', pct: 3.0 },
+                    { name: 'Operation', pct: 3.0 },
+                    { name: 'Extended', pct: 3.0 },
+                    { name: 'Deorbit', pct: 3.2 }
+                ]
+            },
+            {
+                name: 'On-orbit Interactions', percentage: 12.1, baseColor: [50, 197, 233],
+                subcats: [
+                    { name: 'RPO', pct: 3.0 },
+                    { name: 'Docking', pct: 3.0 },
+                    { name: 'Formation', pct: 3.0 },
+                    { name: 'Separation', pct: 3.1 }
+                ]
+            },
+            {
+                name: 'Attitude Adjustments', percentage: 12.1, baseColor: [120, 200, 150],
+                subcats: [
+                    { name: 'Earth-pt', pct: 3.0 },
+                    { name: 'Inertial-pt', pct: 3.0 },
+                    { name: 'Tracking', pct: 3.0 },
+                    { name: 'Momentum', pct: 3.1 }
+                ]
+            },
+            {
+                name: 'Structural Deployments', percentage: 12.1, baseColor: [255, 140, 100],
+                subcats: [
+                    { name: 'Solar Pan.', pct: 3.0 },
+                    { name: 'Antenna', pct: 3.0 },
+                    { name: 'Component', pct: 3.0 },
+                    { name: 'Sat. Sep.', pct: 3.1 }
+                ]
+            },
+            {
+                name: 'Collision & Fragmentation', percentage: 9.1, baseColor: [251, 114, 147],
+                subcats: [
+                    { name: 'Collision', pct: 3.0 },
+                    { name: 'Disintegr.', pct: 3.0 },
+                    { name: 'Debris', pct: 3.1 }
+                ]
+            },
+            {
+                name: 'Anomalies', percentage: 6.1, baseColor: [157, 150, 245],
+                subcats: [
+                    { name: 'Subsystem', pct: 3.0 },
+                    { name: 'Environ.', pct: 3.1 }
+                ]
+            }
+        ];
+
+        // Light color for main category (inner petals)
+        function getLightColor(base) {
+            return `rgba(${base[0]}, ${base[1]}, ${base[2]}, 0.35)`;
+        }
+
+        // Darker color for subcategory (outer petals)
+        function getDarkColor(base, idx, total) {
+            const factor = 0.65 + (idx / total) * 0.35;
+            return `rgba(${base[0]}, ${base[1]}, ${base[2]}, ${factor})`;
+        }
+
+        function createRoseChart() {
+            const svg = document.getElementById('roseChart');
+            const width = 1100, height = 1100;
+            const cx = width / 2, cy = height / 2;
+
+            // Rose chart parameters
+            const innerRadius = 50;  // Small center hole
+            const maxSubRadius = 520; // Maximum radius for subcategory petals
+            const categoryRadiusRatio = 0.45; // Main category petals are 45% of max radius
+
+            svg.setAttribute('width', width);
+            svg.setAttribute('height', height);
+            svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+            svg.innerHTML = '';
+
+            // Calculate total subcategories and their angles
+            const totalSubcats = data.reduce((sum, cat) => sum + cat.subcats.length, 0);
+            const subAngleStep = 360 / totalSubcats;
+
+            // Find max percentage for scaling
+            const maxCatPct = Math.max(...data.map(d => d.percentage));
+            const maxSubPct = Math.max(...data.flatMap(d => d.subcats.map(s => s.pct)));
+
+            let currentAngle = -90; // Start from top
+
+            data.forEach((cat, ci) => {
+                const subCount = cat.subcats.length;
+                const catAngleSpan = subAngleStep * subCount;
+                const catStartAngle = currentAngle;
+                const catEndAngle = currentAngle + catAngleSpan;
+                const catMidAngle = (catStartAngle + catEndAngle) / 2;
+
+                const catStartRad = catStartAngle * Math.PI / 180;
+                const catEndRad = catEndAngle * Math.PI / 180;
+                const catMidRad = catMidAngle * Math.PI / 180;
+
+                // Main category radius based on percentage (rose chart style!)
+                const catRadius = innerRadius + (cat.percentage / maxCatPct) * (maxSubRadius * categoryRadiusRatio - innerRadius);
+
+                // ========== 1. Draw INNER petal (main category - light color) ==========
+                const innerPath = arcPath(cx, cy, innerRadius, catRadius, catStartRad, catEndRad);
+                const innerSlice = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                innerSlice.setAttribute('d', innerPath);
+                innerSlice.setAttribute('fill', getLightColor(cat.baseColor));
+                innerSlice.setAttribute('stroke', 'white');
+                innerSlice.setAttribute('stroke-width', '2');
+                svg.appendChild(innerSlice);
+
+                // Main category label inside the petal
+                const catLabelR = innerRadius + (catRadius - innerRadius) * 0.55;
+                const catLx = cx + catLabelR * Math.cos(catMidRad);
+                const catLy = cy + catLabelR * Math.sin(catMidRad);
+
+                let rotDeg = catMidAngle;
+                let rot = rotDeg > 90 && rotDeg < 270 ? rotDeg + 180 : rotDeg;
+
+                // Category name (two lines if needed)
+                const catNameParts = cat.name.split(' ');
+                const line1 = catNameParts.slice(0, Math.ceil(catNameParts.length / 2)).join(' ');
+                const line2 = catNameParts.slice(Math.ceil(catNameParts.length / 2)).join(' ');
+
+                if (line2) {
+                    const catLabel1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    catLabel1.setAttribute('x', catLx);
+                    catLabel1.setAttribute('y', catLy - 12);
+                    catLabel1.setAttribute('text-anchor', 'middle');
+                    catLabel1.setAttribute('dominant-baseline', 'middle');
+                    catLabel1.setAttribute('transform', `rotate(${rot}, ${catLx}, ${catLy})`);
+                    catLabel1.setAttribute('font-size', '10');
+                    catLabel1.setAttribute('font-weight', '700');
+                    catLabel1.setAttribute('fill', '#2c3e50');
+                    catLabel1.textContent = line1;
+                    svg.appendChild(catLabel1);
+
+                    const catLabel2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    catLabel2.setAttribute('x', catLx);
+                    catLabel2.setAttribute('y', catLy);
+                    catLabel2.setAttribute('text-anchor', 'middle');
+                    catLabel2.setAttribute('dominant-baseline', 'middle');
+                    catLabel2.setAttribute('transform', `rotate(${rot}, ${catLx}, ${catLy})`);
+                    catLabel2.setAttribute('font-size', '10');
+                    catLabel2.setAttribute('font-weight', '700');
+                    catLabel2.setAttribute('fill', '#2c3e50');
+                    catLabel2.textContent = line2;
+                    svg.appendChild(catLabel2);
+
+                    // Category percentage
+                    const catPctLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    catPctLabel.setAttribute('x', catLx);
+                    catPctLabel.setAttribute('y', catLy + 14);
+                    catPctLabel.setAttribute('text-anchor', 'middle');
+                    catPctLabel.setAttribute('dominant-baseline', 'middle');
+                    catPctLabel.setAttribute('transform', `rotate(${rot}, ${catLx}, ${catLy})`);
+                    catPctLabel.setAttribute('font-size', '11');
+                    catPctLabel.setAttribute('font-weight', '600');
+                    catPctLabel.setAttribute('fill', `rgb(${cat.baseColor.join(',')})`);
+                    catPctLabel.textContent = `${cat.percentage}%`;
+                    svg.appendChild(catPctLabel);
+                } else {
+                    const catLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    catLabel.setAttribute('x', catLx);
+                    catLabel.setAttribute('y', catLy - 6);
+                    catLabel.setAttribute('text-anchor', 'middle');
+                    catLabel.setAttribute('dominant-baseline', 'middle');
+                    catLabel.setAttribute('transform', `rotate(${rot}, ${catLx}, ${catLy})`);
+                    catLabel.setAttribute('font-size', '10');
+                    catLabel.setAttribute('font-weight', '700');
+                    catLabel.setAttribute('fill', '#2c3e50');
+                    catLabel.textContent = cat.name;
+                    svg.appendChild(catLabel);
+
+                    const catPctLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    catPctLabel.setAttribute('x', catLx);
+                    catPctLabel.setAttribute('y', catLy + 8);
+                    catPctLabel.setAttribute('text-anchor', 'middle');
+                    catPctLabel.setAttribute('dominant-baseline', 'middle');
+                    catPctLabel.setAttribute('transform', `rotate(${rot}, ${catLx}, ${catLy})`);
+                    catPctLabel.setAttribute('font-size', '11');
+                    catPctLabel.setAttribute('font-weight', '600');
+                    catPctLabel.setAttribute('fill', `rgb(${cat.baseColor.join(',')})`);
+                    catPctLabel.textContent = `${cat.percentage}%`;
+                    svg.appendChild(catPctLabel);
+                }
+
+                // ========== 2. Draw OUTER petals (subcategories - darker colors) ==========
+                let subAngle = currentAngle;
+
+                cat.subcats.forEach((sub, si) => {
+                    const subStartRad = subAngle * Math.PI / 180;
+                    const subEndRad = (subAngle + subAngleStep) * Math.PI / 180;
+                    const subMidRad = (subAngle + subAngleStep / 2) * Math.PI / 180;
+
+                    // Subcategory radius based on its percentage (rose chart style!)
+                    // Outer petals start from category radius and extend outward
+                    const subRadius = catRadius + (sub.pct / maxSubPct) * (maxSubRadius - catRadius);
+
+                    const subPath = arcPath(cx, cy, catRadius, subRadius, subStartRad, subEndRad);
+                    const subSlice = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    subSlice.setAttribute('d', subPath);
+                    subSlice.setAttribute('fill', getDarkColor(cat.baseColor, si, subCount));
+                    subSlice.setAttribute('stroke', 'white');
+                    subSlice.setAttribute('stroke-width', '1.5');
+                    svg.appendChild(subSlice);
+
+                    // Subcategory label inside the petal
+                    const subLabelR = catRadius + (subRadius - catRadius) * 0.5;
+                    const subLx = cx + subLabelR * Math.cos(subMidRad);
+                    const subLy = cy + subLabelR * Math.sin(subMidRad);
+
+                    let subRotDeg = subAngle + subAngleStep / 2;
+                    let subRot = subRotDeg > 90 && subRotDeg < 270 ? subRotDeg + 180 : subRotDeg;
+
+                    // Subcategory name
+                    const subLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    subLabel.setAttribute('x', subLx);
+                    subLabel.setAttribute('y', subLy - 5);
+                    subLabel.setAttribute('text-anchor', 'middle');
+                    subLabel.setAttribute('dominant-baseline', 'middle');
+                    subLabel.setAttribute('transform', `rotate(${subRot}, ${subLx}, ${subLy})`);
+                    subLabel.setAttribute('font-size', '9');
+                    subLabel.setAttribute('font-weight', '600');
+                    subLabel.setAttribute('fill', '#fff');
+                    subLabel.textContent = sub.name;
+                    svg.appendChild(subLabel);
+
+                    // Subcategory percentage
+                    const subPctLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    subPctLabel.setAttribute('x', subLx);
+                    subPctLabel.setAttribute('y', subLy + 7);
+                    subPctLabel.setAttribute('text-anchor', 'middle');
+                    subPctLabel.setAttribute('dominant-baseline', 'middle');
+                    subPctLabel.setAttribute('transform', `rotate(${subRot}, ${subLx}, ${subLy})`);
+                    subPctLabel.setAttribute('font-size', '8');
+                    subPctLabel.setAttribute('font-weight', '500');
+                    subPctLabel.setAttribute('fill', 'rgba(255,255,255,0.9)');
+                    subPctLabel.textContent = `${sub.pct}%`;
+                    svg.appendChild(subPctLabel);
+
+                    subAngle += subAngleStep;
+                });
+
+                // Category divider line
+                const divLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                divLine.setAttribute('x1', cx + innerRadius * Math.cos(catStartRad));
+                divLine.setAttribute('y1', cy + innerRadius * Math.sin(catStartRad));
+                divLine.setAttribute('x2', cx + maxSubRadius * Math.cos(catStartRad));
+                divLine.setAttribute('y2', cy + maxSubRadius * Math.sin(catStartRad));
+                divLine.setAttribute('stroke', 'white');
+                divLine.setAttribute('stroke-width', '3');
+                svg.appendChild(divLine);
+
+                currentAngle += catAngleSpan;
+            });
+
+            // Center circle (empty, no text)
+            const centerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            centerCircle.setAttribute('cx', cx);
+            centerCircle.setAttribute('cy', cy);
+            centerCircle.setAttribute('r', innerRadius);
+            centerCircle.setAttribute('fill', 'white');
+            centerCircle.setAttribute('stroke', '#ddd');
+            centerCircle.setAttribute('stroke-width', '2');
+            svg.appendChild(centerCircle);
+        }
+
+        function arcPath(cx, cy, ir, or, sa, ea) {
+            const x1 = cx + ir * Math.cos(sa), y1 = cy + ir * Math.sin(sa);
+            const x2 = cx + or * Math.cos(sa), y2 = cy + or * Math.sin(sa);
+            const x3 = cx + or * Math.cos(ea), y3 = cy + or * Math.sin(ea);
+            const x4 = cx + ir * Math.cos(ea), y4 = cy + ir * Math.sin(ea);
+            const lg = (ea - sa) > Math.PI ? 1 : 0;
+            return `M${x1},${y1} L${x2},${y2} A${or},${or} 0 ${lg} 1 ${x3},${y3} L${x4},${y4} A${ir},${ir} 0 ${lg} 0 ${x1},${y1} Z`;
+        }
+
+        function downloadAsPNG() {
+            html2canvas(document.getElementById('chartContainer'), { backgroundColor: '#fff', scale: 3 }).then(c => {
+                const a = document.createElement('a');
+                a.download = 'astromind-nested-rose.png';
+                a.href = c.toDataURL('image/png');
+                a.click();
+            });
+        }
+
+        window.addEventListener('load', createRoseChart);
+        window.addEventListener('resize', createRoseChart);
+    </script>
+</body>
+
+</html>

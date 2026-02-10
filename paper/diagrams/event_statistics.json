@@ -1,0 +1,25 @@
+{
+  "paper_categories": {
+    "Orbital Maneuvers": 5,
+    "On-orbit Interactions": 4,
+    "Non-cooperative Activities": 6,
+    "Collision and Fragmentation Events": 3,
+    "Attitude Adjustments": 4,
+    "Structural Deployments": 4,
+    "Mission Phases": 5,
+    "Anomalies": 2
+  },
+  "code_categories": {
+    "Anomalies": 2,
+    "Attitude_Adjustments": 4,
+    "Collision_and_Fragmentation_Events": 1,
+    "Mission_Phases": 5,
+    "Non-cooperative_Activities": 5,
+    "On-orbit_Interactions": 4,
+    "Structural Deployments": 2
+  },
+  "benchmark_distribution": {
+    "轨道机动事件": 1
+  },
+  "total_benchmark_tasks": 1
+}

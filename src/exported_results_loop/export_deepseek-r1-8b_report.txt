@@ -1,0 +1,18 @@
+==================================================
+🛸 AstroMind Evaluation Report: export_deepseek-r1-8b.json
+==================================================
+
+[Intent Tasks] (N=61)
+  • Accuracy: 16.39%
+
+[Parameter Tasks] (N=182)
+  • Median RE: nan
+  • Mean RE:   nan
+
+[Threat Tasks] (N=5)
+  • F1 Proxy:  0.00
+
+[Reasoning Quality] (All Tasks)
+logical_coherence         3.72
+physical_soundness        3.81
+reasoning_completeness    2.72

@@ -1,0 +1,205 @@
+\begin{table*}[t]
+\centering
+\label{tab:main_results}
+\caption{\textbf{Performance Comparison on the AstroMind Benchmark.} Models are categorized by architecture and grouped by parameter size. Metrics include Intent Inference (Accuracy), Parameter Estimation (Median Relative Error), and human-evaluated Reasoning Quality (1-5 Scale). \textbf{Bold} and \underline{underline} indicate the best and second-best performance, respectively.}
+\label{tab:main_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\multirow{2}{*}{\textbf{Model}} & \multirow{2}{*}{\textbf{Size}} & \textbf{Intent Inference} & \textbf{Parameter Est.} & \multicolumn{3}{c}{\textbf{Reasoning Quality (1-5 Scale)}} \\
+\cmidrule(lr){3-3} \cmidrule(lr){4-4} \cmidrule(lr){5-7}
+ &  & Accuracy ($\uparrow$) & Median RE ($\downarrow$) & Logic & Physics & Completeness \\
+\midrule
+\multicolumn{7}{l}{\textit{General Purpose Baselines}} \\
+Gemma-3 & 4B & 21.43\% & 0.8248 & 2.47 & 2.30 & 1.66 \\
+Mistral-v0.1 & 7B & 13.55\% & 1.0001 & 2.28 & 1.93 & 1.57 \\
+Llama-3 & 8B & 13.49\% & 0.9119 & 2.25 & 1.74 & 1.54 \\
+Gemma-3 & 27B & 41.76\% & \underline{0.0014} & 3.18 & 3.30 & 2.25 \\
+\midrule
+\multicolumn{7}{l}{\textit{Reasoning \& Domain-Capable Models}} \\
+DeepSeek-R1 & 8B & 35.29\% & 5.5000 & 2.86 & 2.91 & 2.14 \\
+Qwen3 & 8B & 45.08\% & 0.0483 & 3.33 & 3.28 & 2.56 \\
+GPT-OSS & 20B & \textbf{79.51\%} & 0.0059 & \textbf{4.41} & \textbf{4.52} & \textbf{3.65} \\
+Qwen3 & 32B & \underline{69.12\%} & 0.0063 & \underline{4.03} & \underline{4.05} & \underline{3.21} \\
+QwQ & 32B & 18.42\% & \textbf{0.0000} & 2.30 & 2.05 & 2.03 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{-10pt}
+\end{table*}
+
+
+% \begin{table*}[t]
+% \centering
+% \caption{\textbf{Comprehensive Evaluation on AstroMind Benchmark.} Models are grouped by \textbf{architecture and reasoning properties}.  We evaluate Intent Inference (Accuracy), Parameter Estimation (Median Relative Error), and Reasoning Chain Quality (1--5 scale). \textbf{Bold} indicates the best performance, and \underline{underline} indicates the second best. \textbf{Median RE} is reported for parameter estimation to reduce the influence of outliers. \textbf{Bold} indicates the best performance in each column.}
+% \label{tab:full_results}
+% \resizebox{\textwidth}{!}{%
+% \begin{tabular}{llcccccc}
+% \toprule
+% \multirow{2}{*}{\textbf{Model}} & \multirow{2}{*}{\textbf{Category}} & \multirow{2}{*}{\textbf{Size}} 
+% & \textbf{Intent Inference} & \textbf{Parameter Est.} 
+% & \multicolumn{3}{c}{\textbf{Reasoning Quality (1--5 Scale)}} \\
+% \cmidrule(lr){4-4} \cmidrule(lr){5-5} \cmidrule(lr){6-8}
+%  &  &  & Accuracy ($\uparrow$) & Median RE ($\downarrow$) 
+%  & Logic & Physics & Completeness \\
+% \midrule
+
+% \multicolumn{8}{l}{\textit{Small Scale (<10B)}} \\
+
+% Gemma-3 & Standard Dense Transformer & 4B 
+% & 21.43\% & 0.8248 & 2.47 & 2.30 & 1.66 \\
+
+% Mistral-v0.1 & Standard Dense Transformer & 7B 
+% & 13.55\% & 1.0001 & 2.28 & 1.93 & 1.57 \\
+
+% Llama-3 & Standard Dense Transformer & 8B 
+% & 13.49\% & 0.9119 & 2.25 & 1.74 & 1.54 \\
+
+% DeepSeek-R1 & Reasoning-Enhanced (Implicit) & 8B 
+% & 35.29\% & 5.5000 & 2.86 & 2.91 & 2.14 \\
+
+% Qwen3 & Reasoning-Enhanced (Implicit) & 8B 
+% & 45.08\% & 0.0483 & 3.33 & 3.28 & 2.56 \\
+
+% \midrule
+% \multicolumn{8}{l}{\textit{Medium Scale (>20B)}} \\
+
+% Gemma-3 & Standard Dense Transformer & 27B 
+% & 41.76\% & \underline{0.0014} & 3.18 & 3.30 & 2.25 \\
+
+% GPT-OSS & Standard Dense Transformer & 20B 
+% & \textbf{79.51\%} & 0.0059 & \textbf{4.41} & \textbf{4.52} & \textbf{3.65} \\
+
+% Qwen3 & Reasoning-Enhanced (Implicit) & 32B 
+% & \underline{69.12\%} & 0.0063 & \underline{4.03} & \underline{4.05} & \underline{3.21} \\
+
+% QwQ (Reasoning) & Reasoning-Explicit Model & 32B 
+% & 18.42\% & \textbf{0.0000} & 2.30 & 2.05 & 2.03 \\
+
+% \bottomrule
+% \end{tabular}%
+% }
+% \vspace{-10pt}
+% \end{table*}
+
+
+
+
+
+% \begin{table*}[t]
+% \centering
+% \small % 使用 small 字体代替 resizebox，排版更专业
+% % 调整行间距，使表格不至于太挤
+% \renewcommand{\arraystretch}{1.15} 
+% \setlength{\tabcolsep}{5pt} % 微调列间距
+
+% \caption{\textbf{Performance Comparison on the AstroMind Benchmark.} Models are categorized by architecture and grouped by parameter size. Metrics include Intent Inference (Accuracy), Parameter Estimation (Median Relative Error), and human-evaluated Reasoning Quality (1--5). \textbf{Bold} and \underline{underline} indicate the best and second-best performance, respectively.}
+% \label{tab:full_results}
+
+% \begin{tabular}{ll c cc ccc}
+% \toprule
+% \multirow{2.5}{*}{\textbf{Model}} & \multirow{2.5}{*}{\textbf{Category}} & \multirow{2.5}{*}{\textbf{Size}} 
+% & \textbf{Intent} & \textbf{Param Est.} 
+% & \multicolumn{3}{c}{\textbf{Reasoning Quality (1--5)}} \\
+% \cmidrule(lr){4-4} \cmidrule(lr){5-5} \cmidrule(lr){6-8}
+%  &  &  & Acc. ($\uparrow$) & Median RE ($\downarrow$) 
+%  & Logic & Physics & Comp. \\
+% \midrule
+
+% % 使用颜色或间距区分不同 Size 组
+% \multicolumn{8}{l}{\textit{\textbf{Small Scale (<10B)}}} \\
+% \midrule % 稍微弱一点的分隔线
+
+% Gemma-3 & Dense Transformer & 4B 
+% & 21.43\% & 0.8248 & 2.47 & 2.30 & 1.66 \\
+
+% Mistral-v0.1 & Dense Transformer & 7B 
+% & 13.55\% & 1.0001 & 2.28 & 1.93 & 1.57 \\
+
+% Llama-3 & Dense Transformer & 8B 
+% & 13.49\% & 0.9119 & 2.25 & 1.74 & 1.54 \\
+
+% DeepSeek-R1 & Reasoning (Implicit) & 8B 
+% & 35.29\% & 5.5000 & 2.86 & 2.91 & 2.14 \\
+
+% Qwen3 & Reasoning (Implicit) & 8B 
+% & 45.08\% & 0.0483 & 3.33 & 3.28 & 2.56 \\
+
+% \midrule
+% \multicolumn{8}{l}{\textit{\textbf{Medium Scale (>20B)}}} \\
+% \midrule
+
+% Gemma-3 & Dense Transformer & 27B 
+% & 41.76\% & \underline{0.0014} & 3.18 & 3.30 & 2.25 \\
+
+% GPT-OSS & Dense Transformer & 20B 
+% & \textbf{79.51\%} & 0.0059 & \textbf{4.41} & \textbf{4.52} & \textbf{3.65} \\
+
+% Qwen3 & Reasoning (Implicit) & 32B 
+% & \underline{69.12\%} & 0.0063 & \underline{4.03} & \underline{4.05} & \underline{3.21} \\
+
+% QwQ & Reasoning (Explicit) & 32B 
+% & 18.42\% & \textbf{0.0000} & 2.30 & 2.05 & 2.03 \\
+
+% \bottomrule
+% \end{tabular}
+% \vspace{-5pt} % 稍微调整底部留白，不要用 -10pt 那么大
+% \end{table*}
+
+% \begin{table*}[t]
+% \centering
+% \small
+% \renewcommand{\arraystretch}{1.15}
+% \setlength{\tabcolsep}{5pt}
+
+% \caption{\textbf{Performance Comparison on the AstroMind Benchmark.} Models are categorized into \textbf{General Purpose} (standard instruction-tuned) and \textbf{Reasoning-Specialized} (trained for explicit chain-of-thought). ...}
+% \label{tab:full_results}
+
+% \begin{tabular}{ll c cc ccc}
+% \toprule
+% \multirow{2.5}{*}{\textbf{Model}} & \multirow{2.5}{*}{\textbf{Type}} & \multirow{2.5}{*}{\textbf{Size}} 
+% & \textbf{Intent} & \textbf{Param Est.} 
+% & \multicolumn{3}{c}{\textbf{Reasoning Quality}} \\
+% \cmidrule(lr){4-4} \cmidrule(lr){5-5} \cmidrule(lr){6-8}
+%  &  &  & Acc. ($\uparrow$) & Median RE ($\downarrow$) 
+%  & Logic & Physics & Comp. \\
+% \midrule
+
+% \multicolumn{8}{l}{\textit{\textbf{Small Scale (<10B)}}} \\
+% \midrule
+
+% Gemma-3 & General Purpose & 4B 
+% & 21.43\% & 0.8248 & 2.47 & 2.30 & 1.66 \\
+
+% Mistral-v0.1 & General Purpose & 7B 
+% & 13.55\% & 1.0001 & 2.28 & 1.93 & 1.57 \\
+
+% Llama-3 & General Purpose & 8B 
+% & 13.49\% & 0.9119 & 2.25 & 1.74 & 1.54 \\
+
+% DeepSeek-R1 & Reasoning (CoT) & 8B 
+% & 35.29\% & 5.5000 & 2.86 & 2.91 & 2.14 \\
+
+% % 如果 Qwen3 确实是通用版，归为 General；如果是数学版，归为 Specialized
+% Qwen3 & General Purpose & 8B 
+% & 45.08\% & 0.0483 & 3.33 & 3.28 & 2.56 \\
+
+% \midrule
+% \multicolumn{8}{l}{\textit{\textbf{Medium Scale (>20B)}}} \\
+% \midrule
+
+% Gemma-3 & General Purpose & 27B 
+% & 41.76\% & 0.0014 & 3.18 & 3.30 & 2.25 \\
+
+% GPT-OSS & General Purpose & 20B 
+% & \textbf{79.51\%} & 0.0059 & \textbf{4.41} & \textbf{4.52} & \textbf{3.65} \\
+
+% Qwen3 & General Purpose & 32B 
+% & \underline{69.12\%} & 0.0063 & \underline{4.03} & \underline{4.05} & \underline{3.21} \\
+
+% QwQ & Reasoning (CoT) & 32B 
+% & 18.42\% & \textbf{0.0000} & 2.30 & 2.05 & 2.03 \\
+
+% \bottomrule
+% \end{tabular}
+% \end{table*}

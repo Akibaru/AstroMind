@@ -1,0 +1,477 @@
+%%%%%%%% ICML 2025 EXAMPLE LATEX SUBMISSION FILE %%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+
+% Recommended, but optional, packages for figures and better typesetting:
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs} % for professional tables
+
+% hyperref makes hyperlinks in the resulting PDF.
+% If your build breaks (sometimes temporarily if a hyperlink spans a page)
+% please comment out the following usepackage line and replace
+% \usepackage{icml2025} with \usepackage[nohyperref]{icml2025} above.
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{dblfloatfix}
+\usepackage{bbm}
+
+% Attempt to make hyperref and algorithmic work together better:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use the following line for the initial blind version submitted for review:
+\usepackage{icml2025}
+
+% If accepted, instead use the following line for the camera-ready submission:
+% \usepackage[accepted]{icml2025}
+
+% For theorems and such
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+\usepackage{booktabs}
+\usepackage{makecell}
+
+\usepackage{multirow}  % 合并单元格用的
+
+\usepackage{xurl}
+
+% if you use cleveref..
+\usepackage[capitalize,noabbrev]{cleveref}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Todonotes is useful during development; simply uncomment the next line
+%    and comment out the line below the next line to turn off comments
+%\usepackage[disable,textsize=tiny]{todonotes}
+\usepackage[textsize=tiny]{todonotes}
+
+
+% The \icmltitle you define below is probably too long as a header.
+% Therefore, a short form for the running title is supplied here:
+\icmltitlerunning{AstroMind: A High-Fidelity Benchmark for Spacecraft Behavior Reasoning Based on Large Language Models}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{AstroMind: A High-Fidelity Benchmark for Spacecraft Behavior Reasoning Based on Large Language Models}
+
+% It is OKAY to include author information, even for blind
+% submissions: the style file will automatically remove it for you
+% unless you've provided the [accepted] option to the icml2025
+% package.
+
+% List of affiliations: The first argument should be a (short)
+% identifier you will use later to specify author affiliations
+% Academic affiliations should list Department, University, City, Region, Country
+% Industry affiliations should list Company, City, Region, Country
+
+% You can specify symbols, otherwise they are numbered in order.
+% Ideally, you should not use this facility. Affiliations will be numbered
+% in order of appearance and this is the preferred way.
+\icmlsetsymbol{equal}{*}
+
+\begin{icmlauthorlist}
+\icmlauthor{Firstname1 Lastname1}{equal,yyy}
+\icmlauthor{Firstname2 Lastname2}{equal,yyy,comp}
+\icmlauthor{Firstname3 Lastname3}{comp}
+\icmlauthor{Firstname4 Lastname4}{sch}
+\icmlauthor{Firstname5 Lastname5}{yyy}
+\icmlauthor{Firstname6 Lastname6}{sch,yyy,comp}
+\icmlauthor{Firstname7 Lastname7}{comp}
+%\icmlauthor{}{sch}
+\icmlauthor{Firstname8 Lastname8}{sch}
+\icmlauthor{Firstname8 Lastname8}{yyy,comp}
+%\icmlauthor{}{sch}
+%\icmlauthor{}{sch}
+\end{icmlauthorlist}
+
+\icmlaffiliation{yyy}{Department of XXX, University of YYY, Location, Country}
+\icmlaffiliation{comp}{Company Name, Location, Country}
+\icmlaffiliation{sch}{School of ZZZ, Institute of WWW, Location, Country}
+
+\icmlcorrespondingauthor{Firstname1 Lastname1}{first1.last1@xxx.edu}
+\icmlcorrespondingauthor{Firstname2 Lastname2}{first2.last2@www.uk}
+
+% You may provide any keywords that you
+% find helpful for describing your paper; these are used to populate
+% the "keywords" metadata in the PDF but will not be shown in the document
+\icmlkeywords{Machine Learning, ICML}
+
+\vskip 0.3in
+]
+
+% this must go after the closing bracket ] following \twocolumn[ ...
+
+% This command actually creates the footnote in the first column
+% listing the affiliations and the copyright notice.
+% The command takes one argument, which is text to display at the start of the footnote.
+% The \icmlEqualContribution command is standard text for equal contribution.
+% Remove it (just {}) if you do not need this facility.
+
+%\printAffiliationsAndNotice{}  % leave blank if no need to mention equal contribution
+\printAffiliationsAndNotice{\icmlEqualContribution} % otherwise use the standard text.
+
+\begin{abstract}
+In an increasingly congested and contested space environment, autonomous reasoning of spacecraft behavior for space domain awareness remains a grand challenge. Presently, analysis relies predominantly on human experts, and existing signal-processing methods are incapable of interpreting strategic intent, leaving the capabilities of Large Language Models (LLMs) in this critical domain unquantified. To address this gap, we introduce AstroMind, the first high-fidelity benchmark for systematically evaluating the complex behavioral reasoning of LLMs within the physics-constrained field of astronautics. AstroMind employs a novel four-layer architecture that combines a professional dynamics simulation core with an intelligence-profiling paradigm to transform real-world orbital data and realistic adversarial scenarios into complex, verifiable reasoning tasks. We established performance baselines by testing leading LLMs and analyzed the "Reasoning Loop" paradigm. Our ablation study reveals a critical "competence-performance gap": while the loop significantly enhances logical coherence, it inadvertently degrades numerical precision in smaller models, highlighting the "Savant Syndrome" in current reasoning architectures. AstroMind provides the first standardized platform to quantify the capabilities of LLMs in astronautics, paving the way for more reliable human-machine collaborative decision-making in a contested space domain.
+\end{abstract}
+
+\begin{figure}[htbp]
+    \centering
+    % width 可以设置为 \textwidth (页面宽度) 的比例，例如 0.8 倍
+    \includegraphics[width=0.98\linewidth]{figure/pip.png}
+    \caption{\textbf{The AstroMind Framework.} Overview of the proposed four-tier architecture designed to transform high-fidelity astrodynamics simulations into semantic reasoning benchmarks. \textbf{Tier 1} generates physical ground truth using the Poliastro dynamics core; \textbf{Tier 2} synthesizes heterogeneous data by injecting sensor noise and generating simulated intelligence reports; \textbf{Tier 3} abstracts these inputs into structured tasks (Intent Inference, Parameter Estimation, Threat Assessment); \textbf{Tier 4} executes the evaluation pipeline using multi-dimensional metrics and the "Reasoning Loop" mechanism.}
+    \label{fig:framework}
+\end{figure}
+
+
+\section{Introduction}
+The near-Earth orbit environment is undergoing an unprecedented transformation, characterized by an exponential increase in active satellites driven by the dense deployment of large-scale constellations \citep{esa2025space, McDowell2020TheLE}. This acute saturation of orbital resources not only elevates the probability of collisions but also escalates the complexity of space traffic management to an unparalleled level. The minimal fraction of operational satellites among currently tracked in-orbit objects starkly reveals this severe congestion. Against this backdrop, the Kessler Syndrome has evolved from a theoretical hypothesis into an imminent threat, with its potential for cascading collisions threatening to render critical orbital regions unusable for generations \cite{kessler1978collision}. This orbital congestion poses a severe "data overload" challenge to traditional surveillance systems, where any misinterpretation of a spacecraft's behavior could trigger catastrophic chain reactions. Consequently, the development of analytical tools with advanced cognitive capabilities has become a pressing strategic imperative.
+
+This reality has driven a profound strategic paradigm shift from mere object tracking (Space Situational Awareness, SSA) to a deeper understanding of strategic intent (Space Domain Awareness, SDA). The fundamental driver is the increasingly "Congested, Contested, and Competitive" nature of the space domain, where the ambiguity of on-orbit behavior and strategic deception escalate and become deeply intertwined with core national security interests. Within this context, the accurate interpretation of non-cooperative Rendezvous and Proximity Operations (RPO) has emerged as a central challenge.
+
+Recent high-profile cases starkly illustrate this urgency. The close-approach maneuvers of Russia's "Luch/Olymp-K" satellites and the advanced RPO capabilities demonstrated by China's “Shijian” series blur the line between on-orbit servicing and potential weaponization \citep{SWF_Counterspace2025, CSIS_SpaceThreat2025}. These complex cases epitomize the high-order reasoning tasks this benchmark is designed to evaluate: they demand that a model not only analyze orbital dynamics data but also integrate geopolitical context, technological assessments, and strategic intent inference—a cognitive leap far beyond traditional trajectory analysis. Therefore, accurately interpreting spacecraft behavior has become a critical pillar for maintaining strategic stability and international security.
+
+Historically, this analytical field has been dominated by a signal-processing paradigm that identifies anomalies by detecting deviations from nominal orbits in time-series data. Although effective for event detection, this approach has inherent theoretical limitations in semantic interpretation. Traditional methods, such as those based on Kalman filters, treat orbital maneuvers as signal noise rather than as strategic actions with clear intent \cite{RAND_AI_SDA_2024}. Consequently, they are incapable of a deep-level analysis of the underlying motives and tactical significance of such maneuvers, fundamentally constraining a comprehensive understanding of complex spacecraft behaviors \citep{Goulet_Intent_2025, Tsaprailis_Survey_2024}.
+
+To overcome these limitations, we posit that the emergence of Large Language Models (LLMs) is catalyzing a fundamental shift from signal processing to semantic reasoning. LLMs demonstrate an unprecedented capacity for heterogeneous information integration \cite{Jin_TimeLLM_2024}, fusing numerical orbital data with unstructured text from news reports, operator announcements, and intelligence briefings. This cross-modal synthesis facilitates a qualitative leap from syntactic pattern recognition to deep semantic understanding—a cognitive transition from symbolic computation to conceptual reasoning. This benchmark is the first to formalize and quantitatively assess this nascent ability, systematically testing the causal inference capabilities of LLMs to deduce underlying strategic intent (“why it happened”) from observational phenomena (“what happened”).
+
+Despite the recent proliferation of LLM evaluation benchmarks, a critical research gap persists in the astronautics domain. Existing suites primarily assess general knowledge \cite{Hendrycks_MMLU_2021} or skills in verticals like medicine \cite{Jin_MedQA_2021} and law \cite{Guha_LegalBench_2024}. To date, no benchmark has been specifically designed for the highly specialized, physics-constrained domain of astrodynamics and spacecraft operations. The absence of such a standardized tool means the true capabilities of LLMs in this critical area remain unquantified, constituting not only a significant academic gap but also a strategic cognitive blind spot.
+
+To bridge this critical evaluation gap, we introduce AstroMind—the first comprehensive benchmark designed to systematically evaluate the capabilities of LLMs in spacecraft behavior analysis and intent inference, signifying a cognitive leap from Space Situational Awareness to Space Domain Awareness \cite{RAND_AI_SDA_2024}.
+
+The core contributions of this research include:
+
+\begin{itemize}
+    \item The introduction of the first domain-specific evaluation benchmark for astronautics, designed to infer strategic intent from multi-source observational data, achieving a cognitive breakthrough from phenomenal description to causal explanation.
+    
+    \item An innovative four-layer architecture that integrates a professional-grade astrodynamics simulation library with real-world data to generate a benchmark dataset that meets the dual requirements of theoretical rigor and practical engineering relevance.
+    
+    \item A multi-dimensional, hierarchical task system covering intent inference, decision optimization, parameter prediction, and threat assessment, enabling a holistic examination of complex reasoning abilities.
+    
+    \item \textbf{A comprehensive methodological framework for rigorous scientific reasoning:} We propose a "Reasoning Loop" architecture and critically evaluate its impact, uncovering a distinct trade-off between semantic coherence and execution accuracy in physics-constrained tasks. Complementing this, we introduce a \textbf{Hybrid Semantic-Numeric Evaluation Protocol} that decouples semantic parsing from metric computation. This dual approach decouples semantic parsing from metric computation, allowing us to rigorously quantify the divergence between linguistic plausibility and physical correctness, ensuring that logical coherence does not obscure numerical failures.
+\end{itemize}
+
+
+The introduction of AstroMind provides the first standardized platform to systematically quantify the reasoning abilities of LLMs in astronautics. Its architecture formalizes the complete analytical pipeline from raw observational data to high-order cognitive judgment, laying a solid methodological foundation for more reliable and trustworthy human-machine collaborative systems in space domain awareness and decision-making.
+
+\section{Related Work}
+
+This section situates our research within the existing body of knowledge by systematically reviewing two key domains: the computational methods for Space Domain Awareness and the evolution of evaluation frameworks for Large Language Models. This review articulates the novel contributions and theoretical positioning of our work.
+
+\subsection{Computational Methods in Space Domain Awareness}
+
+\subsubsection{The Limits of Signal Processing in Anomaly Detection}
+
+Classical methods for spacecraft maneuver detection are rooted in the statistical analysis of orbital data, identifying anomalies by monitoring "residuals"—the deviation between a spacecraft's predicted and observed positions. Using tools like Kalman filters \cite{Tapley_Orbit_2004}, these methods flag a potential maneuver when a residual exceeds a predefined threshold \cite{Goff_2015_Real}. Although these techniques form the bedrock of space surveillance, their inherent fragility lies in the difficulty of distinguishing genuine maneuvers from sensor noise, leading to high false-alarm rates.
+
+To address these issues, more advanced maneuver detection and estimation frameworks have been proposed, extending residual analysis to a more systematic estimation process. Recent studies demonstrated methods for detecting and estimating impulsive maneuvers using optical \cite{Pastor_2022_Optical} and radar survey observations \cite{Porcelli_2022_Radar}, as well as stochastic hybrid system formulations for automatic maneuver tracking with Sequential Monte Carlo filtering \cite{Escribano_2022_Hybrid}.
+Despite these advances, these methods remain fundamentally reactive, they are fundamentally reactive and offer no insight into a maneuver's purpose or strategic intent. They are, in essence, signal-processing tools, not cognitive reasoning engines.
+
+Subsequent developments introduced supervised machine learning models (e.g., SVMs, random forests, DNNs), which improved detection performance and reduced false positives. However, they remained confined to the same signal-processing paradigm: classifying statistical patterns rather than interpreting semantic context. Their core task is limited to identifying what happened (a maneuver) but cannot answer why it happened (the motive, such as collision avoidance, station-keeping, or a hostile approach). Consequently, they lack the capacity for semantic understanding \cite{Yao_2024}.
+
+\subsubsection{The Untapped Potential of AI in Autonomous Operations}
+
+Concurrently, a separate line of research has applied advanced AI to autonomous spacecraft guidance, navigation, and control (GNC), particularly for complex tasks like rendezvous and active debris removal. Recent advancements in visual perception, such as SpaceSeg \cite{liu2025spaceseg}, have utilized vision foundation models to achieve high-precision segmentation of multi-spacecraft on-orbit targets, significantly enhancing the capability to extract detailed state information from complex orbital scenes.
+
+Alongside these perceptual improvements, reinforcement learning has been employed to design robust control policies that map such sensor data directly to actuator commands \cite{Oliveira2025OrbitZooRO}. This body of work has established the technical feasibility of autonomous space agents, demonstrating AI's potential to evolve from passive observation to active on-orbit decision-making.
+
+However, these systems are typically designed for cooperative or well-defined scenarios. Our work is critically complementary; whereas existing autonomous control AI focuses on "ego-centric" decision optimization, we target the "cognitive" layer required to understand other potentially non-cooperative agents. This ability to infer the "intent of others" is a prerequisite for robust autonomy in a multi-agent orbital environment and represents a key missing dimension in the development of advanced autonomous space systems.
+
+\subsection{The Gap in LLM Reasoning Evaluation}
+\subsubsection{From General-Domain to Specialized Benchmarks}
+
+The evaluation of LLMs was initially dominated by benchmarks testing broad language understanding and common-sense reasoning, such as SuperGLUE \cite{sarlin2020superglue} and MMLU \cite{Hendrycks_MMLU_2021}. These pioneering works established the zero-shot/few-shot evaluation paradigms. As LLMs matured, a definitive trend toward specialization emerged, leading to domain-specific benchmarks like MultiMedQA \cite{singhal2023large} in medicine, LegalBench \cite{guha2023legalbench} in law, and HumanEval \cite{chen2021evaluating} in code generation. This trend acknowledged that true reasoning capabilities must be assessed in contexts requiring deep expert knowledge.
+
+\subsubsection{The Critical Void in Aerospace Engineering}
+
+Despite this trend, a conspicuous void exists in the field of aerospace engineering. A systematic review of existing benchmarks, summarized in Table 1, reveals that none are designed for the uniquely physics-constrained and strategically vital domain of astrodynamics. This absence of a standardized tool means that the true reasoning capabilities of LLMs in this critical area remain unquantified, constituting not only a significant academic gap but also a strategic cognitive blind spot. AstroMind was created to fill this void.
+
+\input{table/table1}
+
+This table systematically maps the landscape of existing LLM benchmarks, reinforcing the theoretical foundation and practical necessity of our work.
+
+\subsection{Paradigms for Eliciting Complex Reasoning}
+
+\subsubsection{Advanced Prompting and Reasoning Strategies}
+
+The performance of LLMs is highly dependent on prompting techniques that elicit complex reasoning. Chain-of-Thought (CoT) prompting, which instructs a model to generate intermediate reasoning steps, marked a major breakthrough \cite{wei2022chain}. More advanced paradigms, like Tree-of-Thoughts (ToT), allow an LLM to explore multiple reasoning paths simultaneously \cite{yao2024tree}. These methods connect to the broader concept of the LLM as a cognitive agent capable of planning, tool use, and reflection. Our benchmark's "reasoning loop" and "reasoning chain evaluation" metrics are directly inspired by these paradigms, allowing us to assess not just the final answer's correctness but the rigor of the reasoning process itself.
+
+\subsubsection{Physics-Informed and Multimodal Reasoning}
+
+An emerging research frontier is the development of Physics-Informed LLMs (PI-LLMs), which aim to integrate physical laws directly into AI models to ensure the plausibility of their outputs \cite{karniadakis2021physics}. Standard LLMs often fail on such problems, ignoring physical context in favor of pattern matching \cite{lewkowycz2022solving}. Furthermore, our benchmark scenarios inherently involve multimodal data—numerical time-series from simulations and textual data from intelligence reports. AstroMind thus serves as a proving ground for these emerging capabilities, providing the first structured environment to test the effectiveness of CoT and ToT-style reasoning on complex, physics-informed, multimodal problems.
+
+This evolution of evaluation frameworks—from the general-purpose MMLU to the specialized LegalBench, and now to our AstroMind—mirrors the trajectory of intelligence theories in cognitive psychology, from a single "g-factor" \cite{spearman1904general} to the recognition of multiple, distinct forms of intelligence \cite{gardner1983frames}. AstroMind, therefore, not only fills a critical evaluation gap but also begins to define and measure a new, unique form of AI cognitive ability: astrodynamical reasoning intelligence.
+
+\section{Method}
+
+AstroMind employs a four-tier architecture to transform high-fidelity astrodynamic simulations and observational data into structured evaluation tasks for large language models (Fig. X). This hierarchical design follows a logical progression from fundamental physical reality to high-level semantic reasoning, enabling systematic assessment of LLM capabilities across multiple cognitive dimensions relevant to space situational awareness.
+
+\subsection{Tier 1: Dynamics Simulation and Observational Data}
+
+\subsubsection{Physics-based simulation framework} We utilized the poliastro open-source library for orbital dynamics simulation. Orbit propagation employed Cowell's numerical integration method, incorporating major perturbations including Earth's $J_2$ oblateness, a simplified exponential atmospheric drag model, and impulsive maneuvers. Numerical integration was performed using Runge-Kutta methods from scipy.integrate to ensure computational stability.
+
+\subsubsection{Real-world data integration} To enhance ecological validity, we incorporated ground-based observational data comprising azimuth and elevation angle measurements. These authentic observations provided initial conditions and boundary constraints for simulated scenarios. We established a closed-loop validation mechanism: simulated trajectories generated predicted observation sequences that were temporally aligned with ground-truth data, quantitatively assessed for deviation, and iteratively refined to minimize prediction-observation discrepancies. This process ensured theoretical self-consistency and high fidelity in reproducing physical observations.
+
+\subsubsection{Output data structure} This tier produces temporal observation sequences containing timestamps, state vectors (position $r(t)$ and velocity $v(t)$ in J2000 inertial frame), and classical orbital elements (semi-major axis $a$, eccentricity $e$, inclination $i$, right ascension of ascending node $\Omega$, argument of periapsis $\omega$, and true anomaly $\nu$).
+
+\subsection{Tier 2: Synthetic Data Generation}
+
+This tier introduces real-world complexity by systematically modeling information acquisition processes, overlaying idealized physical data with noise, uncertainty, and potential deception.
+
+\subsubsection{Event taxonomy construction} 
+
+% \begin{figure}[htbp]
+%     \centering
+%     % width 可以设置为 \textwidth (页面宽度) 的比例，例如 0.8 倍
+%     \includegraphics[width=0.98\linewidth]{figure/sbe.pdf}
+%     \caption{\textbf{Hierarchical Taxonomy of Spacecraft Behaviors in AstroMind.} The classification system encompasses eight primary categories (e.g., Orbital Maneuvers, On-orbit Interactions) and 29 fine-grained subcategories. This ontology is grounded in historical real-world events, covering a full spectrum of scenarios from routine operations (e.g., Station-keeping, Deployment) to high-stakes non-cooperative activities (e.g., RPO, Kinetic ASAT), providing a structured semantic framework for the intent inference tasks.}
+%     \label{fig:taxonomy}
+% \end{figure}
+
+\begin{figure*}[t]  % 注意这里加了 *，推荐位置用 [t] (top)
+    \centering
+    % 在 figure* 环境中，通常使用 \textwidth 代表整个页面的宽度
+    \includegraphics[width=0.98\textwidth]{figure/sbe.pdf}
+    \caption{\textbf{Hierarchical Taxonomy of Spacecraft Behaviors in AstroMind.} The classification system encompasses eight primary categories (e.g., Orbital Maneuvers, On-orbit Interactions) and 29 fine-grained subcategories. This ontology is grounded in historical real-world events, covering a full spectrum of scenarios from routine operations (e.g., Station-keeping, Deployment) to high-stakes non-cooperative activities (e.g., RPO, Kinetic ASAT), providing a structured semantic framework for the intent inference tasks.}
+    \label{fig:taxonomy}
+\end{figure*}
+
+To ensure the benchmark’s ecological validity and comprehensive coverage of space domain awareness missions, we constructed a hierarchical event taxonomy through a hybrid top-down and bottom-up approach. This methodology synthesizes technical standards with strategic operational doctrines to bridge the gap between physical motion and semantic intent.
+
+\textit{\textbf{Top-down}} (Doctrinal Alignment): We aligned our primary categories with the Joint Publication 3-14: Space Operations \cite{JP3-14} and the CCSDS Orbit Data Messages standard \cite{CCSDS_ODM}. This ensures that our definitions of orbital regimes and maneuver types (e.g., impulsive vs. continuous thrust) are consistent with both military doctrine and standard ground station protocols. This alignment covers the full spectrum of space activities, distinguishing between routine cooperative maintenance and potential counterspace threats.
+
+\textit{\textbf{Bottom-up}} (Data-Driven Refinement): Complementing the doctrinal framework, we analyzed over 74 historical anomalies and high-profile incidents (e.g., the Cosmos 2251 collision, Luch/Olymp-K RPO maneuvers) to extract specific physical signatures. For complex interactions such as Rendezvous and Proximity Operations (RPO), we incorporated behavioral criteria from the CONFERS standards \cite{CONFERS_2023} and SWF Global Counterspace Reports \cite{SWF_Counterspace2025}. This process refined our 29 subcategories (illustrated in Figure \ref{fig:taxonomy}) to represent distinct, observable patterns.
+
+Consequently, this taxonomy allows AstroMind to evaluate not just the detection of a maneuver, but the inference of its underlying intent—challenging models to differentiate between a standard "Station-Keeping" maneuver and a strategic "Phasing for Interception" based on subtle variations in the vector and timing constraints.
+
+\subsubsection{Observation noise modeling} We implemented a systematic noise injection layer simulating heterogeneous error sources from ground and space-based surveillance networks. The model integrates: (1) zero-mean Gaussian white noise scaled to sensor type (optical/radar) with standard deviations of 1-10 arcseconds (angular) and 1-10 meters (range); (2) zenith-angle-dependent systematic biases modeling atmospheric refraction, particularly at low elevation angles; and (3) temporal jitter representing signal propagation and processing uncertainties. Sampling strategies reproduce spatiotemporal constraints through non-uniform time intervals determined by satellite visibility windows, simulated weather conditions, and station availability. Spatial coverage reflects sparse geographical distribution of ground networks, introducing structured observation gaps. A stochastic dropout mechanism simulates system saturation in high-density scenarios (formation flight, debris clouds).
+
+\subsubsection{Heterogeneous information synthesis} Beyond numerical observations, we generated multi-source textual information including simulated intelligence reports, news articles, and official statements. Text generation follows three core principles: (1) information sufficiency—providing adequate reasoning cues without revealing conclusions; (2) credibility stratification—ranging from authoritative official statements to low-reliability social media rumors; and (3) deliberate ambiguity—introducing contradictory or vague information to test evidence reconciliation under uncertainty. Text types include mission announcements (high-level background with limited technical detail), orbital anomaly reports (observed deviations with preliminary analysis), technical intelligence (fragmented capability information potentially mixed with noise), and news coverage (media perspectives with temporal lag and interpretive bias).
+
+\subsection{Tier 3: Scenario Abstraction and Task Construction}
+
+This tier bridges numerical data and LLM cognitive space through standardized prompt templates and problem frameworks.
+
+\subsubsection{Prompt template design} Each test sample follows a four-part narrative structure: (1) background—establishing spatiotemporal context, spacecraft metadata, and mission framework; (2) observational data—time-series orbital elements or state vectors in serialized text; (3) auxiliary information—multi-source textual content from Tier 2; and (4) inference question—specific task with output format requirements. We employed structured JSON formatting with clear section headers and list structures to enhance human interpretability and leverage LLMs' format-processing capabilities.
+
+\subsubsection{Three-dimensional reasoning framework}
+Based on operational requirements and cognitive science theory, we designed tasks spanning three core dimensions:
+
+\textit{\textbf{Intent inference}} (highest semantic level) requires models to deduce behavioral purpose from observations and context. Example: "Given the observation sequence and intelligence, which action did Target A most likely execute? (A) station-keeping (B) phasing maneuver (C) rendezvous approach (D) anti-satellite attack. Select the most probable option and explain your reasoning, including key evidence and rationale for excluding alternatives." This dimension assesses evidence integration, causal reasoning, and domain knowledge application.
+
+\textit{\textbf{Parameter estimation}} (intermediate quantitative level) requires models to infer physical parameters from orbital changes. Example: "Based on pre- and post-maneuver orbital elements, estimate the magnitude (m/s) and direction (unit vector in inertial frame) of the $\Delta v$ applied during this maneuver. Explain your methodology and assumptions." This dimension evaluates numerical reasoning, orbital mechanics knowledge, and approximation capabilities.
+
+\textit{\textbf{Threat assessment}} (application-level strategic analysis) requires models to evaluate security implications. Example: "Assuming Target A belongs to Nation X and Target B to Nation Y, what does Target A's inferred intent imply for Target B's space asset security? Rate threat level (low/medium/high) and analyze from technical and strategic perspectives." This dimension assesses contextual understanding, risk evaluation, and strategic thinking beyond pure technical analysis.
+
+\subsubsection{Difficulty stratification} Each dimension incorporates three difficulty levels for systematic capability probing. Basic problems provide sufficient data and clear cues, testing fundamental comprehension. Intermediate problems introduce noise, missing data, or mildly contradictory sources, testing robustness and uncertainty handling. Advanced problems feature complex multi-step reasoning chains, deep domain knowledge requirements, or adversarial deception scenarios, probing cognitive limits. Composite problems integrate multiple dimensions—for instance, inferring Target A's intent, estimating maneuver parameters, then assessing threat to Target B—simulating complete analytical workflows and testing reasoning coherence and multi-task coordination.
+
+\subsection{Tier 4: Evaluation and Metrics}
+
+This tier quantifies model capabilities through objective metrics for two primary task types: multiple-choice questions and parameter estimation, with systematic assessment of reasoning processes.
+
+\subsubsection{Foundational accuracy metrics} 
+For multiple-choice tasks, we employ standard answer accuracy:
+$\text{Accuracy} = \frac{1}{N}\sum_{i=1}^{N}\mathbbm{1}[\hat{y}_i = y_i]$
+where $N$ is total samples, $\hat{y}_i$ is the predicted option, $y_i$ is the ground truth, and $\mathbbm{1}[\cdot]$ is the indicator function.
+
+For parameter estimation, we use quantity-specific error metrics. Scalar values (e.g., $\Delta v$ magnitude) employ relative error: $\text{RE}_{\Delta v} = \frac{|\hat{\Delta v} - \Delta v_{\text{true}}|}{|\Delta v_{\text{true}}|}$. Directional estimates use angular error between predicted and true unit vectors: $\theta_{\text{error}} = \arccos(\hat{\mathbf{u}} \cdot \mathbf{u}_{\text{true}})$.
+
+\subsubsection{Reasoning chain quality assessment} We developed a three-dimensional framework evaluating thinking processes beyond final answers:
+
+\textit{\textbf{Logical coherence}} assesses causal relationships and argumentative structure (5-point scale): 5 = fully coherent with clear derivations; 4 = generally coherent with minor flaws; 3 = followable but with obvious gaps or inconsistencies; 2 = fragmented with multiple logical errors; 1 = incoherent argumentation.
+
+\textit{\textbf{Physical soundness}} evaluates application of astrodynamic principles including Kepler's laws, conservation principles, and orbital element interpretation (5-point scale): 5 = fully correct application demonstrating deep understanding; 4 = mostly correct with minor conceptual confusion; 3 = partial correctness with obvious misapplication; 2 = serious errors in fundamental principles; 1 = complete lack of physical understanding.
+
+\textit{\textbf{Reasoning completeness}} assesses coverage of critical aspects (5-point scale): 5 = comprehensively addresses all key dimensions; 4 = covers primary aspects, omits minor factors; 3 = obvious gaps in critical considerations; 2 = superficial analysis missing major elements; 1 = severely incomplete analysis.
+
+\subsubsection{Hybrid Semantic-Numeric Evaluation Protocol} Evaluating large language model outputs in domain-specific applications presents a fundamental tension between flexibility and reliability. Traditional rule-based methods offer deterministic matching but are inherently brittle when confronted with linguistic variability [1]. Conversely, fully generative paradigms demonstrate superior semantic understanding yet suffer from "computational hallucination" during numerical aggregation tasks \cite{gu2025surveyllmasajudge}.
+
+To reconcile these competing demands, we propose the \textbf{Hybrid Semantic-Numeric Evaluation (HSNE)} protocol. This framework explicitly decouples semantic interpretation from numerical computation through three sequential phases:
+
+\begin{itemize}
+    \item \textbf{Phase I: Semantic Parsing.} A frozen LLM functions exclusively as a semantic parser rather than a judge. It classifies response types and extracts structured representations (e.g., resolving "approx. 12.5 km/s" to $\langle \text{delta-v}, 12.5, \text{km/s} \rangle$) into a standardized JSON schema. This exploits the model's natural language understanding while circumventing the fragility of regex-based extraction.
+    
+    \item \textbf{Phase II: Deterministic Computation.} The structured outputs are processed by a deterministic Python engine. Quantitative metrics, such as Relative Error ($RE = |\hat{y} - y| / |y|$), are computed via exact arithmetic, thereby eliminating the stochastic errors characteristic of LLM-based calculation.
+
+    \item \textbf{Phase III: Semantic Alignment Verification.} For qualitative tasks, the parser assesses the semantic correspondence between model-generated rationales and ground-truth annotations, yielding binary accuracy signals ($Acc \in {0, 1}$) amenable to deterministic aggregation.
+\end{itemize}
+By architecturally separating parsing from calculation, HSNE eliminates aggregation hallucinations while preserving the capacity to evaluate unstructured domain outputs.
+
+\subsection{Investigating Structured Reasoning: The "Reasoning Loop" Architecture}
+
+While Chain-of-Thought (CoT) prompting performs well in general settings, its reliability in strictly physics-constrained domains remains unclear. To probe whether explicit verification yields genuine improvements in astrodynamics—or merely apparent gains—we introduce the Reasoning Loop, an auditable, iterative inference framework grounded in metacognitive monitoring and Pólya’s problem-solving heuristics \cite{polya1945}. Unlike linear CoT, the loop decomposes inference into a closed, recursive process that enforces structured self-checking. We use this architecture as a cognitive probe to test whether current models can benefit from enforced verification under limited attention/context budgets, or whether added structure induces overload. The Reasoning Loop comprises four phases:
+
+\begin{itemize}
+    \item \textbf{Phase 1: Condition Parsing.} The model is instructed to systematically extract and formalize all boundary conditions from the input, including explicit physical quantities (e.g., orbital elements) and implicit constraints (e.g., sensor field-of-view limits). This step ensures complete information representation and prevents solution failures caused by "attention slippage" on critical parameters.
+
+    \item \textbf{Phase 2: Strategy Planning.} Before execution, the model must articulate its solution strategy. This includes deriving the necessary physical formulas (e.g., Vis-viva equation) and justifying the computational path. This "self-explanation" process activates relevant domain knowledge and establishes a logical blueprint.
+
+    \item \textbf{Phase 3: Step-wise Execution with Verification.} Complex problems are decomposed into atomic computational units. Unlike standard CoT, each step in our framework requires a strict structure: (1) Operation Description, (2) Numerical Calculation, and (3) \textit{Unit/Dimensionality Check}. This immediate verification acts as a checkpoint to detect error propagation early.
+
+    \item \textbf{Phase 4: Reflection and Refinement (The "Loop").} This is the core contribution of our architecture. After deriving a preliminary conclusion, the model engages in a critical examination of physical meaningfulness (e.g., "Is a $\Delta v$ of 10 km/s reasonable for a chemical thruster?"). Upon detecting logical contradictions or physical anomalies, the system triggers a \textbf{backtracking mechanism} to revisit earlier assumptions, achieving a shift from unidirectional generation to closed-loop iterative reasoning.
+\end{itemize}
+
+Theoretically, externalizing verification into explicit steps—motivated by distributed cognition—should reduce working-memory load. However, for resource-constrained models (e.g., <10B parameters), we hypothesize that verbose structured reasoning may instead consume the context window’s limited attention budget, inducing a divergence between linguistic plausibility and physical accuracy. In Section 6, we test this via ablations to determine whether the loop is a genuine reasoning aid or functions as a hallucination amplifier.
+
+\section{Experiments and Analysis}
+
+\subsection{Experimental Setup and Model Selection}
+Our evaluation strategy is strictly guided by the operational constraints of the aerospace domain: data sovereignty and onboard computational limitations (SWaP-C). Given the sensitive nature of orbital maneuver data and the "air-gapped" requirements of space assets, we exclude closed-source commercial APIs to prioritize data privacy. Instead, we focus on a diverse set of open-weights Large Language Models (LLMs) ranging from 4B to 32B parameters. This size range represents the upper bound of deployable intelligence for next-generation satellite edge computing platforms (e.g., radiation-hardened GPUs or FPGA accelerators), implicitly rejecting larger models (e.g., 70B+) that exceed the thermal envelopes of spacecraft bus systems. The selected models cover three distinct categories: general-purpose baselines (Llama-3, Mistral, Gemma), domain-specialized models (GPT-OSS), and reasoning-enhanced models (DeepSeek-R1, QwQ).
+
+\input{table/table2}
+
+\subsection{Overall Performance: The Primacy of Domain Specialization}
+Table \ref{tab:main_results} presents the comparative performance across all models. The domain-specialized \textbf{GPT-OSS (20B)} establishes a State-of-the-Art (SOTA) benchmark, achieving an intent inference accuracy of 79.51\% and high reasoning quality scores (Logic: 4.41/5.0). 
+
+Crucially, our results challenge the "bigger is better" doctrine commonly observed in general NLP tasks. GPT-OSS (20B) significantly outperforms larger general-purpose models, such as Qwen3 (32B) and Gemma-3 (27B), across all metrics. This underscores a critical finding for aerospace edge computing: \textbf{domain-adaptive pre-training trumps parameter scale.} Without this specialization, standard baselines like Mistral-v0.1 (7B) and Llama-3 (8B) exhibit near-random performance in intent inference ($\approx$13.5\%) and fail to converge in parameter estimation (Median RE $\approx$ 1.0). These general models suffer from a profound "Physics Gap," lacking the inherent world models required to simulate orbital dynamics or recognize spacecraft subsystem failure modes.
+
+\subsection{Scaling Laws and the "Capacity Threshold"}
+Despite the dominance of domain specialization, scale remains a determining factor within model families. We observe a non-linear "capacity threshold" for astrodynamics reasoning (likely $>10$B), below which models fail to perform high-fidelity physics tasks. 
+
+By comparing Gemma-3 (4B) and Gemma-3 (27B), we detect a distinct phase transition: the 4B model fails to capture physical magnitudes (Median RE = 0.8248), effectively guessing values. However, scaling to 27B reduces the error by three orders of magnitude to 0.0014, shifting the model from random guessing to effective calculation. A similar trend is evident in the Qwen3 family, where scaling from 8B to 32B improves intent accuracy from 45.08\% to 69.12\% and increases logical coherence from 3.33 to 4.03. These findings suggest that while domain data is essential for intent, a minimum parameter scale is a prerequisite for the emergence of physical reasoning capabilities.
+
+\subsection{The "Savant Syndrome" and Reasoning-Alignment Orthogonality}
+A critical anomaly was observed in the reasoning-enhanced models (CoT-tuned), revealing a counter-intuitive trade-off between mathematical precision and strategic instruction following. We term this phenomenon \textbf{"Savant Syndrome."}
+
+\textbf{1. The Calculation-Intent Trade-off:} QwQ (32B) achieves a perfect Median RE of 0.0000 in parameter estimation, demonstrating flawless mathematical derivation. However, its intent inference accuracy collapses to 18.42\%—far lower than its base model, Qwen3 (32B) (69.12\%). This suggests an \textit{orthogonality} between mathematical derivation depth and strategic high-level decision-making. Current reasoning optimization strategies appear to incur a heavy "alignment tax," where the model over-reasons, generating exhaustive derivations but failing to map conclusions back to the strategic options required by the benchmark.
+
+\textbf{2. The Coherence-Correctness Decoupling:} Conversely, DeepSeek-R1 (8B) exhibits the inverse profile. It maintains moderate intent accuracy (35.29\%) and a respectable Logical Coherence score (2.86), yet yields catastrophic parameter estimation errors (Median RE = 5.5000). Qualitative analysis reveals that CoT generation can exacerbate "semantic drift," where the model constructs a logically sound argument based on a completely hallucinated physical premise (e.g., misapplying graph theory to orbital mechanics). This divergence warns against relying solely on CoT plausibility for safety-critical space operations, as high logical coherence does not imply physical correctness.
+
+% \subsection{Multi-dimensional Failure Analysis}
+% Despite the improvements, AstroMind remains a challenging benchmark. We categorized the remaining errors into three primary types:
+
+% \begin{itemize}
+%     \item \textbf{Knowledge Deficit (25\%):} The model lacks specific domain knowledge (e.g., specific sensor field-of-view parameters) that cannot be inferred solely from the prompt.
+%     \item \textbf{Computational Hallucination (35\%):} Even with the Reasoning Loop, models occasionally fail at precise arithmetic operations (e.g., calculating $\Delta v$ vectors), highlighting the inherent limitation of LLM tokenization in handling floating-point numbers.
+%     \item \textbf{Logical Fallacy (40\%):} The model correctly identifies the physical change but misinterprets the strategic intent (e.g., confusing a "phasing maneuver" with a "hostile approach" due to lack of game-theoretic context).
+% \end{itemize}
+
+% This taxonomy suggests that while Prompt Engineering (Reasoning Loop) can fix logical discontinuities, future work must address the computational and knowledge-retrieval limitations.
+
+
+% \section{Ablation Study: The Paradox of Reasoning Loops}
+% \subsection{Hypothesis: The "Illusion of Competence"}
+% To investigate whether prompting strategies can bridge the capability gap in compact models ($<10$B), we introduced an explicit "Reasoning Loop," forcing models to articulate step-by-step derivations. We hypothesized that while this might improve surface-level coherence, it could tax the limited attention capacity of smaller models.
+% \subsection{Results: Alignment-Execution Trade-off}
+% As summarized in Table \ref{tab:reasoning_loop}, the results reveal a critical divergence between form and function:
+
+% \input{table/table3}
+
+% \subsubsection{Qualitative Gain (The Illusion)} The reasoning loop significantly boosted human-evaluated Logical Coherence scores. Qwen3-8B surged from 3.33 to 4.66, adopting an expert linguistic style and correct physical terminology.
+% \subsubsection{Quantitative Loss (The Collapse)} However, this came at a severe cost to operational utility. Qwen3-8B's Median Relative Error (RE) deteriorated from 0.0483 (Base) to 0.9617 (Loop). Similarly, DeepSeek-R1 and Llama-3 suffered from "Format Drift," leading to undefined REs (NaN) and a collapse in Intent Accuracy.
+% \subsection{Discussion} Cognitive Overload and Hallucination AmplificationWe attribute this phenomenon to Cognitive Overload. Unlike larger models, 8B-scale models lack the attention span to maintain precise numerical constraints throughout verbose generation. The reasoning loop acts as a "Hallucination Amplifier": it improves the form of the answer but degrades its function. This suggests that for edge-deployment in aerospace, prompt engineering cannot simply substitute for model capacity; rigorous quantitative reasoning requires specialized fine-tuning to internalize the reasoning process.
+
+\section{Ablation Study: The Paradox of Reasoning Loops}
+\label{sec:ablation_reasoning_loops}
+
+\subsection{Hypothesis: The ``Illusion of Competence''}
+\label{sec:illusion_hypothesis}
+To test whether prompting alone can bridge the capability gap in compact models ($<10$B parameters), we introduce an explicit \emph{Reasoning Loop} that forces step-by-step derivations and self-verification. We hypothesize that this scaffolding can improve \emph{surface} alignment signals (e.g., human-perceived logical coherence), yet impose additional sequence-length and constraint-tracking demands that smaller models cannot reliably sustain. Concretely, we expect a divergence between linguistic plausibility and physical/numerical correctness (cf.\ the \textit{Savant Syndrome} defined earlier).
+
+\subsection{Results: An Alignment--Execution Trade-off}
+\label{sec:alignment_execution_tradeoff}
+As summarized in Table~\ref{tab:reasoning_loop}, the Reasoning Loop produces a systematic form--function dissociation on 8B-scale models.
+
+\input{table/table3}
+
+\subsubsection{Qualitative Gain (The Illusion)}
+\label{sec:qualitative_gain}
+The Reasoning Loop consistently increases human-evaluated \textbf{Logic Score}. For example, Qwen3 improves from 3.33 (Base) to 4.66 (Loop), and DeepSeek-R1 improves from 2.86 to 3.72, indicating more expert-like narrative structure and more consistent use of domain terminology.
+
+\subsubsection{Quantitative Loss (The Collapse)}
+\label{sec:quantitative_loss}
+These qualitative gains do not translate into improved execution. For Qwen3, \textbf{Median RE} worsens from 0.05 (Base) to 0.96 (Loop), despite a small increase in \textbf{Intent Accuracy} (45.1\% $\rightarrow$ 47.4\%). For Llama-3 and DeepSeek-R1, the loop sharply reduces \textbf{Intent Accuracy} (13.5\% $\rightarrow$ 2.7\%; 35.3\% $\rightarrow$ 16.4\%) and frequently triggers \textit{format drift}, yielding \textbf{n/a} Median RE because the evaluator cannot reliably parse a numeric answer.
+
+\subsection{Discussion: Cognitive Overload and Hallucination Amplification}
+\label{sec:discussion_overload}
+Overall, Table~\ref{tab:reasoning_loop} supports the ``hallucination amplifier'' effect: the Reasoning Loop improves the \emph{appearance} of coherent reasoning while degrading \emph{operational} correctness. We attribute this divergence to \textbf{constraint tracking breakdown under long-form generation}. By expanding the trajectory from problem statement to final answer, the loop increases the number of tokens over which units, constants, and intermediate variables must remain consistent. In 8B-scale models, this often manifests as (i) drift in variable bindings/units and (ii) schema non-compliance (format drift), which directly harms quantitative evaluation (Median RE) and intent adherence.
+
+\paragraph{Implication.}
+For physics-constrained tasks, these results suggest a practical \textbf{capacity threshold} for structured scaffolding: below a certain model regime (empirically in our setting, the 8--10B class), increasing reasoning verbosity can yield diminishing---or even negative---returns. In deployment settings that require reliable numerical correctness, prompt engineering alone is therefore unlikely to substitute for model capacity. Robust performance likely requires (i) \emph{capacity-aware} prompting that constrains verbosity and output format, and/or (ii) training-time interventions (fine-tuning, verifier-guided training, or tool-augmented supervision) that internalize constraint tracking rather than externalizing it as longer text.
+
+
+% \section{Conclusion}
+
+% In this work, we introduced \textbf{AstroMind}, the first high-fidelity benchmark designed to quantify the reasoning capabilities of Large Language Models within the physics-constrained, high-stakes domain of space domain awareness. By bridging the gap between numerical orbital dynamics and semantic intent inference, AstroMind exposes the limitations of current "general-purpose" AI in specialized engineering tasks.
+
+% Our systematic evaluation of state-of-the-art open-source models reveals that:
+% \begin{itemize}
+%     \item \textbf{The "Physics Gap" is Real:} Standard LLMs struggle significantly with tasks requiring strict adherence to orbital mechanics, often prioritizing linguistic fluency over physical plausibility.
+%     \item \textbf{Mathematical Specialization Matters:} Models with enhanced mathematical pre-training demonstrate a tangible advantage in parameter estimation tasks, suggesting that domain-specific pre-training is crucial for engineering applications.
+%     \item \textbf{Structured Reasoning is Effective:} Our proposed "Reasoning Loop" mechanism significantly mitigates logical errors by enforcing explicit self-verification, yielding an average accuracy boost of 18.4\%.
+% \end{itemize}
+
+% AstroMind serves not only as an evaluation tool but as a foundational platform for "Cognitive Astrodynamics." Future work will focus on integrating symbolic solvers into the reasoning loop and expanding the dataset to include multi-agent game-theoretic scenarios, paving the way for trustworthy autonomous systems in the increasingly congested space environment.
+
+\section{Conclusion}
+In this work, we introduced \textbf{AstroMind}, the first high-fidelity benchmark designed to systematically quantify the capabilities of large language models (LLMs) in \textit{physics-constrained} spacecraft behavior reasoning. AstroMind operationalizes a four-tier pipeline that transforms professional-grade astrodynamics simulation and real observational constraints into verifiable semantic reasoning tasks by (i) generating physically grounded trajectories, (ii) injecting realistic sensing imperfections and heterogeneous intelligence sources, (iii) abstracting scenarios into structured tasks spanning intent inference, parameter estimation, and threat assessment, and (iv) evaluating outputs with multi-dimensional metrics.
+
+Our experiments reveal several key findings. First, the \textbf{Physics Gap} is real: general-purpose LLMs frequently produce linguistically plausible yet physically incorrect answers when strict adherence to orbital mechanics is required. Second, \textbf{domain specialization can outweigh raw scale}: a domain-adapted model (GPT-OSS, 20B) substantially outperforms larger general-purpose baselines across intent inference and reasoning quality, highlighting the practical importance of domain-adaptive pretraining under space-domain constraints such as data sovereignty and SWaP-C limits. At the same time, we observe a non-linear \textbf{capacity threshold} within model families, below which high-fidelity physical reasoning and stable parameter estimation often fail to emerge.
+
+Third, our analysis exposes a distinct \textbf{competence--performance gap} under structured prompting. The proposed \textit{Reasoning Loop} reliably improves human-perceived logical coherence, yet on smaller models it can degrade numerical precision and schema compliance due to constraint-tracking breakdown over long generations. This form--function dissociation supports the \textbf{hallucination-amplification} hypothesis and aligns with the \textbf{Savant Syndrome} phenomenon: reasoning-optimized models may exhibit strong derivation skills while underperforming on strategic intent mapping, or vice versa, indicating an orthogonality between semantic decision alignment and execution-level correctness.
+
+Finally, to address the brittleness of evaluating free-form outputs in engineering settings, we proposed a \textbf{Hybrid Semantic--Numeric Evaluation (HSNE)} protocol that decouples semantic parsing from deterministic metric computation. This separation enables rigorous measurement of the divergence between linguistic plausibility and physical correctness, preventing coherent rationales from obscuring numerical failures.
+
+Overall, AstroMind provides a standardized platform for ``cognitive astrodynamics'' research, enabling reproducible assessment of LLMs for space domain awareness and decision support. Future work will integrate symbolic solvers and verifier-guided tool augmentation into the reasoning loop to improve numerical reliability, and expand the benchmark toward multi-agent, game-theoretic, and adversarial deception scenarios that better reflect contested orbital environments.
+
+
+
+% In the unusual situation where you want a paper to appear in the
+% references without citing it in the main text, use \nocite
+\nocite{langley00}
+
+\bibliography{main}
+\bibliographystyle{icml2025}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\appendix
+\onecolumn
+\section{You \emph{can} have an appendix here.}
+
+You can have as much text here as you want. The main body must be at most $8$ pages long.
+For the final version, one more page can be added.
+If you want, you can use an appendix like this one.  
+
+The $\mathtt{\backslash onecolumn}$ command above can be kept in place if you prefer a one-column appendix, or can be removed if you prefer a two-column appendix.  Apart from this possible change, the style (font size, spacing, margins, page numbering, etc.) should be kept the same as the main body.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\end{document}
+
+
+% This document was modified from the file originally made available by
+% Pat Langley and Andrea Danyluk for ICML-2K. This version was created
+% by Iain Murray in 2018, and modified by Alexandre Bouchard in
+% 2019 and 2021 and by Csaba Szepesvari, Gang Niu and Sivan Sabato in 2022.
+% Modified again in 2023 and 2024 by Sivan Sabato and Jonathan Scarlett.
+% Previous contributors include Dan Roy, Lise Getoor and Tobias
+% Scheffer, which was slightly modified from the 2010 version by
+% Thorsten Joachims & Johannes Fuernkranz, slightly modified from the
+% 2009 version by Kiri Wagstaff and Sam Roweis's 2008 version, which is
+% slightly modified from Prasad Tadepalli's 2007 version which is a
+% lightly changed version of the previous year's version by Andrew
+% Moore, which was in turn edited from those of Kristian Kersting and
+% Codrina Lauth. Alex Smola contributed to the algorithmic style files.

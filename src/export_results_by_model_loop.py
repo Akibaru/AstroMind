@@ -5,7 +5,7 @@ from collections import defaultdict
 
 # --- 配置区域 ---
 TARGET_ROOT = "."           # 扫描当前目录及子目录
-OUTPUT_DIR = "exported_results"  # 导出文件的存放目录
+OUTPUT_DIR = "exported_results_loop"  # 导出文件的存放目录
 # ----------------
 
 def sanitize_filename(name):
@@ -22,10 +22,10 @@ def main():
     # 2. 遍历文件系统
     for root, dirs, files in os.walk(TARGET_ROOT):
         # 找到所有推理结果文件 (排除 _eval.json)
-        result_files = [f for f in files if f.endswith("_result.json") and "_eval" not in f]
+        result_files = [f for f in files if f.endswith("_loop.json") and "_eval" not in f]
         
         # 找到同目录下的原始题目文件 (用于获取标准答案 Ground Truth)
-        original_candidates = [f for f in files if f.endswith(".json") and "_result" not in f]
+        original_candidates = [f for f in files if f.endswith(".json") and "_result" and "_loop" not in f]
         
         for res_file in result_files:
             try:
