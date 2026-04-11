@@ -1,7 +1,0 @@
---- Ollama Batch Test Summary ---
-Test Date: 2025-10-15 19:44:08
-Total Scenarios: 252
-----------------------------------
-Model: qwen2:latest | Accuracy: 95.99% (574/598)
-Model: qwen2.5:latest | Accuracy: 95.82% (573/598)
-Model: llama3.2:latest | Accuracy: 89.13% (533/598)

@@ -1,0 +1,20 @@
+[Coverage] Scored 399/399 items; 0 skipped (empty response).
+
+==================================================
+AstroMind Evaluation Report: export_llama3-8b.json
+==================================================
+
+[Intent Tasks] (N=66)
+  - Accuracy: 19.70%
+
+[Parameter Tasks] (N=241)
+  - Median RE: 0.9931
+  - Mean RE:   3.1589
+
+[Threat Tasks] (N=92)
+  - Threat Accuracy: 0.18
+
+[Reasoning Quality] (All Tasks)
+logical_coherence         2.51
+physical_soundness        1.71
+reasoning_completeness    2.07

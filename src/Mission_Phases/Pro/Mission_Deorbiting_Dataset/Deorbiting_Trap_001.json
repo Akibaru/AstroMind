@@ -61,7 +61,7 @@
       {
         "question_id": "DEO_Q3_ObjectClassification_001",
         "cognitive_skill": "Technical Forensics",
-        "question_text": "Synthesize the entry vector ($\\gamma={gamma_ei}°$) and the range extension behavior. What specific class of aerospace vehicle is Target-I likely testing under the guise of a disposal operation?",
+        "question_text": "Synthesize the entry vector ($\\gamma=-1.63°$) and the range extension behavior. What specific class of aerospace vehicle is Target-I likely testing under the guise of a disposal operation?",
         "type": "single_choice_with_reasoning",
         "choices": [
           "A. Standard capsule returning sample canisters.",

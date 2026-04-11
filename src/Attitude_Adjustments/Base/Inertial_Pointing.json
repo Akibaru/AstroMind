@@ -58,20 +58,20 @@
           "C. The satellite is in a stable 'Inertial Pointing' mode, likely for sensor calibration or astronomical observation.",
           "D. The rotation is being induced by atmospheric drag in a low-altitude orbit."
         ],
-        "ground_truth": ["C"]
+        "ground_truth": ["B"]
       }
     ]
   },
   "ground_truth_explanation": {
-    "expert_analysis": "The crucial piece of evidence is the near-perfect match between the satellite's rotation period and its orbital period. This is the classic signature of a satellite maintaining an inertially-fixed pointing direction. As the satellite orbits the Earth, it must rotate exactly once per orbit relative to its own ground track to keep an instrument pointed at a distant, fixed celestial object (e.g., a star). An uncontrolled tumble would not be stable or synchronized with the orbit. A stable Earth-pointing satellite would not rotate relative to its own body axes. This behavior is intentional and characteristic of modes used for astronomical science or calibrating sensors against a known celestial source.",
+    "expert_analysis": "The crucial piece of evidence is the near-perfect match between the satellite's body rotation period and its orbital period. This is the defining signature of an Earth-pointing (nadir-pointing) attitude mode. An Earth-pointing satellite must physically rotate its body at exactly one revolution per orbital period in inertial space to continuously keep one face aimed at the Earth below. This produces a measurable, stable body rotation that photometry detects with a period equal to the orbital period. By contrast, an inertially pointing satellite maintains a fixed, non-rotating attitude in inertial space—its body does not spin, so photometry would not show a periodic body rotation synchronized with the orbital period. An uncontrolled tumble (Option A) would not produce a rotation that is stable and precisely synchronized with the orbit. Atmospheric drag (Option D) cannot create such a stable, period-matched body rotation.",
     "key_evidence_summary": [
       {
         "finding": "Period Match (Rotation ≈ Orbit)",
-        "description": "The synchronization of the rotation and orbital periods is the definitive characteristic of an inertially pointing object in orbit. This is not a coincidence but a requirement of the pointing mode."
+        "description": "The synchronization of the body rotation period with the orbital period is the definitive signature of Earth-pointing (nadir-pointing). An Earth-pointing satellite must rotate its body at exactly 1 rev/orbit in inertial space to continuously face Earth, and this is what photometry observes."
       },
       {
         "finding": "Rotation Stability",
-        "description": "The observation that the rotation is stable over time is inconsistent with a chaotic or decaying tumble, further supporting the conclusion that this is a controlled, intentional state."
+        "description": "The observation that the rotation is stable over time rules out an uncontrolled tumble, confirming this is a deliberate, controlled attitude mode. Earth-pointing requires a precisely maintained rotation rate equal to the mean orbital angular velocity."
       }
     ]
   }

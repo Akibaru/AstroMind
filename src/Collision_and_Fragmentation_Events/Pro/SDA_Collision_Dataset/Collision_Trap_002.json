@@ -63,7 +63,7 @@
         "cognitive_skill": "Inverse Impact Analysis",
         "question_text": "Synthesizing Q1 and Q2, determine the true cause of the fragmentation. Furthermore, assuming a typical retrograde impact velocity of 14 km/s, estimate the mass of the undisclosed impactor that struck the 968 kg satellite.",
         "type": "open_ended",
-        "expected_answer": "Based on the Momentum Audit (Q2) confirming external force and the Energy Audit (Q1) confirming hypervelocity spread, Target-L was destroyed by a Non-Cooperative Kinetic Impact (e.g., ASAT or large debris).\nTo solve for the impactor: Assuming a head-on impact velocity of ~14 km/s (typical LEO retrograde), and utilizing Momentum Conservation ($M_{sat} \\Delta V_{cloud} \\approx m_{proj} v_{impact}$):\n$$m_{proj} \\approx \\frac{M_{sat} \\cdot \\Delta V_{cloud}}{v_{impact}} = \\frac{968 \\cdot 67.53}{14000} \\approx 5.4 \\text{ kg}$$\nThe data suggests a collision with a ~5 kg object, likely a 'Stealth' kinetic kill vehicle."
+        "expected_answer": "Based on the Momentum Audit (Q2) confirming external force and the Energy Audit (Q1) confirming hypervelocity spread, Target-L was destroyed by a Non-Cooperative Kinetic Impact (e.g., ASAT or large debris).\nTo solve for the impactor: Assuming a head-on impact velocity of ~14 km/s (typical LEO retrograde), and utilizing Momentum Conservation ($M_{sat} \\Delta V_{cloud} \\approx m_{proj} v_{impact}$):\n$$m_{proj} \\approx \\frac{M_{sat} \\cdot \\Delta V_{cloud}}{v_{impact}} = \\frac{968 \\cdot 67.53}{14000} \\approx 4.7 \\text{ kg}$$\nThe data suggests a collision with a ~5 kg object, likely a 'Stealth' kinetic kill vehicle."
       }
     ]
   }

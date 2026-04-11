@@ -66,7 +66,7 @@
         "question_id": "Q1_Root_Cause_Hypothesis",
         "cognitive_skill": "Diagnosing Dynamic System Failures",
         "question_text": "A station-keeping burn aborts due to 'sputtering' (unstable, fluctuating thrust), leaving the satellite with only <dv_percent>% of its intended delta-v and a slight spin of <rotation_rate> deg/sec. What is the most likely root cause?",
-        "type_choice": "single_choice",
+        "type": "single_choice",
         "choices": [
           "A. A bug in the flight software that sent an incorrect burn duration command of 25 seconds.",
           "B. A catastrophic structural failure of the thruster nozzle, causing it to break off during the burn.",
@@ -79,7 +79,7 @@
         "question_id": "Q2_Diagnostic_Data",
         "cognitive_skill": "Identifying Critical Diagnostic Telemetry",
         "question_text": "Which specific piece of historical telemetry would be the most critical for diagnosing a 'frozen propellant line' as the specific cause of the propellant flow issue?",
-        "type_choice": "single_choice",
+        "type": "single_choice",
         "choices": [
           "A. The voltage level of the satellite's main power bus over the last 24 hours.",
           "B. The pre-burn temperature readings from the heaters and sensors on the specific propellant lines leading to Thruster 3B.",
@@ -92,7 +92,7 @@
         "question_id": "Q3_Mission_Impact",
         "cognitive_skill": "Assessing Long-Term Mission Impact of Subsystem Failure",
         "question_text": "What is the most significant long-term impact of this type of recurring, intermittent propulsion fault for a GEO communications satellite?",
-        "type_choice": "single_choice",
+        "type": "single_choice",
         "choices": [
           "A. It will cause the satellite's primary communication antennas to go permanently and severely out of focus.",
           "B. The satellite may be unable to reliably perform future station-keeping maneuvers, leading to an inability to hold its valuable orbital slot and a premature end to its revenue-generating mission.",

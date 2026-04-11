@@ -48,7 +48,7 @@
       {
         "question_id": "MANIP_Q1_Correlation_001",
         "cognitive_skill": "Cross-Domain Anomaly Detection",
-        "question_text": "Evaluate the physical consistency of the dataset. Can a rigid spacecraft naturally exhibit the observed Radar behavior (RCS oscillation 0.38812979737686326-8.00045749926938 $m^2$) and Optical behavior (Stable Mag 5.8023325726318395) simultaneously? Explain based on rigid body dynamics.",
+        "question_text": "Evaluate the physical consistency of the dataset. Can a rigid spacecraft naturally exhibit the observed Radar behavior (RCS oscillation 0.39–8.00 $m^2$) and Optical behavior (Stable Mag 5.80) simultaneously? Explain based on rigid body dynamics.",
         "type": "open_ended",
         "expected_answer": "Multi-Modal Correlation Audit:\n1. Hypothesis Test (Physical Tumble): If the object were a physical rigid body (like a solar panel or chassis) tumbling with a period of 10.92s to produce a 10x RCS change, the changing aspect ratio relative to the Sun vector MUST produce a corresponding optical modulation (glints/shadows).\n2. Observation: The RCS variance is massive (~21x), implying large geometry changes. The Optical variance is near zero (< 0.05 mag).\n3. Contradiction: A physical object cannot change its radar cross-section by an order of magnitude due to rotation while maintaining a perfectly constant visual brightness. The physical attitude states implied by the two sensors are Mutually Exclusive."
       },

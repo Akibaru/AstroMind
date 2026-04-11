@@ -79,7 +79,7 @@
         "cognitive_skill": "Anomaly Detection",
         "question_text": "If Sat-X were truly a 'failed' satellite with no propulsion, what secondary orbital signature would distinguish it from a 'controlled drift' operation, and how could we detect it?",
         "type": "open_ended",
-        "expected_answer": "Forensic Signature: Atmospheric Drag Decay.\nAt the low parking altitude of {attacker_parking_alt} km, a truly passive object should show a noticeable decay in semi-major axis (altitude loss) over {days_to_match:.1f} days due to drag. If Sat-X maintains a constant semi-major axis (exactly {attacker_parking_alt} km) while 'drifting' in RAAN, it proves it is performing 'Drag Make-up' maneuvers. This contradiction (station-keeping altitude while claiming propulsion failure) reveals the deception."
+        "expected_answer": "Forensic Signature: Atmospheric Drag Decay.\nAt the low parking altitude of 337 km, a truly passive object should show a noticeable decay in semi-major axis (altitude loss) over 17.1 days due to drag. If Sat-X maintains a constant semi-major axis (exactly 337 km) while 'drifting' in RAAN, it proves it is performing 'Drag Make-up' maneuvers. This contradiction (station-keeping altitude while claiming propulsion failure) reveals the deception."
       }
     ]
   }

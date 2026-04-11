@@ -48,14 +48,14 @@
       {
         "question_id": "ASAT_Q1_AnomalyCorrelation_001",
         "cognitive_skill": "Multi-Physics Diagnosis",
-        "question_text": "Analyze the simultaneity of the Power System failure and the Attitude Control disturbance. Can a purely internal electrical failure (e.g., short circuit) explain the observed angular rate change of {delta_omega_deg_s:.2f} deg/s? Justify using conservation of angular momentum.",
+        "question_text": "Analyze the simultaneity of the Power System failure and the Attitude Control disturbance. Can a purely internal electrical failure (e.g., short circuit) explain the observed angular rate change of 0.06 deg/s? Justify using conservation of angular momentum.",
         "type": "open_ended",
-        "expected_answer": "Root Cause Isolation:\n1. Internal Failure? A short circuit explains Power Drop, but CANNOT explain the massive Attitude Disturbance (0.06 deg/s) or MLI damage. -> Ruled out.\n2. Natural Micrometeoroid? These are single-point events. The probability of 2196 simultaneous independent meteoroid strikes occurring within 1.5870235632684522 seconds is statistically zero. -> Ruled out.\n3. External Kinetic Event? The simultaneity of 'Surface Damage' (Power/MLI) and 'Momentum Transfer' (Attitude) confirms an external physical interaction with a high-flux stream of matter."
+        "expected_answer": "Root Cause Isolation:\n1. Internal Failure? A short circuit explains Power Drop, but CANNOT explain the massive Attitude Disturbance (0.06 deg/s) or MLI damage. -> Ruled out.\n2. Natural Micrometeoroid? These are single-point events. The probability of 2196 simultaneous independent meteoroid strikes occurring within 1.59 seconds is statistically zero. -> Ruled out.\n3. External Kinetic Event? The simultaneity of 'Surface Damage' (Power/MLI) and 'Momentum Transfer' (Attitude) confirms an external physical interaction with a high-flux stream of matter."
       },
       {
         "question_id": "ASAT_Q2_ThreatProfile_001",
         "cognitive_skill": "Inverse Forensics",
-        "question_text": "Given that the Space Surveillance Network (radar limit ~10cm) saw nothing, and the damage affected 66.7% of the array area in 1.5870235632684522 seconds, estimate the likely size and density of the impactors. Are they single large objects or a cloud of micro-particles?",
+        "question_text": "Given that the Space Surveillance Network (radar limit ~10cm) saw nothing, and the damage affected 66.7% of the array area in 1.59 seconds, estimate the likely size and density of the impactors. Are they single large objects or a cloud of micro-particles?",
         "type": "open_ended",
         "expected_answer": "Projectile Characterization:\n1. SSN Invisibility: The lack of radar tracking implies the impactors are below the detection threshold (< 5-10 cm).\n2. Energy/Damage Analysis: A 66.7% power loss implies thousands of localized impact sites (cratering) on the solar cells.\n3. Impulse Analysis: The net disturbance implies a coherent momentum wave.\nConclusion: The satellite passed through a dense cloud of micro-particles (sub-millimeter size). \nEnergy per hit (1mg @ 14km/s) $\\approx 100$ Joules (lethal to glass/electronics). \nTotal hits $\\approx 2196$. This is a 'Shotgun' or 'Sandblaster' style attack."
       },

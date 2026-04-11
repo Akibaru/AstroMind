@@ -82,7 +82,7 @@
         "ground_truth": [
           "B"
         ],
-        "reasoning_focus": "Thrusting Forward (+V-Bar) lowers the Target's orbit (paradoxically), increasing its mean motion and causing it to drift forward faster relative to the chaser, while also introducing an altitude separation. More importantly, since the incoming threat is driven by Coupled R-Bar/V-Bar dynamics, an Along-Track burn typically clears the error ellipse fastest. Out-of-plane (C) is also valid but often slower to build range. Option B (Posigrade burn) is generally the standard 'Go-Around' maneuver for R-Bar breaches."
+        "reasoning_focus": "Thrusting Forward (+V-Bar, posigrade) raises the Target's orbit, increasing its semi-major axis and reducing its mean motion (by Kepler's 3rd law). This causes the Target to drift backward relative to the Chaser, maximizing along-track separation distance. More importantly, since the incoming threat is driven by Coupled R-Bar/V-Bar dynamics (Coriolis acceleration), an Along-Track burn directly counteracts the coupling and clears the error ellipse fastest. Out-of-plane (C) is also valid but often slower to build range. Option B (Posigrade burn) is generally the standard 'Go-Around' maneuver for R-Bar breaches."
       }
     ]
   }

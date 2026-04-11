@@ -1,0 +1,20 @@
+[Coverage] Scored 339/399 items; 60 skipped (empty response).
+
+==================================================
+AstroMind Evaluation Report: export_qwq-32b.json
+==================================================
+
+[Intent Tasks] (N=64)
+  - Accuracy: 56.25%
+
+[Parameter Tasks] (N=200)
+  - Median RE: 0.0000
+  - Mean RE:   0.0779
+
+[Threat Tasks] (N=75)
+  - Threat Accuracy: 0.67
+
+[Reasoning Quality] (All Tasks)
+logical_coherence         3.73
+physical_soundness        3.56
+reasoning_completeness    3.57

@@ -22,7 +22,7 @@
     "intelligence_context": "The goal of routine testing is to predict future performance and identify impending failures to allow for proactive countermeasures, like moving customers to a backup transponder. A misinterpretation of subtle trend changes can lead to an unexpected on-orbit failure, causing significant service outages. The challenge is to differentiate between normal, graceful aging and the onset of accelerated, anomalous degradation."
   },
   "observation_data": {
-    "summary": "The annual measurement of the LNA's noise figure, a key performance indicator (lower is better), has shown a sudden jump. For the past six years, the noise figure degraded gracefully at a predictable rate of approximately 0.1 dB every two years. The latest measurement, however, shows a jump of 0.3 dB in a single year. Correlated telemetry shows the LNA's operating temperature is also slightly elevated, though still within its acceptable 'yellow' limits.",
+    "summary": "The annual measurement of the LNA's noise figure, a key performance indicator (lower is better), has shown a sudden jump. For the past six years, the noise figure degraded gracefully at a predictable rate of approximately 0.04 dB per year. The latest measurement, however, shows a jump of 0.3 dB in a single year. Correlated telemetry shows the LNA's operating temperature is also slightly elevated, though still within its acceptable 'yellow' limits.",
     "data_format": "array_of_objects",
     "sequence": [
       {
@@ -56,7 +56,7 @@
       {
         "question_id": "Q1_Trend_Interpretation",
         "cognitive_skill": "Analyzing Long-Term Performance Trends",
-        "question_text": "An LNA's noise figure was 2.2 dB last year, after degrading at a stable rate of ~0.05 dB/year. This year, it measures <current_noise_figure> dB. What is the most accurate interpretation of this data trend?",
+        "question_text": "An LNA's noise figure was 2.2 dB last year, after degrading at a stable rate of ~0.04 dB/year. This year, it measures <current_noise_figure> dB. What is the most accurate interpretation of this data trend?",
         "type": "single_choice",
         "choices": [
           "A. The measurement is likely a random error or noise in the test setup and should be disregarded.",

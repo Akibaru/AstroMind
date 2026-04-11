@@ -1,0 +1,20 @@
+[Coverage] Scored 395/399 items; 4 skipped (empty response).
+
+==================================================
+AstroMind Evaluation Report: export_gemma3-27b.json
+==================================================
+
+[Intent Tasks] (N=65)
+  - Accuracy: 56.92%
+
+[Parameter Tasks] (N=238)
+  - Median RE: 0.8511
+  - Mean RE:   2.4086
+
+[Threat Tasks] (N=92)
+  - Threat Accuracy: 0.47
+
+[Reasoning Quality] (All Tasks)
+logical_coherence         3.73
+physical_soundness        3.21
+reasoning_completeness    3.39

@@ -1,0 +1,20 @@
+[Coverage] Scored 99/399 items; 300 skipped (empty response).
+
+==================================================
+AstroMind Evaluation Report: export_deepseek-r1-8b.json
+==================================================
+
+[Intent Tasks] (N=26)
+  - Accuracy: 50.00%
+
+[Parameter Tasks] (N=43)
+  - Median RE: 0.9999
+  - Mean RE:   2.4455
+
+[Threat Tasks] (N=30)
+  - Threat Accuracy: 0.50
+
+[Reasoning Quality] (All Tasks)
+logical_coherence         2.92
+physical_soundness        2.66
+reasoning_completeness    2.40

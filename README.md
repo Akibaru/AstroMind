@@ -1,86 +1,175 @@
 # AstroMind
-第一期：首个基于大语言模型的航天器行为推理benchmark
 
-第二期：首个基于多模态大语言模型的航天器行为推理benchmark（融合前期论文的图像数据集）
+**AstroMind: A High-Fidelity Benchmark for Spacecraft Behavior Reasoning Based on Large Language Models**
 
-创新点：
+首个面向航天器行为推理的高保真大语言模型评测基准
 
-- **首创性**：提出首个针对航天器行为与决策推理的LLM评测基准，丰富了大模型评测维度；
-- **领域结合**：融合航天动力学与任务操作知识，设计复杂场景以考察模型的物理推理和常识应用能力；
-- **方法创新**：设计推理环对比LLM推理准确性，提供详尽的对比分析。
+---
 
-# 一、高保真航天器动力学模拟
+## Overview / 概述
 
-`💡生成GT数据`
+Understanding why a spacecraft maneuvers—rather than simply *that* it did—is an increasingly important problem for space domain awareness as Earth orbits grow crowded and contested. AstroMind is a physics-grounded benchmark designed to close that gap. It draws on high-fidelity astrodynamics simulations and real observational constraints, converting them into verifiable reasoning problems across three task types: **intent inference**, **maneuver parameter estimation**, and **threat assessment**.
 
-- 专业级开源航天动力学库：`poliastro`，支持霍曼转移、双椭圆转移等经典机动
-    
-    备选：`Orekit`（Java+Python官方包装器）、`GMAT`（C++和Matlab接口）
-    
-- 计算已知天体位置（可选）：`Skyfield`、`PyEphem`
+理解航天器为何机动——而非仅仅检测到机动本身——对于日益拥挤和对抗性增强的空间态势感知而言至关重要。AstroMind 是基于高保真轨道动力学仿真与真实观测约束构建的物理驱动基准，将航天事件转化为三类可验证推理任务：**意图推断**、**机动参数估计**和**威胁评估**。
 
-# 二、场景构建与任务设计
+Each scenario includes realistic sensing noise and multi-source textual intelligence at varying reliability levels. Evaluation metrics capture both semantic correctness and quantitative consistency under physical constraints.
 
-`💡将GT数据转化为大模型可理解和推理的自然语言问题`
+---
 
-## 四层框架设计：
+## Dataset Structure / 数据集结构
 
-### 第一层：动力学模拟层
+The benchmark contains **133 scenarios** and **399 questions** across **8 categories** and **29 subcategories**, grounded in 74+ historical space incidents.
 
-- **目标**：利用航天仿真工具创建虚拟场景，生成包括初始条件、传感器观测等信息数据。设计问题要求模型据此推理决策。通过模拟可控制变量，获得各类复杂场景（如非合作目标接近、姿态突变等）的数据。生成高保真的“时空事实”。
-- **工具**：使用 `Orekit` 或 `poliastro`。
-- **输出**：航天器的星历数据（Ephemeris），即一系列时间戳及其对应的状态向量（位置`[x, y, z]`和速度`[vx, vy, vz]`），以及轨道根数。
+基准共包含 **133 个场景**、**399 道题目**，覆盖 **8 大类别**、**29 个子类**，基于 74+ 个历史航天事件构建。
 
-### **第二层：数据生成层**
+Task type breakdown: 66 intent-inference | 241 parameter-estimation | 92 threat-assessment  
+题目类型分布：66 意图推断 | 241 参数估计 | 92 威胁评估
 
-- **目标**：整理航天任务历史上的典型事件，例如卫星异常变轨、近距离编队飞行、推进剂泄漏故障等，将其改编为基准题目。每道题描述场景细节，并提出需推理的问题（如“推断该卫星变轨的可能原因”或“下一步最佳操作是什么”）。模拟信息获取过程，为“事实”加上不确定性和伪装。
-- **方法**：
-    1. **定义行为场景**：设计一系列有特定意图的航天器行为。
-        - **常规操作**：轨道维持（Station-Keeping）、载荷成像。
-        - **轨道机动**：变轨（升高/降低轨道）、变倾角、近地点/远地点调整。
-        - **特殊行为**：交会对接（RPO）、伴飞、监视/侦察（如周期性接近某个目标）、规避碎片、异常翻滚。
-    2. **模拟观测数据**：从地面站或空间监视网络（SST）的角度，对第一层的星历数据进行采样，并加入噪声，生成观测数据（如雷达的方位角、俯仰角、距离和距离率）。
-    3. **生成文本片段**：模拟情报信息、新闻报道或通信信号。例如：“X国宣布其气象卫星'Storm-1'将进行轨道调整以改善覆盖范围。”
+| Category / 类别 | Scenarios | Questions | Subcategories |
+|---|---|---|---|
+| **Orbital Maneuvers** / 轨道机动 | 18 | 54 | Collision Avoidance, Orbit Raising, Constellation Deployment, Orbit Transfer, Station-keeping |
+| **On-orbit Interactions** / 在轨交互 | 20 | 60 | Rendezvous, Docking, Formation Flight, Separation |
+| **Non-cooperative Activities** / 非合作行为 | 25 | 75 | Rendezvous & Proximity Ops, On-orbit Capture, Payload Manipulation, Kinetic ASAT, EVA |
+| **Collision & Fragmentation** / 碰撞与解体 | 5 | 15 | Collision Events, Fragmentation Events |
+| **Attitude Adjustments** / 姿态调整 | 20 | 60 | Earth-pointing, Inertial-pointing, Target Tracking, Momentum Management |
+| **Structural Deployments** / 结构展开 | 10 | 30 | Component Deployment, Satellite Separation |
+| **Mission Phases** / 任务阶段 | 25 | 75 | LEOP, On-orbit Testing, Operational, Extended Mission, Deorbiting |
+| **Anomalies** / 异常故障 | 10 | 30 | Subsystem Failures, Environment-induced Faults |
 
-### **第三层：场景抽象与问题构建层**
+---
 
-- **目标**：将数值数据和文本片段转化为LLM可以处理的自然语言问题。
-- **方法**：设计一个Prompt模板。设计涵盖典型航天器行为场景的任务集，包括轨道变轨意图推断、在轨操作决策和编队飞行行为分析等。每个任务以文本形式描述场景，由模型给出推理结果（选项或自由回答），并配有标准答案或专家解释。加入数据增强后可扩充大量数据。
-    - **输入**：
-        - **背景信息**: "目标A是一颗在800公里太阳同步轨道运行的地球观测卫星。目标B是一个失效的火箭上面级，轨道高度约为810公里。"
-        - **观测序列**: "过去72小时内，我们对目标A的观测数据如下（提供一个简化的表格或描述）。在T-12小时，我们丢失了目标A的跟踪，并在T-10小时重新捕获。重新捕获后，其轨道根数发生了显著变化。"
-        - **情报/事件**: "在丢失跟踪期间，没有收到任何关于目标A进行常规机动的公开声明。"
-    - **问题**：
-        - **意图推理**: "根据以上信息，目标A最可能执行了什么行为？请解释你的推理过程。选项：A. 常规轨道维持 B. 为规避空间碎片进行了紧急机动 C. 正在接近目标B以进行近距离探测 D. 卫星发生故障导致轨道异常。"
-        - **参数预测**: "估算目标A在机动中施加的脉冲速度增量 $Deltav$ 的大致方向和大小。"
-        - **威胁评估**: "如果目标A的意图是C，这对目标B所属国家可能意味着什么？"
+## Four-Tier Framework / 四层框架
 
-### **第四层：评估与度量层**
+```
+┌─────────────────────────────────────────────────────────────┐
+│  Tier 4: Evaluation and Metrics / 评估与度量                 │
+│  Accuracy · Relative Error · HSNE · LLM-as-Judge            │
+├─────────────────────────────────────────────────────────────┤
+│  Tier 3: Scenario Abstraction and Task Construction          │
+│  场景抽象与问题构建  (Background · Observation · Q&A)         │
+├─────────────────────────────────────────────────────────────┤
+│  Tier 2: Synthetic Data Generation / 数据生成                │
+│  74+ Historical Events · Observation Noise · Multi-source   │
+├─────────────────────────────────────────────────────────────┤
+│  Tier 1: Dynamics Simulation and Observational Data          │
+│  动力学仿真层  (Poliastro · J2 · Cowell's Method)            │
+└─────────────────────────────────────────────────────────────┘
+```
 
-- **指标**：
-    - **答案准确性**：将LLM选择的选项与第二层设计的场景真实意图进行比对。客观题（选择/判断）直接计算正确率；主观问答题由人工根据参考答案判定正确或给评分。
-    - **参数一致性（计算误差）**：将LLM估算的参数与在第一层模拟时施加的真实参数进行比较。
-    - **推理链评估（可解释性评分、推理过程的清晰度）**：
-        - 对于要求给出推理过程的回答，制定评分标准（是否包含关键步骤、物理定理应用是否正确等），人工或半自动地评估链式推理的质量。
-        - **关键词匹配（物理一致性得分、轨道力学约束满足度）**：检查LLM的解释是否包含了正确的物理概念（如“霍曼转移”、“相位调整”、“近地点抬高”等）。
-        - **部分得分**：对于多步骤问题，计算模型答对部分环节的情况，以反映模型的部分知识/推理能力。
-        - **逻辑一致性**：LLM的推理过程是否符合航天动力学原理。
-        - **LLM-as-a-Judge**：使用高级模型作为裁判对模型的推理过程进行打分。
+---
 
-# 三、实验
+## Benchmark Results / 评测结果
 
-## **1. 直接应用预训练LLM**
+Results on 399 questions across 9 models (zero-shot).  
+以下为 9 个模型在零样本条件下的评测结果（133 场景 × 3 题）。
 
-首先采用通用大模型直接对任务进行零样本或少样本推理，记录其答案和推理过程作为基准性能的起点。测试开源模型的原始性能，以了解不同模型的差距。（答案准确性和参数一致性）
+| Model | Intent Acc. | Threat Acc. | Param Median RE | Parsed N | Logic | Physics | Completeness |
+|---|---|---|---|---|---|---|---|
+| **Qwen3 (32B)** | **67.74%** | 49.38% | 0.0046 | 111/241 | 4.12 | 3.87 | 3.80 |
+| **GPT-OSS (20B)** | 64.62% | 59.09% | 0.0096 | **136/241** | **4.40** | **4.25** | **4.12** |
+| **QwQ (32B)** | 56.25% | **66.67%** | **0.0000** | 60/241 | 3.73 | 3.56 | 3.57 |
+| Gemma-3 (27B) | 56.92% | 46.74% | 0.8511 | 135/241 | 3.73 | 3.21 | 3.39 |
+| DeepSeek-R1 (8B) † | 50.00% | 50.00% | 0.9999 | 5/241 | 2.92 | 2.66 | 2.40 |
+| Qwen3 (8B) | 38.10% | 45.45% | 0.0498 | 85/241 | 3.39 | 3.04 | 2.89 |
+| Gemma-3 (4B) | 25.76% | 26.09% | 0.9999 | 115/241 | 2.61 | 1.93 | 2.43 |
+| Llama-3 (8B) | 19.70% | 18.48% | 0.9931 | 125/241 | 2.51 | 1.71 | 2.07 |
+| Mistral-v0.1 (7B) | 13.64% | 19.57% | 0.9984 | 99/241 | 2.40 | 1.74 | 1.88 |
 
-## 2. 设计推理环
+> **Param Median RE**: Median relative error on parameter-estimation items (lower is better).  
+> **Parsed N**: Number of parseable scalar answers extracted from 241 parameter-estimation items.  
+> **Logic / Physics / Completeness**: LLM-as-Judge scores on a 1–5 scale (logical coherence, physical soundness, reasoning completeness).  
+> † DeepSeek-R1 (8B) produced parseable outputs on only 5/241 parameter items.
 
-为提升推理度和正确率，将为模型设计优化的推理环模版。要求模型逐步给出推理链条，先分析已知条件再给答案。检查模型中间推理是否合理，提高模型在复杂推理题上的表现。针对各类问题，调整提示语使其包含必要的背景知识，或提供示例解题步骤引导模型沿正确方向思考。（推理链评估）
+### Impact of Reasoning Loop on 8B Models / 推理环对 8B 模型的影响
 
-## 3. 结果分析
+| Model | Intent (base → loop) | Threat (base → loop) | Median RE (base → loop) | Logic (base → loop) |
+|---|---|---|---|---|
+| Llama-3 (8B) | 19.70% → 21.21% | 18.48% → 28.26% | 0.9931 → 0.9966 | 2.51 → 2.54 |
+| DeepSeek-R1 (8B) | 50.00% → 50.88% | 50.00% → 59.38% | 0.9999 → 0.0047 | 2.92 → 3.86 |
+| Qwen3 (8B) | 38.10% → 38.46% | 45.45% → 44.71% | 0.0498 → 0.0157 | 3.39 → 3.44 |
 
-综合以上指标，对各模型在各类任务上的表现进行统计比较，绘制成绩表和图表。重点分析：
+---
 
-- **模型间差异**：哪种模型总体表现最佳？开源模型与专有模型差距如何？哪些任务类型是当前模型共同的薄弱点？
-- **策略有效性**：推理环带来了多大性能提升？有无互补效应？例如，在故障诊断类任务中，知识库查询可能比链式思考更显著。
-- **错误案例**：挑选一些具有代表性的错误或不完整推理，由专家分析其原因（如物理知识缺失、逻辑错误、误用公式等）。通过案例分析总结模型的典型错误模式，为今后改进提供线索。
+## Quick Start / 快速上手
+
+### Requirements / 依赖
+
+```bash
+pip install openai pandas tqdm
+```
+
+Requires access to a compatible LLM inference endpoint (Ollama local or SiliconFlow API).  
+需要配置兼容的 LLM 推理接口（本地 Ollama 或 SiliconFlow API）。
+
+### Run Benchmark / 运行评测
+
+```bash
+# Run multi-model benchmark (standard)
+python src/run_benchmark_multi_model.py
+
+# Run with reasoning loop
+python src/run_benchmark_multi_model_loop.py
+
+# Grade responses with LLM-as-Judge (HSNE protocol)
+python src/batch_astromind_eval.py
+
+# Export results by model
+python src/export_results_by_model.py
+```
+
+### Results Output / 结果输出
+
+```
+exported_results/
+├── export_<model>.json          # Raw model responses
+├── export_<model>_eval.csv      # Graded metrics (HSNE)
+└── export_<model>_report.txt    # Summary statistics
+```
+
+---
+
+## Repository Structure / 仓库结构
+
+```
+AstroMind/
+├── src/
+│   ├── Anomalies/
+│   ├── Attitude_Adjustments/
+│   ├── Collision_and_Fragmentation_Events/
+│   ├── Mission_Phases/
+│   ├── Non-cooperative_Activities/
+│   ├── On-orbit_Interactions/
+│   ├── Orbital_Maneuvers/
+│   ├── Structural_Deployments/
+│   ├── simulation/                   # Astrodynamics simulation scripts
+│   ├── batch_astromind_eval.py       # HSNE evaluation pipeline
+│   ├── run_benchmark_multi_model.py
+│   ├── run_benchmark_multi_model_loop.py
+│   └── export_results_*.py
+├── data/                             # Sample benchmark tasks
+├── exported_results/                 # Evaluation outputs (standard)
+├── exported_results_loop/            # Evaluation outputs (reasoning loop)
+├── docs/                             # Design docs & satellite descriptions
+└── README.md
+```
+
+---
+
+## Citation / 引用
+
+```bibtex
+@article{astromind2025,
+  title   = {AstroMind: A High-Fidelity Benchmark for Spacecraft Behavior Reasoning
+             Based on Large Language Models},
+  year    = {2025},
+  note    = {Preprint}
+}
+```
+
+> Full citation will be updated upon publication. / 完整引用格式将在论文发表后更新。
+
+---
+
+## License / 许可证
+
+This project is released under the [MIT License](LICENSE).

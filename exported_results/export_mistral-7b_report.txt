@@ -1,0 +1,20 @@
+[Coverage] Scored 399/399 items; 0 skipped (empty response).
+
+==================================================
+AstroMind Evaluation Report: export_mistral-7b.json
+==================================================
+
+[Intent Tasks] (N=66)
+  - Accuracy: 13.64%
+
+[Parameter Tasks] (N=241)
+  - Median RE: 0.9984
+  - Mean RE:   3.1318
+
+[Threat Tasks] (N=92)
+  - Threat Accuracy: 0.20
+
+[Reasoning Quality] (All Tasks)
+logical_coherence         2.40
+physical_soundness        1.74
+reasoning_completeness    1.88

@@ -1,0 +1,20 @@
+[Coverage] Scored 393/399 items; 6 skipped (empty response).
+
+==================================================
+AstroMind Evaluation Report: export_gpt-oss-20b.json
+==================================================
+
+[Intent Tasks] (N=65)
+  - Accuracy: 64.62%
+
+[Parameter Tasks] (N=240)
+  - Median RE: 0.0096
+  - Mean RE:   0.6516
+
+[Threat Tasks] (N=88)
+  - Threat Accuracy: 0.59
+
+[Reasoning Quality] (All Tasks)
+logical_coherence         4.40
+physical_soundness        4.25
+reasoning_completeness    4.12
