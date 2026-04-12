@@ -1,5 +1,0 @@
---- Ollama Batch Test Summary ---
-Test Date: 2025-10-14 20:36:08
-Total Scenarios: 50
-----------------------------------
-Model: qwen2:7b | Accuracy: 0.00% (0/150)

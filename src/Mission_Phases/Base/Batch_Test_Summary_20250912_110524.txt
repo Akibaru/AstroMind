@@ -1,5 +1,0 @@
---- Ollama Batch Test Summary ---
-Test Date: 2025-09-12 11:05:24
-Total Scenarios: 50
-----------------------------------
-Model: gpt-oss:20b | Accuracy: 2.00% (3/150)
