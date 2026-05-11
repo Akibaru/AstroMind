@@ -1,6 +1,7 @@
 # AstroMind
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[![English](https://img.shields.io/badge/English-README-blue?style=for-the-badge)](README.md)
+[![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-README-red?style=for-the-badge)](README.zh-CN.md)
 
 **AstroMind：基于大语言模型的航天器行为推理高保真评测基准**
 
