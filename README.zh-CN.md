@@ -9,7 +9,11 @@
 <p>
   <a href="README.md"><img src="https://img.shields.io/badge/English-README-blue?style=for-the-badge" alt="English README"></a>
   <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-README-red?style=for-the-badge" alt="简体中文 README"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Akibaru/AstroMind?style=for-the-badge" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
+</p>
+
+<p>
+  <img src="Banner.png" alt="AstroMind banner" width="95%">
 </p>
 
 </div>
