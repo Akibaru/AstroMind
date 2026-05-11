@@ -1,27 +1,36 @@
-# AstroMind
+<div align="center">
 
-[![English](https://img.shields.io/badge/English-README-blue?style=for-the-badge)](README.md)
-[![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-README-red?style=for-the-badge)](README.zh-CN.md)
+<h1>AstroMind</h1>
 
-**AstroMind：基于大语言模型的航天器行为推理高保真评测基准**
+<p><strong>基于大语言模型的航天器行为推理高保真评测基准</strong></p>
 
-首个面向航天器行为推理的高保真大语言模型评测基准。
+<p>首个面向航天器行为推理的高保真大语言模型评测基准。</p>
+
+<p>
+  <a href="README.md"><img src="https://img.shields.io/badge/English-README-blue?style=for-the-badge" alt="English README"></a>
+  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-README-red?style=for-the-badge" alt="简体中文 README"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Akibaru/AstroMind?style=for-the-badge" alt="License"></a>
+</p>
+
+</div>
 
 ---
 
-## 概述
+## 🚀 概述
 
 理解航天器为何机动，而非仅仅检测到机动本身，对于日益拥挤和对抗性增强的空间态势感知而言至关重要。AstroMind 是基于高保真轨道动力学仿真与真实观测约束构建的物理驱动基准，将航天事件转化为三类可验证推理任务：**意图推断**、**机动参数估计**和**威胁评估**。
 
 每个场景都包含真实感测噪声，以及可靠性水平不同的多源文本情报。评测指标同时衡量语义正确性，以及物理约束下的定量一致性。
 
----
-
-## 数据集结构
+## 🧩 数据集结构
 
 基准共包含 **133 个场景**、**399 道题目**，覆盖 **8 大类别**、**29 个子类**，基于 74+ 个历史航天事件构建。
 
 题目类型分布：66 道意图推断 | 241 道参数估计 | 92 道威胁评估
+
+<p align="center">
+  <img src="AstroMind-Paper/figure/readme/taxonomy.png" alt="AstroMind 航天器行为层次分类图" width="95%">
+</p>
 
 | 类别 | 场景数 | 题目数 | 子类 |
 |---|---:|---:|---|
@@ -34,31 +43,33 @@
 | **任务阶段** | 25 | 75 | 发射与早期运行、在轨测试、业务运行、延寿任务、离轨 |
 | **异常故障** | 10 | 30 | 子系统故障、环境诱发故障 |
 
----
+<p align="center">
+  <img src="AstroMind-Paper/figure/dist.png" alt="AstroMind 基准场景分布" width="85%">
+</p>
 
-## 四层框架
+## 🏗️ 框架
 
-```text
-+-------------------------------------------------------------+
-| 第四层：评估与度量                                           |
-| 准确率、相对误差、HSNE、LLM-as-Judge                         |
-+-------------------------------------------------------------+
-| 第三层：场景抽象与问题构建                                   |
-| 背景、观测、问答                                             |
-+-------------------------------------------------------------+
-| 第二层：合成数据生成                                         |
-| 74+ 历史事件、观测噪声、多源情报                             |
-+-------------------------------------------------------------+
-| 第一层：动力学仿真与观测数据                                 |
-| Poliastro、J2、Cowell 方法                                   |
-+-------------------------------------------------------------+
-```
+AstroMind 采用从轨道动力学仿真到 LLM 任务评分的四层流程。该框架生成物理真值，引入观测不确定性与多源情报，构造结构化推理任务，并用任务指标和推理质量评分评估模型回答。
 
----
+<p align="center">
+  <img src="AstroMind-Paper/figure/readme/framework.png" alt="AstroMind 四层框架" width="95%">
+</p>
 
-## 评测结果
+## 🔁 推理环
+
+推理环是面向物理一致回答的迭代式推理脚手架。它解析显式与隐式约束，规划适用公式，执行带单位检查的逐步计算，并在输出前进行物理合理性反思。
+
+<p align="center">
+  <img src="AstroMind-Paper/figure/readme/reasoning-loop.png" alt="AstroMind 推理环架构" width="95%">
+</p>
+
+## 📊 评测结果
 
 以下为 9 个模型在零样本条件下、399 道题目上的评测结果。
+
+<p align="center">
+  <img src="AstroMind-Paper/figure/readme/intent-results.png" alt="意图推断准确率与模型参数规模关系" width="80%">
+</p>
 
 | 模型 | 意图准确率 | 威胁准确率 | 参数中位相对误差 | 可解析数 | 逻辑 | 物理 | 完整性 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -77,6 +88,14 @@
 > **逻辑 / 物理 / 完整性**：基于 LLM-as-Judge 的 1-5 分评分，分别衡量逻辑一致性、物理合理性和推理完整性。
 > DeepSeek-R1 (8B) 在 241 道参数估计题中只有 5 道输出可解析结果。
 
+<p align="center">
+  <img src="AstroMind-Paper/figure/readme/capability-profile.png" alt="代表性模型的多维能力画像" width="75%">
+</p>
+
+<p align="center">
+  <img src="AstroMind-Paper/figure/readme/reasoning-comparison.png" alt="推理型模型的任务准确率与推理质量对比" width="75%">
+</p>
+
 ### 推理环对 8B 模型的影响
 
 | 模型 | 意图（基础 -> 推理环） | 威胁（基础 -> 推理环） | 中位相对误差（基础 -> 推理环） | 逻辑（基础 -> 推理环） |
@@ -85,9 +104,11 @@
 | DeepSeek-R1 (8B) | 50.00% -> 50.88% | 50.00% -> 59.38% | 0.9999 -> 0.0047 | 2.92 -> 3.86 |
 | Qwen3 (8B) | 38.10% -> 38.46% | 45.45% -> 44.71% | 0.0498 -> 0.0157 | 3.39 -> 3.44 |
 
----
+<p align="center">
+  <img src="AstroMind-Paper/figure/readme/loop-impact.png" alt="推理环对 8B 模型的混合影响" width="95%">
+</p>
 
-## 快速上手
+## ⚡ 快速上手
 
 ### 依赖
 
@@ -122,9 +143,7 @@ exported_results/
 `-- export_<model>_report.txt    # 汇总统计
 ```
 
----
-
-## 仓库结构
+## 📁 仓库结构
 
 ```text
 AstroMind/
@@ -150,9 +169,7 @@ AstroMind/
 `-- README.zh-CN.md                   # 简体中文 README
 ```
 
----
-
-## 引用
+## 📚 引用
 
 ```bibtex
 @article{astromind2025,
@@ -165,8 +182,6 @@ AstroMind/
 
 > 完整引用格式将在论文发表后更新。
 
----
-
-## 许可证
+## 📄 许可证
 
 本项目基于 [MIT License](LICENSE) 发布。
