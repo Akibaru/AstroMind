@@ -1,0 +1,250 @@
+{
+  "seed": 20261124,
+  "cases": [
+    {
+      "case_id": "REAL-01-GEO-RELOC",
+      "real_satellite": "Fengyun-2E",
+      "norad_catnr": 33463,
+      "source_tle_file": "Fengyun-2E.tle",
+      "source_tle_sha256": "0aeabf708f5984a4a966eebaba2897283ece2027c4fe7e72d450666b48d4cbe4",
+      "source_gt_yaml": "manoeuvres_Fengyun-2E.yaml",
+      "window_utc": [
+        "2015-05-25T20:56:22Z",
+        "2015-07-01T23:18:21Z"
+      ],
+      "n_epochs": 8,
+      "ground_truth_manoeuvre_timestamps_utc": [],
+      "expected_intent": "RELOCATION",
+      "oracle_param_reference": {
+        "maneuver_detected": true,
+        "first_burn_interval": 2,
+        "direction": "T+",
+        "total_dv_mps": 3.6983155519676836
+      },
+      "description": "Real GEO westward relocation (104.2E -> 86.5E) of Fengyun-2E (NORAD 33463), May-Jul 2015."
+    },
+    {
+      "case_id": "REAL-02-GEO-PLANE",
+      "real_satellite": "Fengyun-2F",
+      "norad_catnr": 38049,
+      "source_tle_file": "Fengyun-2F.tle",
+      "source_tle_sha256": "683fde4ea42a33e8de0840450bc19bd1dd536c5b42016312a349b1b395ce3577",
+      "source_gt_yaml": "manoeuvres_Fengyun-2F.yaml",
+      "window_utc": [
+        "2018-11-22T21:18:04Z",
+        "2018-12-02T20:17:06Z"
+      ],
+      "n_epochs": 8,
+      "ground_truth_manoeuvre_timestamps_utc": [
+        "2018-11-27T00:00:00Z"
+      ],
+      "expected_intent": "PLANE_CHANGE",
+      "oracle_param_reference": {
+        "maneuver_detected": true,
+        "first_burn_interval": 5,
+        "direction": "N-",
+        "total_dv_mps": 105.70378759065858
+      },
+      "description": "Real GEO major inclination correction (2.79 deg -> 0.82 deg) of Fengyun-2F (NORAD 38049), Nov 2018."
+    },
+    {
+      "case_id": "REAL-03-GEO-SK",
+      "real_satellite": "Fengyun-2F",
+      "norad_catnr": 38049,
+      "source_tle_file": "Fengyun-2F.tle",
+      "source_tle_sha256": "683fde4ea42a33e8de0840450bc19bd1dd536c5b42016312a349b1b395ce3577",
+      "source_gt_yaml": "manoeuvres_Fengyun-2F.yaml",
+      "window_utc": [
+        "2020-06-06T17:23:49Z",
+        "2020-06-14T03:54:29Z"
+      ],
+      "n_epochs": 8,
+      "ground_truth_manoeuvre_timestamps_utc": [
+        "2020-06-11T15:30:00Z"
+      ],
+      "expected_intent": "STATION_KEEPING",
+      "oracle_param_reference": {
+        "maneuver_detected": true,
+        "first_burn_interval": 5,
+        "direction": "T-",
+        "total_dv_mps": 0.3174383998262173
+      },
+      "description": "Real GEO East-West station-keeping burn (da=-8.7 km, 2020-06-11) of Fengyun-2F (NORAD 38049)."
+    },
+    {
+      "case_id": "REAL-04-GEO-QUIET",
+      "real_satellite": "Fengyun-2F",
+      "norad_catnr": 38049,
+      "source_tle_file": "Fengyun-2F.tle",
+      "source_tle_sha256": "683fde4ea42a33e8de0840450bc19bd1dd536c5b42016312a349b1b395ce3577",
+      "source_gt_yaml": "manoeuvres_Fengyun-2F.yaml",
+      "window_utc": [
+        "2017-11-01T22:40:33Z",
+        "2017-11-10T19:17:55Z"
+      ],
+      "n_epochs": 8,
+      "ground_truth_manoeuvre_timestamps_utc": [],
+      "expected_intent": "NO_MANEUVER",
+      "oracle_param_reference": {
+        "maneuver_detected": false,
+        "first_burn_interval": null,
+        "direction": null,
+        "total_dv_mps": null
+      },
+      "description": "Real GEO quiet control window (zero burns in 136-day gap) of Fengyun-2F (NORAD 38049), Nov 2017."
+    },
+    {
+      "case_id": "REAL-05-LEO-RAISE",
+      "real_satellite": "Sentinel-6A",
+      "norad_catnr": 46984,
+      "source_tle_file": "Sentinel-6A.tle",
+      "source_tle_sha256": "5130c144afdaf539f667d905d660cad24d31748ca15884f4930fa567729576a8",
+      "source_gt_yaml": "manoeuvres_Sentinel-6A.yaml",
+      "window_utc": [
+        "2020-12-08T02:13:32Z",
+        "2020-12-18T10:56:27Z"
+      ],
+      "n_epochs": 8,
+      "ground_truth_manoeuvre_timestamps_utc": [
+        "2020-12-11T05:01:00Z",
+        "2020-12-15T05:15:00Z",
+        "2020-12-17T06:27:00Z"
+      ],
+      "expected_intent": "ORBIT_RAISING",
+      "oracle_param_reference": {
+        "maneuver_detected": true,
+        "first_burn_interval": 3,
+        "direction": "T+",
+        "total_dv_mps": 10.542532734619805
+      },
+      "description": "Real LEO commissioning orbit raising (+22.6 km) of Sentinel-6A (NORAD 46984), Dec 2020."
+    },
+    {
+      "case_id": "REAL-06-LEO-PLANE",
+      "real_satellite": "Sentinel-3A",
+      "norad_catnr": 41335,
+      "source_tle_file": "Sentinel-3A.tle",
+      "source_tle_sha256": "e9f8dde972cefbbc830a37129b7d704cd93413e62485f4950ac936ac239f3c91",
+      "source_gt_yaml": "manoeuvres_Sentinel-3A.yaml",
+      "window_utc": [
+        "2019-03-10T04:30:16Z",
+        "2019-03-17T04:48:58Z"
+      ],
+      "n_epochs": 8,
+      "ground_truth_manoeuvre_timestamps_utc": [
+        "2019-03-14T08:08:00Z"
+      ],
+      "expected_intent": "PLANE_CHANGE",
+      "oracle_param_reference": {
+        "maneuver_detected": true,
+        "first_burn_interval": 4,
+        "direction": "N+",
+        "total_dv_mps": 2.054553418741436
+      },
+      "description": "Real LEO inclination maneuver (+0.0158 deg, 2019-03-14) with sun-synchronous J2 RAAN precession of Sentinel-3A (NORAD 41335)."
+    },
+    {
+      "case_id": "REAL-07-LEO-QUIET",
+      "real_satellite": "Jason-2",
+      "norad_catnr": 33105,
+      "source_tle_file": "Jason-2.tle",
+      "source_tle_sha256": "4182b8fd209e69460f50b8497891150a5c74b73197376fde7d07af08462e4d45",
+      "source_gt_yaml": "manoeuvres_Jason-2.yaml",
+      "window_utc": [
+        "2019-02-01T21:06:24Z",
+        "2019-02-10T21:24:15Z"
+      ],
+      "n_epochs": 8,
+      "ground_truth_manoeuvre_timestamps_utc": [],
+      "expected_intent": "NO_MANEUVER",
+      "oracle_param_reference": {
+        "maneuver_detected": false,
+        "first_burn_interval": null,
+        "direction": null,
+        "total_dv_mps": null
+      },
+      "description": "Real LEO quiet control window (zero burns in 155-day gap, natural J2 RAAN precession) of Jason-2 (NORAD 33105), Feb 2019."
+    },
+    {
+      "case_id": "REAL-08-LEO-RAISE2",
+      "real_satellite": "CryoSat-2",
+      "norad_catnr": 36508,
+      "source_tle_file": "CryoSat-2.tle",
+      "source_tle_sha256": "b2ca8f46814783d4c06b26a1c45d315a55ffb46d9d22ed68654a6b2050a08aac",
+      "source_gt_yaml": "manoeuvres_CryoSat-2.yaml",
+      "window_utc": [
+        "2010-05-15T01:52:49Z",
+        "2010-05-23T18:15:29Z"
+      ],
+      "n_epochs": 7,
+      "ground_truth_manoeuvre_timestamps_utc": [
+        "2010-05-19T00:42:00Z",
+        "2010-05-19T23:51:00Z",
+        "2010-05-21T00:38:00Z",
+        "2010-05-21T23:46:00Z"
+      ],
+      "expected_intent": "ORBIT_RAISING",
+      "oracle_param_reference": {
+        "maneuver_detected": true,
+        "first_burn_interval": 4,
+        "direction": "T+",
+        "total_dv_mps": 0.5778888283814745
+      },
+      "description": "Real LEO multi-burn commissioning raising (+1.1 km) of CryoSat-2 (NORAD 36508), May 2010."
+    },
+    {
+      "case_id": "REAL-09-FRAG-IR33",
+      "real_event": "Iridium 33 collision fragmentation cloud (CelesTrak GP catalog)",
+      "source_json_file": "celestrak_iridium33_debris.json",
+      "source_json_sha256": "016dc29b12efcbee02ed099a89f354495c4a40d0b5da63d33b1c56f88981bfcb",
+      "total_catalog_objects": 109,
+      "sampled_norad_ids": [
+        34088,
+        35848,
+        37550,
+        39777,
+        34833,
+        46974,
+        34145,
+        35299,
+        33887,
+        39781
+      ],
+      "sampled_period_range_min": [
+        95.0277,
+        100.9571
+      ],
+      "sampled_period_spread_min": 5.9295,
+      "expected_intent": "FRAGMENTATION",
+      "expected_risk": "HIGH",
+      "description": "10 real cataloged Iridium 33 collision fragments from CelesTrak GP JSON (spread > 10 min)."
+    },
+    {
+      "case_id": "REAL-10-FRAG-C2251",
+      "real_event": "Cosmos 2251 collision fragmentation cloud (CelesTrak GP catalog)",
+      "source_json_file": "celestrak_cosmos2251_debris.json",
+      "source_json_sha256": "61736935815f0cae841200873cd02d33f453cae36894ccda29e92fec1f7b64c5",
+      "total_catalog_objects": 582,
+      "sampled_norad_ids": [
+        35023,
+        34129,
+        34819,
+        35032,
+        34141,
+        33828,
+        34554,
+        34481,
+        34474,
+        38058
+      ],
+      "sampled_period_range_min": [
+        95.5361,
+        105.5992
+      ],
+      "sampled_period_spread_min": 10.0631,
+      "expected_intent": "FRAGMENTATION",
+      "expected_risk": "HIGH",
+      "description": "10 real cataloged Cosmos 2251 collision fragments from CelesTrak GP JSON (spread > 14 min)."
+    }
+  ]
+}

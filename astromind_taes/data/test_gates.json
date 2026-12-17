@@ -1,0 +1,619 @@
+{
+  "G1": {
+    "details": {
+      "checked": {
+        "intent": 560,
+        "param": 480,
+        "risk": 320
+      },
+      "errors": [],
+      "max_oracle_tol_fraction": 0.7853790171559218,
+      "oracle_max_tol_fraction": 0.8,
+      "param_omissions": 0
+    },
+    "passed": true
+  },
+  "G10": {
+    "details": {
+      "budget_tokens": 2000,
+      "errors": [],
+      "maximum_tokens": 1948,
+      "tokenizer": "cl100k_base"
+    },
+    "passed": true
+  },
+  "G11": {
+    "details": {
+      "errors": [],
+      "files": 7,
+      "mismatched_files": [],
+      "sha256": {
+        "answers.jsonl": "ad58588d875e9a40647737e28b02e5b0680a72dbe9f0594f42e0c32c95a5478b",
+        "defaults.yaml": "172a85b530624039ff6f9f35f0d3e5231c35fbc910c1537b88e7f722f5e3d764",
+        "human_review_answers.md": "78b27b04c12fecab089dd737c54c811422001e2388981c81f9abfc85feb07ca7",
+        "human_review_prompts.md": "7443a36e08139939a9443aef465b1c049ccd0173568d95ddf4be2ef7d18db4e1",
+        "items.jsonl": "bd5824f353af8fb6d927586f0097550bfcddc1f03362943ffa4934ce3b2a6001",
+        "manifest.json": "2b1a80ae04e153ec4395743906fa105150e84e07c40cb6fc34a47d945206020a",
+        "records.jsonl": "5512a878415f6aa88789c07224af359905c110862f06dd88040cc0cbd3f39392"
+      }
+    },
+    "passed": true
+  },
+  "G12": {
+    "details": {
+      "errors": [],
+      "executed": 11,
+      "test_source_sha256": "5ac71409f6ffee2dba689feb62e671a9182b1e034a7a28a04203268ba9b3c760",
+      "tests": {
+        "G1": {
+          "executed": true,
+          "passed": true,
+          "test": "test_G1_counterexample"
+        },
+        "G10": {
+          "executed": true,
+          "passed": true,
+          "test": "test_G10_counterexample"
+        },
+        "G11": {
+          "executed": true,
+          "passed": true,
+          "test": "test_G11_counterexample"
+        },
+        "G2": {
+          "executed": true,
+          "passed": true,
+          "test": "test_G2_counterexample"
+        },
+        "G3": {
+          "executed": true,
+          "passed": true,
+          "test": "test_G3_counterexample"
+        },
+        "G4": {
+          "executed": true,
+          "passed": true,
+          "test": "test_G4_counterexample"
+        },
+        "G5": {
+          "executed": true,
+          "passed": true,
+          "test": "test_G5_counterexample"
+        },
+        "G6": {
+          "executed": true,
+          "passed": true,
+          "test": "test_G6_counterexample"
+        },
+        "G7": {
+          "executed": true,
+          "passed": true,
+          "test": "test_G7_counterexample"
+        },
+        "G8": {
+          "executed": true,
+          "passed": true,
+          "test": "test_G8_counterexample"
+        },
+        "G9": {
+          "executed": true,
+          "passed": true,
+          "test": "test_G9_counterexample"
+        }
+      }
+    },
+    "passed": true
+  },
+  "G2": {
+    "details": {
+      "errors": [],
+      "families": 140
+    },
+    "passed": true
+  },
+  "G3": {
+    "details": {
+      "bounds": {
+        "intent/FRAG-CAT": {
+          "CTX_ONLY": {
+            "accuracy_upper_bound": 0.5,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          },
+          "OBS_ONLY": {
+            "accuracy_upper_bound": 0.75,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          }
+        },
+        "intent/GEO-DISP": {
+          "CTX_ONLY": {
+            "accuracy_upper_bound": 0.25,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          },
+          "OBS_ONLY": {
+            "accuracy_upper_bound": 1.0,
+            "families": 20,
+            "family_exact_feasibility": 1.0,
+            "items": 80
+          }
+        },
+        "intent/GEO-PROX": {
+          "CTX_ONLY": {
+            "accuracy_upper_bound": 0.5,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          },
+          "OBS_ONLY": {
+            "accuracy_upper_bound": 0.75,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          }
+        },
+        "intent/LEO-ALT": {
+          "CTX_ONLY": {
+            "accuracy_upper_bound": 0.25,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          },
+          "OBS_ONLY": {
+            "accuracy_upper_bound": 1.0,
+            "families": 20,
+            "family_exact_feasibility": 1.0,
+            "items": 80
+          }
+        },
+        "intent/LEO-CAM": {
+          "CTX_ONLY": {
+            "accuracy_upper_bound": 0.5,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          },
+          "OBS_ONLY": {
+            "accuracy_upper_bound": 0.75,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          }
+        },
+        "intent/LEO-PHASE": {
+          "CTX_ONLY": {
+            "accuracy_upper_bound": 0.5,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          },
+          "OBS_ONLY": {
+            "accuracy_upper_bound": 0.75,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          }
+        },
+        "intent/LEO-PLANE": {
+          "CTX_ONLY": {
+            "accuracy_upper_bound": 0.5,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          },
+          "OBS_ONLY": {
+            "accuracy_upper_bound": 0.75,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          }
+        },
+        "risk/FRAG-CAT": {
+          "CTX_ONLY": {
+            "accuracy_upper_bound": 0.5,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          },
+          "OBS_ONLY": {
+            "accuracy_upper_bound": 0.75,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          }
+        },
+        "risk/GEO-PROX": {
+          "CTX_ONLY": {
+            "accuracy_upper_bound": 0.5,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          },
+          "OBS_ONLY": {
+            "accuracy_upper_bound": 0.75,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          }
+        },
+        "risk/LEO-PHASE": {
+          "CTX_ONLY": {
+            "accuracy_upper_bound": 0.5,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          },
+          "OBS_ONLY": {
+            "accuracy_upper_bound": 0.75,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          }
+        },
+        "risk/LEO-PLANE": {
+          "CTX_ONLY": {
+            "accuracy_upper_bound": 0.5,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          },
+          "OBS_ONLY": {
+            "accuracy_upper_bound": 0.75,
+            "families": 20,
+            "family_exact_feasibility": 0.0,
+            "items": 80
+          }
+        }
+      },
+      "errors": []
+    },
+    "passed": true
+  },
+  "G4": {
+    "details": {
+      "classifiers": {
+        "intent": {
+          "option_letter": {
+            "CTX_ONLY_accuracy": 0.048214285714285716,
+            "CTX_ONLY_limit": 0.44857142857142857,
+            "G3_ctx_bound": 0.42857142857142855,
+            "Q_ONLY_accuracy": 0.06785714285714285,
+            "Q_ONLY_permutation_p": 0.2727272727272727,
+            "estimator_refit": true,
+            "folds": 5,
+            "null_accuracy_mean": 0.06105178571428571,
+            "permutation_replicates": 1000,
+            "permutation_unit": "whole four-variant family answer vectors",
+            "primary_check": false,
+            "target": "option letter"
+          },
+          "semantic_label": {
+            "CTX_ONLY_accuracy": 0.41785714285714287,
+            "CTX_ONLY_limit": 0.44857142857142857,
+            "G3_ctx_bound": 0.42857142857142855,
+            "Q_ONLY_accuracy": 0.24464285714285713,
+            "Q_ONLY_permutation_p": 0.5624375624375625,
+            "estimator_refit": true,
+            "folds": 5,
+            "null_accuracy_mean": 0.24514107142857142,
+            "permutation_replicates": 1000,
+            "permutation_unit": "whole four-variant family answer vectors",
+            "primary_check": true,
+            "target": "semantic label"
+          }
+        },
+        "risk": {
+          "CTX_ONLY_accuracy": 0.5,
+          "CTX_ONLY_limit": 0.52,
+          "G3_ctx_bound": 0.5,
+          "Q_ONLY_accuracy": 0.5,
+          "Q_ONLY_permutation_p": 1.0,
+          "estimator_refit": true,
+          "folds": 5,
+          "null_accuracy_mean": 0.5,
+          "permutation_replicates": 1000,
+          "permutation_unit": "whole four-variant family answer vectors",
+          "primary_check": false,
+          "target": "risk class"
+        }
+      },
+      "errors": []
+    },
+    "passed": true
+  },
+  "G5": {
+    "details": {
+      "active_claim_families": 119,
+      "contingency_table": [
+        [
+          33,
+          34,
+          30,
+          32,
+          31,
+          34,
+          34,
+          36,
+          34,
+          28,
+          31
+        ],
+        [
+          7,
+          6,
+          10,
+          8,
+          9,
+          7,
+          7,
+          3,
+          7,
+          11,
+          9
+        ],
+        [
+          11,
+          11,
+          11,
+          11,
+          11,
+          10,
+          11,
+          11,
+          10,
+          11,
+          11
+        ]
+      ],
+      "errors": [],
+      "letter_independence_p": 0.9924888593734861,
+      "no_notice_families": 21,
+      "no_notice_fraction": 0.15
+    },
+    "passed": true
+  },
+  "G6": {
+    "details": {
+      "chi2_p": 0.9999999998450678,
+      "errors": [],
+      "families": 140,
+      "letter_counts": {
+        "A": 51,
+        "B": 51,
+        "C": 51,
+        "D": 51,
+        "E": 51,
+        "F": 51,
+        "G": 52,
+        "H": 50,
+        "I": 51,
+        "J": 50,
+        "K": 51
+      },
+      "tested": true
+    },
+    "passed": true
+  },
+  "G7": {
+    "details": {
+      "checked": 1360,
+      "errors": []
+    },
+    "passed": true
+  },
+  "G8": {
+    "details": {
+      "channels_checked": 37,
+      "errors": [],
+      "mean_sigmas": {
+        "FRAG-CAT/RAAN_deg": {
+          "high": 4.999999999999999e-05,
+          "low": 0.0002,
+          "medium": 9.999999999999998e-05
+        },
+        "FRAG-CAT/a_km": {
+          "high": 0.00530330086,
+          "low": 0.0303045763,
+          "medium": 0.013258252099999996
+        },
+        "FRAG-CAT/e": {
+          "high": 5.000000000000001e-07,
+          "low": 2e-06,
+          "medium": 1.0000000000000002e-06
+        },
+        "FRAG-CAT/i_deg": {
+          "high": 5.000000000000002e-06,
+          "low": 2e-05,
+          "medium": 1.0000000000000004e-05
+        },
+        "FRAG-CAT/period_min": {
+          "high": 0.0010000000000000002,
+          "low": 0.004,
+          "medium": 0.0020000000000000005
+        },
+        "FRAG-CAT/pinch_offset_min": {
+          "high": 0.10000000000000002,
+          "low": 0.4000000000000001,
+          "medium": 0.20000000000000004
+        },
+        "FRAG-CAT/plane_diff_deg": {
+          "high": 0.0005000000000000001,
+          "low": 0.002,
+          "medium": 0.0010000000000000002
+        },
+        "GEO-DISP/a_km": {
+          "high": 0.018857708042857142,
+          "low": 0.10031509471666666,
+          "medium": 0.03827114284285714
+        },
+        "GEO-DISP/drift_deg_per_day": {
+          "high": 0.00024217345628571425,
+          "low": 0.0012882611816666667,
+          "medium": 0.000491483637142857
+        },
+        "GEO-DISP/e": {
+          "high": 5.000000000000001e-07,
+          "low": 2e-06,
+          "medium": 1.0000000000000002e-06
+        },
+        "GEO-DISP/i_deg": {
+          "high": 5.000000000000002e-06,
+          "low": 2e-05,
+          "medium": 1.0000000000000004e-05
+        },
+        "GEO-DISP/lon_degE": {
+          "high": 2.752104201428572e-05,
+          "low": 0.00014210704983333333,
+          "medium": 5.576343734285714e-05
+        },
+        "GEO-PROX/a_km": {
+          "high": 0.016932790285714282,
+          "low": 0.09541493969999999,
+          "medium": 0.0416627593
+        },
+        "GEO-PROX/drift_deg_per_day": {
+          "high": 0.00021745337999999997,
+          "low": 0.0012253326683333333,
+          "medium": 0.000535039274142857
+        },
+        "GEO-PROX/e": {
+          "high": 5.000000000000001e-07,
+          "low": 2e-06,
+          "medium": 1.0000000000000002e-06
+        },
+        "GEO-PROX/i_deg": {
+          "high": 5.000000000000002e-06,
+          "low": 2e-05,
+          "medium": 1.0000000000000004e-05
+        },
+        "GEO-PROX/lon_degE": {
+          "high": 2.5136355371428575e-05,
+          "low": 0.00013578323933333334,
+          "medium": 6.0133379985714296e-05
+        },
+        "LEO-ALT/RAAN_deg": {
+          "high": 4.999999999999999e-05,
+          "low": 0.0002,
+          "medium": 9.999999999999998e-05
+        },
+        "LEO-ALT/a_km": {
+          "high": 0.006671421407142855,
+          "low": 0.040714444600000003,
+          "medium": 0.01573666702857143
+        },
+        "LEO-ALT/e": {
+          "high": 5.000000000000001e-07,
+          "low": 2e-06,
+          "medium": 1.0000000000000002e-06
+        },
+        "LEO-ALT/i_deg": {
+          "high": 5.000000000000002e-06,
+          "low": 2e-05,
+          "medium": 1.0000000000000004e-05
+        },
+        "LEO-ALT/phase_deg": {
+          "high": 5.60647538e-05,
+          "low": 0.00033941438616666664,
+          "medium": 0.00013165317085714285
+        },
+        "LEO-CAM/RAAN_deg": {
+          "high": 4.999999999999999e-05,
+          "low": 0.0002,
+          "medium": 9.999999999999998e-05
+        },
+        "LEO-CAM/a_km": {
+          "high": 0.0073512288171428564,
+          "low": 0.04150666695,
+          "medium": 0.01941152337142857
+        },
+        "LEO-CAM/e": {
+          "high": 5.000000000000001e-07,
+          "low": 2e-06,
+          "medium": 1.0000000000000002e-06
+        },
+        "LEO-CAM/i_deg": {
+          "high": 5.000000000000002e-06,
+          "low": 2e-05,
+          "medium": 1.0000000000000004e-05
+        },
+        "LEO-CAM/phase_deg": {
+          "high": 6.167611582857144e-05,
+          "low": 0.00034572778666666664,
+          "medium": 0.00016185306771428565
+        },
+        "LEO-PHASE/RAAN_deg": {
+          "high": 4.999999999999999e-05,
+          "low": 0.0002,
+          "medium": 9.999999999999998e-05
+        },
+        "LEO-PHASE/a_km": {
+          "high": 0.007177297422857142,
+          "low": 0.03357188928333333,
+          "medium": 0.015391448214285714
+        },
+        "LEO-PHASE/e": {
+          "high": 5.000000000000001e-07,
+          "low": 2e-06,
+          "medium": 1.0000000000000002e-06
+        },
+        "LEO-PHASE/i_deg": {
+          "high": 5.000000000000002e-06,
+          "low": 2e-05,
+          "medium": 1.0000000000000004e-05
+        },
+        "LEO-PHASE/phase_deg": {
+          "high": 6.0251293214285706e-05,
+          "low": 0.0002804352631666667,
+          "medium": 0.00012891314757142858
+        },
+        "LEO-PLANE/RAAN_deg": {
+          "high": 4.999999999999999e-05,
+          "low": 0.0002,
+          "medium": 9.999999999999998e-05
+        },
+        "LEO-PLANE/a_km": {
+          "high": 0.00530330086,
+          "low": 0.0303045763,
+          "medium": 0.013258252099999996
+        },
+        "LEO-PLANE/e": {
+          "high": 5.000000000000001e-07,
+          "low": 2e-06,
+          "medium": 1.0000000000000002e-06
+        },
+        "LEO-PLANE/i_deg": {
+          "high": 0.0018272947728571426,
+          "low": 0.00955634975,
+          "medium": 0.004739224428571428
+        },
+        "LEO-PLANE/phase_deg": {
+          "high": 4.49885330142857e-05,
+          "low": 0.000253953907,
+          "medium": 0.00011150563857142855
+        }
+      }
+    },
+    "passed": true
+  },
+  "G9": {
+    "details": {
+      "counts": {
+        "HIGH": 80,
+        "LOW": 160,
+        "MEDIUM": 80
+      },
+      "errors": [],
+      "fractions": {
+        "HIGH": 0.25,
+        "LOW": 0.5,
+        "MEDIUM": 0.25
+      },
+      "items": 320
+    },
+    "passed": true
+  }
+}

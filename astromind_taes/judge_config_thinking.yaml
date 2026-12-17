@@ -1,0 +1,27 @@
+# AstroMind-TAES v2.1 Thinking-Judge Comparison Config (Option A)
+# SECURITY: NEVER put raw API keys in this file. Keys come only from env vars.
+# Compares a native thinking judge (deepseek-v4-pro) against the non-thinking judges
+# on the exact same 72-slot blind HSNE packet (packet_sha256: 524b89cf...).
+
+defaults:
+  concurrency: 6
+  timeout_s: 300
+  max_tokens: 8192
+  max_retries: 3
+  backoff_s: 2.0
+
+judges:
+  judge-deepseek-v4pro:
+    family_id: deepseek
+    base_url: https://api.deepseek.com
+    model_id: deepseek-v4-pro
+    api_key_env: DEEPSEEK_API_KEY
+    extra_body: {}
+
+  judge-glm4-32b:
+    family_id: zhipu-glm
+    base_url: https://api.siliconflow.cn/v1
+    model_id: THUDM/GLM-4-32B-0414
+    api_key_env: SILICONFLOW_API_KEY
+    max_tokens: 1024
+    extra_body: {}

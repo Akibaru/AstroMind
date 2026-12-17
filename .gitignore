@@ -1,6 +1,33 @@
-# Paper (local only)
+# Paper & local review/draft workspaces (local only)
 AstroMind-Paper/
-AstroMind-Paper.zip
+AstroMind-Paper-TAES/
+AstroMind-Paper-arxiv/
+AstroMind-Paper*.zip
+AstroMind_Anonymous_Artifact/
+AstroMind_Anonymous_Artifact.zip
+AI审稿/
+NIPS/
+TAES/
+TAES对话/
+astromind_v2/
+audit_v1/
+review_artifact/
+tmp/
+.claude/
+.cursor/
+.agents/
+.deps/
+.tmp_pytest*/
+
+# TAES local run logs & preflight drafts (local only)
+astromind_taes/runs/
+astromind_taes/runs_counterfactual/
+astromind_taes/data/dryrun_check/
+astromind_taes/data/dryrun_check*.json
+astromind_taes/data/pytest_results.xml
+astromind_taes/SPEC_TAES.md
+astromind_taes/REPORT.md
+astromind_taes/ASSUMPTIONS.md
 
 # Demo app
 demo/
@@ -20,6 +47,8 @@ src/__pycache__/
 _tmp_fig_preview/
 tmp_figs/
 logs/
+*.run.lock
+.run.lock
 
 # Old test folder
 Otest/

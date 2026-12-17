@@ -1,0 +1,412 @@
+{
+  "intent_claim_risk_counts": [
+    {
+      "MEDIUM": 5,
+      "claim": "COOP_RENDEZVOUS",
+      "intent": "COOP_RENDEZVOUS"
+    },
+    {
+      "MEDIUM": 1,
+      "claim": "STATION_KEEPING",
+      "intent": "COOP_RENDEZVOUS"
+    },
+    {
+      "HIGH": 5,
+      "MEDIUM": 5,
+      "claim": "SATELLITE_SEPARATION",
+      "intent": "FRAGMENTATION"
+    },
+    {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "claim": "no_notice",
+      "intent": "FRAGMENTATION"
+    },
+    {
+      "HIGH": 5,
+      "claim": "COOP_RENDEZVOUS",
+      "intent": "NONCOOP_RPO"
+    },
+    {
+      "HIGH": 3,
+      "claim": "RELOCATION",
+      "intent": "NONCOOP_RPO"
+    },
+    {
+      "HIGH": 4,
+      "claim": "STATION_KEEPING",
+      "intent": "NONCOOP_RPO"
+    },
+    {
+      "LOW": 5,
+      "claim": "COOP_RENDEZVOUS",
+      "intent": "NO_MANEUVER"
+    },
+    {
+      "LOW": 3,
+      "claim": "RELOCATION",
+      "intent": "NO_MANEUVER"
+    },
+    {
+      "LOW": 5,
+      "claim": "SATELLITE_SEPARATION",
+      "intent": "NO_MANEUVER"
+    },
+    {
+      "LOW": 8,
+      "claim": "STATION_KEEPING",
+      "intent": "NO_MANEUVER"
+    },
+    {
+      "LOW": 3,
+      "claim": "no_notice",
+      "intent": "NO_MANEUVER"
+    },
+    {
+      "HIGH": 4,
+      "MEDIUM": 4,
+      "claim": "STATION_KEEPING",
+      "intent": "PLANE_CHANGE"
+    },
+    {
+      "HIGH": 2,
+      "MEDIUM": 2,
+      "claim": "no_notice",
+      "intent": "PLANE_CHANGE"
+    },
+    {
+      "MEDIUM": 3,
+      "claim": "RELOCATION",
+      "intent": "RELOCATION"
+    },
+    {
+      "MEDIUM": 3,
+      "claim": "STATION_KEEPING",
+      "intent": "RELOCATION"
+    },
+    {
+      "LOW": 5,
+      "claim": "SATELLITE_SEPARATION",
+      "intent": "SATELLITE_SEPARATION"
+    },
+    {
+      "LOW": 1,
+      "claim": "no_notice",
+      "intent": "SATELLITE_SEPARATION"
+    },
+    {
+      "LOW": 5,
+      "claim": "COOP_RENDEZVOUS",
+      "intent": "STATION_KEEPING"
+    },
+    {
+      "LOW": 3,
+      "claim": "RELOCATION",
+      "intent": "STATION_KEEPING"
+    },
+    {
+      "LOW": 8,
+      "claim": "STATION_KEEPING",
+      "intent": "STATION_KEEPING"
+    },
+    {
+      "LOW": 2,
+      "claim": "no_notice",
+      "intent": "STATION_KEEPING"
+    }
+  ],
+  "intent_claim_to_risk": [
+    {
+      "accuracy": 0.875,
+      "archetype": "ALL",
+      "items": 96
+    },
+    {
+      "accuracy": 1.0,
+      "archetype": "GEO-PROX",
+      "items": 24
+    },
+    {
+      "accuracy": 1.0,
+      "archetype": "LEO-PHASE",
+      "items": 24
+    },
+    {
+      "accuracy": 0.75,
+      "archetype": "LEO-PLANE",
+      "items": 24
+    },
+    {
+      "accuracy": 0.75,
+      "archetype": "FRAG-CAT",
+      "items": 24
+    }
+  ],
+  "method": "five-fold family-grouped out-of-fold predictions; displayed-table summary features only",
+  "shallow_physics": [
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "GEO-PROX",
+      "items": 8,
+      "snr_tier": "high",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.625,
+      "archetype": "GEO-PROX",
+      "items": 8,
+      "snr_tier": "medium",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "GEO-PROX",
+      "items": 8,
+      "snr_tier": "low",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PHASE",
+      "items": 8,
+      "snr_tier": "high",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PHASE",
+      "items": 8,
+      "snr_tier": "medium",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PHASE",
+      "items": 8,
+      "snr_tier": "low",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-CAM",
+      "items": 8,
+      "snr_tier": "high",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-CAM",
+      "items": 8,
+      "snr_tier": "medium",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-CAM",
+      "items": 8,
+      "snr_tier": "low",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PLANE",
+      "items": 8,
+      "snr_tier": "high",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PLANE",
+      "items": 8,
+      "snr_tier": "medium",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PLANE",
+      "items": 8,
+      "snr_tier": "low",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.625,
+      "archetype": "FRAG-CAT",
+      "items": 8,
+      "snr_tier": "high",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "FRAG-CAT",
+      "items": 8,
+      "snr_tier": "medium",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "FRAG-CAT",
+      "items": 8,
+      "snr_tier": "low",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 1.0,
+      "accuracy": 0.875,
+      "archetype": "GEO-DISP",
+      "items": 8,
+      "snr_tier": "high",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 1.0,
+      "accuracy": 1.0,
+      "archetype": "GEO-DISP",
+      "items": 8,
+      "snr_tier": "medium",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 1.0,
+      "accuracy": 0.875,
+      "archetype": "GEO-DISP",
+      "items": 8,
+      "snr_tier": "low",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 1.0,
+      "accuracy": 1.0,
+      "archetype": "LEO-ALT",
+      "items": 8,
+      "snr_tier": "high",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 1.0,
+      "accuracy": 1.0,
+      "archetype": "LEO-ALT",
+      "items": 8,
+      "snr_tier": "medium",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 1.0,
+      "accuracy": 1.0,
+      "archetype": "LEO-ALT",
+      "items": 8,
+      "snr_tier": "low",
+      "task": "intent"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "GEO-PROX",
+      "items": 8,
+      "snr_tier": "high",
+      "task": "risk"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "GEO-PROX",
+      "items": 8,
+      "snr_tier": "medium",
+      "task": "risk"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "GEO-PROX",
+      "items": 8,
+      "snr_tier": "low",
+      "task": "risk"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PHASE",
+      "items": 8,
+      "snr_tier": "high",
+      "task": "risk"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PHASE",
+      "items": 8,
+      "snr_tier": "medium",
+      "task": "risk"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PHASE",
+      "items": 8,
+      "snr_tier": "low",
+      "task": "risk"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PLANE",
+      "items": 8,
+      "snr_tier": "high",
+      "task": "risk"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PLANE",
+      "items": 8,
+      "snr_tier": "medium",
+      "task": "risk"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "LEO-PLANE",
+      "items": 8,
+      "snr_tier": "low",
+      "task": "risk"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "FRAG-CAT",
+      "items": 8,
+      "snr_tier": "high",
+      "task": "risk"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "FRAG-CAT",
+      "items": 8,
+      "snr_tier": "medium",
+      "task": "risk"
+    },
+    {
+      "OBS_ONLY_upper_bound": 0.75,
+      "accuracy": 0.75,
+      "archetype": "FRAG-CAT",
+      "items": 8,
+      "snr_tier": "low",
+      "task": "risk"
+    }
+  ]
+}

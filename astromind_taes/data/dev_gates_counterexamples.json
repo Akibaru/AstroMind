@@ -1,0 +1,60 @@
+{
+  "checks": {
+    "G1": {
+      "executed": true,
+      "passed": true,
+      "test": "test_G1_counterexample"
+    },
+    "G10": {
+      "executed": true,
+      "passed": true,
+      "test": "test_G10_counterexample"
+    },
+    "G11": {
+      "executed": true,
+      "passed": true,
+      "test": "test_G11_counterexample"
+    },
+    "G2": {
+      "executed": true,
+      "passed": true,
+      "test": "test_G2_counterexample"
+    },
+    "G3": {
+      "executed": true,
+      "passed": true,
+      "test": "test_G3_counterexample"
+    },
+    "G4": {
+      "executed": true,
+      "passed": true,
+      "test": "test_G4_counterexample"
+    },
+    "G5": {
+      "executed": true,
+      "passed": true,
+      "test": "test_G5_counterexample"
+    },
+    "G6": {
+      "executed": true,
+      "passed": true,
+      "test": "test_G6_counterexample"
+    },
+    "G7": {
+      "executed": true,
+      "passed": true,
+      "test": "test_G7_counterexample"
+    },
+    "G8": {
+      "executed": true,
+      "passed": true,
+      "test": "test_G8_counterexample"
+    },
+    "G9": {
+      "executed": true,
+      "passed": true,
+      "test": "test_G9_counterexample"
+    }
+  },
+  "test_source_sha256": "5ac71409f6ffee2dba689feb62e671a9182b1e034a7a28a04203268ba9b3c760"
+}

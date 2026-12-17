@@ -33,7 +33,7 @@ The benchmark contains **133 scenarios** and **399 questions** across **8 catego
 Task type breakdown: 66 intent-inference | 241 parameter-estimation | 92 threat-assessment
 
 <p align="center">
-  <img src="AstroMind-Paper/figure/readme/taxonomy.png" alt="Hierarchical taxonomy of spacecraft behaviors in AstroMind" width="95%">
+  <img src="docs/readme/taxonomy.png" alt="Hierarchical taxonomy of spacecraft behaviors in AstroMind" width="95%">
 </p>
 
 | Category | Scenarios | Questions | Subcategories |
@@ -48,7 +48,7 @@ Task type breakdown: 66 intent-inference | 241 parameter-estimation | 92 threat-
 | **Anomalies** | 10 | 30 | Subsystem Failures, Environment-induced Faults |
 
 <p align="center">
-  <img src="AstroMind-Paper/figure/dist.png" alt="AstroMind benchmark scenario distribution" width="85%">
+  <img src="docs/readme/dist.png" alt="AstroMind benchmark scenario distribution" width="85%">
 </p>
 
 ## 🏗️ Framework
@@ -56,7 +56,7 @@ Task type breakdown: 66 intent-inference | 241 parameter-estimation | 92 threat-
 AstroMind uses a four-tier pipeline from astrodynamics simulation to scored LLM tasks. The framework produces physical ground truth, injects observational uncertainty and multi-source intelligence, constructs reasoning tasks, and evaluates responses with task metrics plus reasoning-quality scores.
 
 <p align="center">
-  <img src="AstroMind-Paper/figure/readme/framework.png" alt="The AstroMind four-tier framework" width="95%">
+  <img src="docs/readme/framework.png" alt="The AstroMind four-tier framework" width="95%">
 </p>
 
 ## 🔁 Reasoning Loop
@@ -64,7 +64,7 @@ AstroMind uses a four-tier pipeline from astrodynamics simulation to scored LLM 
 The reasoning loop is an iterative inference scaffold for physically grounded answers. It parses explicit and implicit constraints, plans applicable equations, executes step-by-step calculations with unit checks, and reflects on physical plausibility before finalizing an answer.
 
 <p align="center">
-  <img src="AstroMind-Paper/figure/readme/reasoning-loop.png" alt="The AstroMind reasoning loop architecture" width="95%">
+  <img src="docs/readme/reasoning-loop.png" alt="The AstroMind reasoning loop architecture" width="95%">
 </p>
 
 ## 📊 Benchmark Results
@@ -72,7 +72,7 @@ The reasoning loop is an iterative inference scaffold for physically grounded an
 Results on 399 questions across 9 models in a zero-shot setting.
 
 <p align="center">
-  <img src="AstroMind-Paper/figure/readme/intent-results.png" alt="Intent inference accuracy versus model parameter size" width="80%">
+  <img src="docs/readme/intent-results.png" alt="Intent inference accuracy versus model parameter size" width="80%">
 </p>
 
 | Model | Intent Acc. | Threat Acc. | Param Median RE | Parsed N | Logic | Physics | Completeness |
@@ -93,11 +93,11 @@ Results on 399 questions across 9 models in a zero-shot setting.
 > DeepSeek-R1 (8B) produced parseable outputs on only 5/241 parameter items.
 
 <p align="center">
-  <img src="AstroMind-Paper/figure/readme/capability-profile.png" alt="Multi-dimensional capability profiling of representative models" width="75%">
+  <img src="docs/readme/capability-profile.png" alt="Multi-dimensional capability profiling of representative models" width="75%">
 </p>
 
 <p align="center">
-  <img src="AstroMind-Paper/figure/readme/reasoning-comparison.png" alt="Task accuracy and judged reasoning quality among reasoning-oriented models" width="75%">
+  <img src="docs/readme/reasoning-comparison.png" alt="Task accuracy and judged reasoning quality among reasoning-oriented models" width="75%">
 </p>
 
 ### Impact of the Reasoning Loop on 8B Models
@@ -109,7 +109,7 @@ Results on 399 questions across 9 models in a zero-shot setting.
 | Qwen3 (8B) | 38.10% -> 38.46% | 45.45% -> 44.71% | 0.0498 -> 0.0157 | 3.39 -> 3.44 |
 
 <p align="center">
-  <img src="AstroMind-Paper/figure/readme/loop-impact.png" alt="Mixed effects of the reasoning loop on 8B models" width="95%">
+  <img src="docs/readme/loop-impact.png" alt="Mixed effects of the reasoning loop on 8B models" width="95%">
 </p>
 
 ## ⚡ Quick Start

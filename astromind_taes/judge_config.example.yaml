@@ -1,0 +1,42 @@
+# HSNE judges use separate model families and only the blind packet as input.
+# Set DEEPSEEK_API_KEY and OPENROUTER_API_KEY in the process environment.
+# Never put API keys in this file. --dry-run requires neither key nor network.
+#
+# python -m astromind_taes.hsne_judge sample-packet --runs-dir astromind_taes/runs --split test --out packet
+# python -m astromind_taes.hsne_judge export-human --packet-dir packet --out human
+# python -m astromind_taes.hsne_judge run-judges --packet-dir packet --config astromind_taes/judge_config.example.yaml --out judges --dry-run
+# Remove --dry-run to call both APIs; use --retry-errors to retry failed slots.
+# python -m astromind_taes.hsne_judge agreement --packet-dir packet --judge-dir judges --human-a human/annotator_A_template.csv --human-b human/annotator_B_template.csv --out agreement
+# Fill the human CSV ratings before passing them to agreement.
+#
+# The module fixes temperature=0.0; protected request fields cannot be
+# overridden through extra_body. A provider alias is not an immutable model
+# snapshot: pin a version when the provider offers one, retain this config,
+# and audit requested_model_id plus response_model_id in the saved results.
+# Official endpoints/model IDs checked 2026-11-24; no live API call was made:
+# https://api-docs.deepseek.com/api/create-chat-completion/
+# https://api-docs.deepseek.com/guides/thinking_mode/
+# https://openrouter.ai/anthropic/claude-sonnet-4/api
+
+defaults:
+  concurrency: 2
+  timeout_s: 180
+  max_tokens: 2048
+  max_retries: 3
+  backoff_s: 1.0
+
+judges:
+  deepseek-official:
+    family_id: deepseek
+    base_url: https://api.deepseek.com
+    model_id: deepseek-flash
+    api_key_env: DEEPSEEK_API_KEY
+    # Thinking mode ignores temperature; disable it for this fixed-temperature judge.
+    extra_body:
+      thinking:
+        type: disabled
+  openrouter-claude:
+    family_id: anthropic-claude
+    base_url: https://openrouter.ai/api/v1
+    model_id: anthropic/claude-sonnet-4
+    api_key_env: OPENROUTER_API_KEY

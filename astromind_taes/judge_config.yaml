@@ -1,0 +1,31 @@
+# AstroMind-TAES v2.1 HSNE Dual-Judge Configuration (Two Distinct Model Families, Smoke-Verified Fast)
+# SECURITY: NEVER put raw API keys in this file. Keys come only from env vars.
+#
+# Ready to run immediately with DEEPSEEK_API_KEY + SILICONFLOW_API_KEY:
+#   Judge 1: DeepSeek Official (`deepseek-flash`, DeepSeek family, thinking disabled, T=0.0, ~1.9s/call)
+#   Judge 2: SiliconFlow CN (`THUDM/GLM-4-32B-0414`, Zhipu GLM family, T=0.0)
+#   (Alternative Judge 2 if OpenRouter key is added: `anthropic/claude-sonnet-4`)
+
+defaults:
+  concurrency: 4
+  timeout_s: 180
+  max_tokens: 1024
+  max_retries: 3
+  backoff_s: 1.5
+
+judges:
+  judge-deepseek:
+    family_id: deepseek
+    base_url: https://api.deepseek.com
+    model_id: deepseek-flash
+    api_key_env: DEEPSEEK_API_KEY
+    extra_body:
+      thinking:
+        type: disabled
+
+  judge-glm4-32b:
+    family_id: zhipu-glm
+    base_url: https://api.siliconflow.cn/v1
+    model_id: THUDM/GLM-4-32B-0414
+    api_key_env: SILICONFLOW_API_KEY
+    extra_body: {}

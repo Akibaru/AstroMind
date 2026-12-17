@@ -1,0 +1,91 @@
+# AstroMind-TAES v2.1 API evaluation template; no credentials belong in this file.
+# Run from the repository root. Select providers with --models before paid runs.
+# Freeze this configuration and provider routing before evaluating the test split.
+runs_dir: astromind_taes/runs
+
+defaults:
+  max_tokens: 4096
+  temperature: 0.0
+  timeout_s: 180
+  concurrency: 2
+  max_retries: 3
+  backoff_s: 1.0
+  arms: [FULL, CTX_ONLY, OBS_ONLY, Q_ONLY, FULL_LOOP, FULL_CONTROL]
+
+models:
+  openrouter-qwen3-32b:
+    provider: openrouter
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model_id: qwen/qwen3-32b
+    extra_body:
+      # Pin the backend as well as the model for reproducibility.
+      provider:
+        order: [DeepInfra]
+        allow_fallbacks: false
+      reasoning:
+        enabled: false
+
+  deepseek-official:
+    provider: deepseek
+    base_url: https://api.deepseek.com
+    api_key_env: DEEPSEEK_API_KEY
+    model_id: deepseek-v4-pro
+    timeout_s: 300
+    extra_body:
+      thinking:
+        type: enabled
+      reasoning_effort: high
+    # DeepSeek ignores temperature in native thinking mode; we still send and
+    # record the identical requested setting for every arm. Native reasoning is
+    # distinct from FULL_LOOP's system-prompt intervention.
+
+  siliconflow-qwen3-8b:
+    provider: siliconflow
+    base_url: https://api.siliconflow.com/v1
+    api_key_env: SILICONFLOW_API_KEY
+    model_id: Qwen/Qwen3-8B
+    extra_body:
+      enable_thinking: false
+
+  siliconflow-qwen3-32b:
+    provider: siliconflow
+    base_url: https://api.siliconflow.com/v1
+    api_key_env: SILICONFLOW_API_KEY
+    model_id: Qwen/Qwen3-32B
+    extra_body:
+      enable_thinking: false
+    # To benchmark native thinking, use a NEW model slug and enable_thinking:
+    # true, thinking_budget: 2048, identically across FULL and FULL_LOOP.
+    # Mainland accounts may require https://api.siliconflow.cn/v1 instead.
+
+  dashscope-qwen3-32b:
+    provider: dashscope
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api_key_env: DASHSCOPE_API_KEY
+    model_id: qwen3-32b
+    extra_body:
+      # Qwen3-32B native thinking can require streaming; this harness uses
+      # non-streaming Chat Completions. FULL_LOOP still supplies its scaffold.
+      enable_thinking: false
+    # This endpoint is China (Beijing); use the endpoint/model catalog matching
+    # your key's region (international: dashscope-intl.aliyuncs.com).
+
+  openai-gpt41:
+    provider: openai
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    model_id: gpt-4.1-2025-04-14
+    extra_body: {}
+    # Pinned non-reasoning Chat Completions snapshot supporting max_tokens and
+    # temperature. As of 2026-11-24, scheduled shutdown is 2027-01-14; confirm
+    # access before sending. Do not substitute a model with incompatible params.
+
+# Optional per-model experimental overrides (normally omit entirely):
+#   arm_overrides:
+#     FULL_LOOP:
+#       max_tokens: 8192
+# A mismatch in model_id, temperature, max_tokens, or extra_body between FULL
+# and FULL_LOOP is rejected unless --allow-unmatched-budget is explicitly used.
+# Such a run is not a matched-budget causal comparison. Prefer a separate slug
+# and output directory when any request setting changes.

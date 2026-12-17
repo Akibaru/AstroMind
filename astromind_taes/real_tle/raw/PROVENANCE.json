@@ -1,0 +1,131 @@
+{
+  "citation": "Shorten et al., Wide-scale Monitoring of Satellite Lifetimes: Pitfalls and a Benchmark Dataset (GitHub dpshorten/TLE_observation_benchmark_dataset); CelesTrak GP JSON (celestrak.org)",
+  "files": [
+    {
+      "file": "Fengyun-2E.tle",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/Fengyun-2E.tle",
+      "bytes": 332780,
+      "sha256": "0aeabf708f5984a4a966eebaba2897283ece2027c4fe7e72d450666b48d4cbe4",
+      "fetched_utc": "2026-11-24T14:14:29.643534+00:00"
+    },
+    {
+      "file": "manoeuvres_Fengyun-2E.yaml",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/manoeuvres_Fengyun-2E.yaml",
+      "bytes": 1116,
+      "sha256": "27d16fd8b60496ed167da4974847cc583e8a2ea9209c88c266f1465a56eb7c31",
+      "fetched_utc": "2026-11-24T14:14:32.611112+00:00"
+    },
+    {
+      "file": "Fengyun-2F.tle",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/Fengyun-2F.tle",
+      "bytes": 418180,
+      "sha256": "683fde4ea42a33e8de0840450bc19bd1dd536c5b42016312a349b1b395ce3577",
+      "fetched_utc": "2026-11-24T14:14:33.910132+00:00"
+    },
+    {
+      "file": "manoeuvres_Fengyun-2F.yaml",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/manoeuvres_Fengyun-2F.yaml",
+      "bytes": 1556,
+      "sha256": "73a560c3cd20d58f1b879a3b4e987bc3b3740294bf513a8ed2e15a12d757934a",
+      "fetched_utc": "2026-11-24T14:14:35.073437+00:00"
+    },
+    {
+      "file": "Sentinel-3A.tle",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/Sentinel-3A.tle",
+      "bytes": 334180,
+      "sha256": "e9f8dde972cefbbc830a37129b7d704cd93413e62485f4950ac936ac239f3c91",
+      "fetched_utc": "2026-11-24T14:14:36.203732+00:00"
+    },
+    {
+      "file": "manoeuvres_Sentinel-3A.yaml",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/manoeuvres_Sentinel-3A.yaml",
+      "bytes": 1469,
+      "sha256": "2541d739f2939d1cd5724e6c187b0246759b92c6ae78da861eabababeb73925d",
+      "fetched_utc": "2026-11-24T14:14:38.505924+00:00"
+    },
+    {
+      "file": "Jason-2.tle",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/Jason-2.tle",
+      "bytes": 549220,
+      "sha256": "4182b8fd209e69460f50b8497891150a5c74b73197376fde7d07af08462e4d45",
+      "fetched_utc": "2026-11-24T14:14:40.933425+00:00"
+    },
+    {
+      "file": "manoeuvres_Jason-2.yaml",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/manoeuvres_Jason-2.yaml",
+      "bytes": 2499,
+      "sha256": "79bebc3db831bb0ae6693d986ba44e60c63a9256ea50d8949a1171884e1c4de9",
+      "fetched_utc": "2026-11-24T14:14:41.753021+00:00"
+    },
+    {
+      "file": "CryoSat-2.tle",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/CryoSat-2.tle",
+      "bytes": 603400,
+      "sha256": "b2ca8f46814783d4c06b26a1c45d315a55ffb46d9d22ed68654a6b2050a08aac",
+      "fetched_utc": "2026-11-24T14:14:43.490682+00:00"
+    },
+    {
+      "file": "manoeuvres_CryoSat-2.yaml",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/manoeuvres_CryoSat-2.yaml",
+      "bytes": 3755,
+      "sha256": "db06b23faadab06bff8e9a25b29f486accbd38aea62a9bec366aa6a63295492a",
+      "fetched_utc": "2026-11-24T14:14:44.810245+00:00"
+    },
+    {
+      "file": "celestrak_iridium33_debris.json",
+      "url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium-33-debris&FORMAT=JSON",
+      "bytes": 46121,
+      "sha256": "016dc29b12efcbee02ed099a89f354495c4a40d0b5da63d33b1c56f88981bfcb",
+      "fetched_utc": "2026-11-24T14:14:48.249608+00:00"
+    },
+    {
+      "file": "celestrak_cosmos2251_debris.json",
+      "url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=cosmos-2251-debris&FORMAT=JSON",
+      "bytes": 246811,
+      "sha256": "61736935815f0cae841200873cd02d33f453cae36894ccda29e92fec1f7b64c5",
+      "fetched_utc": "2026-11-24T14:14:51.267490+00:00"
+    },
+    {
+      "file": "Fengyun-2D.tle",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/Fengyun-2D.tle",
+      "bytes": 166460,
+      "sha256": "f5de34f935c01b80235542f0616eeae0737b4e1b4b3fbb3789e48a365786d903",
+      "fetched_utc": "2026-11-24T14:16:20.413085+00:00"
+    },
+    {
+      "file": "manoeuvres_Fengyun-2D.yaml",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/manoeuvres_Fengyun-2D.yaml",
+      "bytes": 544,
+      "sha256": "b8607458e1fdeed6d7cf6f0665ee020548c2e4a4d0c65f91a6f079ec90114e6a",
+      "fetched_utc": "2026-11-24T14:16:22.373102+00:00"
+    },
+    {
+      "file": "Fengyun-4A.tle",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/Fengyun-4A.tle",
+      "bytes": 182980,
+      "sha256": "55de7bdf9015ab49edddcef8ca9d7b7e62b102b4404343eee5d96afab9157762",
+      "fetched_utc": "2026-11-24T14:16:23.389198+00:00"
+    },
+    {
+      "file": "manoeuvres_Fengyun-4A.yaml",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/manoeuvres_Fengyun-4A.yaml",
+      "bytes": 1138,
+      "sha256": "9c0d9e62180efead9c0353ffb9552947869f74b05780f14ae6e9aef725086367",
+      "fetched_utc": "2026-11-24T14:16:24.733878+00:00"
+    },
+    {
+      "file": "Sentinel-6A.tle",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/Sentinel-6A.tle",
+      "bytes": 93100,
+      "sha256": "5130c144afdaf539f667d905d660cad24d31748ca15884f4930fa567729576a8",
+      "fetched_utc": "2026-11-24T14:16:25.786709+00:00"
+    },
+    {
+      "file": "manoeuvres_Sentinel-6A.yaml",
+      "url": "https://raw.githubusercontent.com/dpshorten/TLE_observation_benchmark_dataset/main/processed_files/manoeuvres_Sentinel-6A.yaml",
+      "bytes": 457,
+      "sha256": "91296e5398fc13cd7301a469a94917afc6fa9e7ba9bdacddf056c27c74530604",
+      "fetched_utc": "2026-11-24T14:16:27.598319+00:00"
+    }
+  ]
+}

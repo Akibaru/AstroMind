@@ -1,0 +1,163 @@
+﻿# AstroMind-TAES v2.1. Model choices below are ASSUMED, needs domain review.
+constants:
+  mu_km3_s2: 398600.4418 # ASSUMED, needs domain review
+  earth_radius_km: 6378.137 # ASSUMED, needs domain review
+  j2: 0.00108263 # ASSUMED, needs domain review
+  a_geo_km: 42164.17 # ASSUMED, needs domain review
+  earth_rotation_rad_s: 0.000072921159 # ASSUMED, needs domain review
+  geo_km_per_deg: 735.9 # ASSUMED, needs domain review
+  seconds_per_day: 86400
+  seconds_per_hour: 3600
+  seconds_per_minute: 60
+  m_per_km: 1000
+physics:
+  geo_equilibrium_lon_degE: 75.1 # ASSUMED, needs domain review
+  geo_accel_deg_day2: 0.00168 # ASSUMED, needs domain review
+  leo_altitude_km: [450, 650] # ASSUMED, needs domain review
+  ballistic_coefficient_m2_kg: [0.005, 0.03] # ASSUMED, needs domain review
+  atmosphere_reference_altitude_km: 550 # ASSUMED, needs domain review
+  atmosphere_reference_density_kg_m3: 3.0e-13 # ASSUMED, needs domain review
+  atmosphere_scale_height_km: 60 # ASSUMED, needs domain review
+  storm_density_multiplier: [2, 4] # ASSUMED, needs domain review
+  max_circular_eccentricity: 0.003 # ASSUMED, needs domain review
+  singular_inclination_rad: 1.0e-10 # ASSUMED, needs domain review
+  linear_drag_over_window: true # ASSUMED, needs domain review
+  normal_burn_node_u_deg: 0 # ASSUMED, needs domain review
+  circular_gauss_first_order: true # ASSUMED, needs domain review
+  natural_geo_drift_deg_per_day: 0.0001 # ASSUMED, needs domain review
+  parent_e: 0.00005 # ASSUMED, needs domain review
+  initial_geo_i_deg: 0.1 # ASSUMED, needs domain review
+  initial_leo_i_deg: [45, 65] # ASSUMED, needs domain review
+  initial_RAAN_deg: [20, 160] # ASSUMED, needs domain review
+  initial_angle_deg: [-10, 10] # ASSUMED, needs domain review
+  leo_operating_altitude_km: [540, 560] # ASSUMED, needs domain review
+  leo_B_m2_kg: 0.005 # ASSUMED, needs domain review
+  geo_control_halfwidth_deg: 0.05 # ASSUMED, needs domain review
+  leo_control_halfwidth_km: 3 # ASSUMED, needs domain review
+  inclination_tight_deg: 0.03 # ASSUMED, needs domain review
+  inclination_wide_deg: 0.20 # ASSUMED, needs domain review
+  corridor_tight_deg: 0.05 # ASSUMED, needs domain review
+  corridor_wide_deg: 0.25 # ASSUMED, needs domain review
+  geo_disposal_above_geo_km: 250 # ASSUMED, needs domain review
+  leo_disposal_below_km: 300 # ASSUMED, needs domain review
+  actionable_pc: 0.0001 # ASSUMED, needs domain review
+  cam_horizon_h: 48 # ASSUMED, needs domain review
+  proximity_geo_km: 50 # ASSUMED, needs domain review
+  proximity_leo_km: 5 # ASSUMED, needs domain review
+  risk_geo_thresholds_km: [50, 300] # ASSUMED, needs domain review
+  risk_leo_thresholds_km: [5, 50] # ASSUMED, needs domain review
+  correlation_pinch_min: 10.0 # ASSUMED, needs domain review
+  correlation_plane_deg: 0.25 # ASSUMED, needs domain review
+  deployment_max_count: 3 # ASSUMED, needs domain review
+  deployment_max_spread_min: 0.5 # ASSUMED, needs domain review
+  breakup_min_count: 5 # ASSUMED, needs domain review
+  breakup_min_spread_min: 2.0 # ASSUMED, needs domain review
+  detection_sigma: 4 # ASSUMED, needs domain review
+  relocation_min_excursion_km: 1 # ASSUMED, needs domain review
+  closing_fraction: 0.20 # ASSUMED, needs domain review
+noise:
+  snr_targets: {high: 40, medium: 16, low: 7} # ASSUMED, needs domain review
+  tier_scale: {high: 0.5, medium: 1.0, low: 2.0} # ASSUMED, needs domain review
+  base_sigma_e: 0.000001 # ASSUMED, needs domain review
+  base_sigma_RAAN_deg: 0.0001 # ASSUMED, needs domain review
+  base_sigma_i_deg: 0.00001 # ASSUMED, needs domain review
+  base_sigma_angle_deg: 0.00002 # ASSUMED, needs domain review
+  base_sigma_period_min: 0.002 # ASSUMED, needs domain review
+  base_sigma_pinch_offset_min: 0.2 # ASSUMED, needs domain review
+  base_sigma_plane_diff_deg: 0.001 # ASSUMED, needs domain review
+  catalog_reference_signal_km: 0.3 # ASSUMED, needs domain review
+  normal_reference_a_signal_km: 0.3 # ASSUMED, needs domain review
+  quantization_floor_mps: 0.001 # ASSUMED, needs domain review
+  propagated_sigma_multiplier: 2.5 # ASSUMED, needs domain review
+  relative_tolerance_floor: 0.05 # ASSUMED, needs domain review
+  oracle_max_tol_fraction: 0.80 # Keep accepted prompt-only references comfortably within propagated tolerance.
+  angle_uncertainty_span_days: 0.001 # ASSUMED, needs domain review
+  bounded_draw_sigma: 0 # 0 means unbounded Gaussian; retry whole families, never truncate
+rendering:
+  start_epoch: '2028-01-01T00:00:00Z'
+  family_offset_days: 30 # ASSUMED, needs domain review
+  epoch_days: [0, 0.5, 1, 2, 3, 4, 4.5, 5] # ASSUMED, needs domain review
+  geo_epoch_days: [0, 0.5, 1, 2, 4, 6, 7, 8] # ASSUMED, needs domain review
+  catalog_epoch_days: [0, 0.5, 1, 2, 3, 4] # ASSUMED, needs domain review
+  decimals: {a_km: 6, e: 7, i_deg: 6, lon_degE: 6, drift_deg_per_day: 7, RAAN_deg: 5, phase_deg: 6, period_min: 5, pinch_offset_min: 3, plane_diff_deg: 5} # ASSUMED, needs domain review
+  sigma_significant_digits: 9
+  review_items_per_archetype: 3
+  option_search_candidates: 256
+  token_vocab_sha256: '223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7'
+generation:
+  seed: 20261123
+  dev_seed: 20261123
+  test_seed: 20261201
+  n_per_archetype: 6
+  variants_per_family: 4
+  max_regeneration_attempts: 300
+  no_notice_fraction: 0.15
+  geo_drift_deg_per_day: [0.55, 2.5] # ASSUMED, needs domain review
+  geo_move_deg: [3, 20] # ASSUMED, needs domain review
+  geo_disposal_raise_km: [280, 350] # ASSUMED, needs domain review
+  geo_relocation_raise_km: [20, 100] # ASSUMED, needs domain review
+  geo_station_da_km: [0.7, 1.2] # ASSUMED, needs domain review
+  geo_near_km: [10, 25] # ASSUMED, needs domain review
+  leo_near_km: [1, 2] # ASSUMED, needs domain review
+  leo_far_km: [10, 40] # ASSUMED, needs domain review
+  leo_phase_da_km: [2, 8] # ASSUMED, needs domain review
+  leo_phase_duration_days: [1, 4] # ASSUMED, needs domain review
+  leo_station_da_km: [0.25, 0.5] # ASSUMED, needs domain review
+  leo_cam_da_km: [0.3, 0.6] # ASSUMED, needs domain review
+  leo_cam_tca_lead_h: 12 # ASSUMED, needs domain review
+  leo_actionable_pc: [0.0002, 0.005] # ASSUMED, needs domain review
+  leo_low_pc: [0.0000001, 0.000001] # ASSUMED, needs domain review
+  leo_actionable_miss_km: [0.1, 1.0] # ASSUMED, needs domain review
+  leo_low_miss_km: [11, 20] # ASSUMED, needs domain review
+  leo_plane_medium_di_deg: [0.07, 0.14] # ASSUMED, needs domain review
+  leo_plane_large_di_deg: [0.30, 0.55] # ASSUMED, needs domain review
+  leo_raise_km: [30, 120] # ASSUMED, needs domain review
+  leo_deorbit_perigee_km: [220, 270] # ASSUMED, needs domain review
+  # Deterministic per-family sampling; every schedule uses interior intervals.
+  raise_interval_choices: [[2, 4, 6], [3, 5, 6], [4, 5, 6]] # ASSUMED, needs domain review
+  move_interval_choices: [[2, 6], [3, 6], [4, 6], [2, 5], [3, 5], [4, 5]] # ASSUMED, needs domain review
+  station_interval_choices: [[2, 3], [3, 4], [4, 5], [5, 6]] # ASSUMED, needs domain review
+  disposal_interval_choices: [[2, 5], [3, 6], [4, 6]] # ASSUMED, needs domain review
+  cam_interval_choices: [[2, 4], [3, 5], [4, 6]] # ASSUMED, needs domain review
+  normal_interval_choices: [2, 3, 4, 5] # ASSUMED, needs domain review
+  catalog_event_day: 1.5 # ASSUMED, needs domain review
+  catalog_small_count: 2 # ASSUMED, needs domain review
+  catalog_large_count: [7, 14] # ASSUMED, needs domain review
+  catalog_small_spread_min: [0.1, 0.25] # ASSUMED, needs domain review
+  catalog_large_spread_min: [3, 12] # ASSUMED, needs domain review
+  catalog_correlated_pinch_min: [-2, 2] # ASSUMED, needs domain review
+  catalog_correlated_plane_deg: [0.01, 0.08] # ASSUMED, needs domain review
+  catalog_uncorrelated_count: [1, 2] # ASSUMED, needs domain review
+  catalog_uncorrelated_pinch_min: [100, 150] # ASSUMED, needs domain review
+  catalog_uncorrelated_plane_deg: [6, 10] # ASSUMED, needs domain review
+  catalog_e: 0.001 # Eccentricity margin beyond minimum needed to reach the parent pinch radius; ASSUMED, needs domain review
+  background_target_offset_deg: 120 # ASSUMED, needs domain review
+validation:
+  folds: 5
+  permutation_replicates: 1000
+  permutation_alpha: 0.05
+  ctx_slack: 0.02
+  letter_chi2_min_families: 35
+  token_budget: 2000 # Self-contained shared rules; measured maxima and >6000-token headroom documented in REPORT.md.
+  random_seed: 20261123
+  risk: {high_min: 0.20, medium_min: 0.20, low_max: 0.55}
+  diagnostics_estimators: 50
+  diagnostics_max_depth: 2
+  logistic_C: 1.0
+  logistic_max_iter: 1000
+  real_entity_denylist: ['NASA', 'ESA', 'Roscosmos', 'SpaceX', 'China', 'Russia', 'United States', 'Starlink', 'Intelsat', 'GOES', 'GPS', 'Iridium', 'USA', 'BeiDou', 'Galileo', 'OneWeb', 'ISRO', 'JAXA', 'France', 'India', 'Japan']
+  numerical_samples: 20
+  numerical_seed: 104729
+  dop853_rtol: 1.0e-11
+  dop853_atol: 1.0e-12
+  numerical_orbit_samples: 129
+  numerical_dv_mps: [0.1, 1.0] # ASSUMED, needs domain review
+  numerical_normal_dv_mps: [9, 75] # ASSUMED, needs domain review
+  numerical_inclination_deg: [2, 85] # ASSUMED, needs domain review
+  numerical_max_relative_error: 0.02 # ASSUMED, needs domain review
+  geo_check_relative_tolerance: 0.01
+scoring:
+  bootstrap_replicates: 2000
+  bootstrap_seed: 20261123
+  bootstrap_confidence: 0.95
+  inversion_relative_tolerances: [0.05, 0.15, 0.30]

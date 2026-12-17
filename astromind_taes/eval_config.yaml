@@ -1,0 +1,178 @@
+# AstroMind-TAES v2.1 Production API Evaluation Configuration (Smoke-Verified 2026-11-24)
+# SECURITY: NEVER put raw API keys in this file. Keys are read exclusively from env vars.
+#
+# Live smoke-verified endpoints:
+# - DeepSeek Official: https://api.deepseek.com (DEEPSEEK_API_KEY)
+# - SiliconFlow Mainland CN: https://api.siliconflow.cn/v1 (SILICONFLOW_API_KEY)
+# - OpenRouter (optional closed-weight frontier models): https://openrouter.ai/api/v1 (OPENROUTER_API_KEY)
+
+runs_dir: astromind_taes/runs
+
+defaults:
+  max_tokens: 4096
+  temperature: 0.0
+  timeout_s: 180
+  concurrency: 6
+  max_retries: 3
+  backoff_s: 1.5
+  arms: [FULL]
+
+models:
+  # --- Tier 1: Small Open-Weight Models (7B-14B, Matched-Budget Reasoning Loop Ablation) ---
+  # Using SiliconFlow paid/high-TPM endpoints (Pro/Qwen2.5-7B, Qwen3-14B, GLM-4-9B) to avoid
+  # free-tier TPM 429 storms on long CoT traces in FULL_LOOP / FULL_CONTROL.
+  # max_tokens=2048 is matched across all arms (sufficient for 500-1400 tok traces while
+  # bounding greedy-decode repetition loops on small models).
+  sf-qwen25-7b:
+    provider: siliconflow
+    base_url: https://api.siliconflow.cn/v1
+    api_key_env: SILICONFLOW_API_KEY
+    model_id: Pro/Qwen/Qwen2.5-7B-Instruct
+    max_tokens: 2048
+    concurrency: 6
+    max_retries: 4
+    backoff_s: 2.0
+    arms: [FULL, FULL_LOOP, FULL_CONTROL, CTX_ONLY, OBS_ONLY, Q_ONLY]
+    extra_body: {}
+
+  sf-glm4-9b:
+    provider: siliconflow
+    base_url: https://api.siliconflow.cn/v1
+    api_key_env: SILICONFLOW_API_KEY
+    model_id: THUDM/GLM-4-9B-0414
+    max_tokens: 2048
+    concurrency: 4
+    max_retries: 5
+    backoff_s: 2.0
+    arms: [FULL, FULL_LOOP, FULL_CONTROL]
+    extra_body: {}
+
+  sf-qwen3-14b:
+    provider: siliconflow
+    base_url: https://api.siliconflow.cn/v1
+    api_key_env: SILICONFLOW_API_KEY
+    model_id: Qwen/Qwen3-14B
+    max_tokens: 2048
+    concurrency: 5
+    max_retries: 4
+    backoff_s: 2.0
+    arms: [FULL, FULL_LOOP, FULL_CONTROL]
+    extra_body:
+      enable_thinking: false
+
+  # --- Tier 2: Mid-Scale Open-Weight Models (32B-72B) ---
+  sf-qwen3-32b:
+    provider: siliconflow
+    base_url: https://api.siliconflow.cn/v1
+    api_key_env: SILICONFLOW_API_KEY
+    model_id: Qwen/Qwen3-32B
+    max_tokens: 2048
+    concurrency: 5
+    arms: [FULL, CTX_ONLY, OBS_ONLY, Q_ONLY]
+    extra_body:
+      enable_thinking: false
+
+  sf-glm4-32b:
+    provider: siliconflow
+    base_url: https://api.siliconflow.cn/v1
+    api_key_env: SILICONFLOW_API_KEY
+    model_id: THUDM/GLM-4-32B-0414
+    max_tokens: 2048
+    concurrency: 5
+    arms: [FULL]
+    extra_body: {}
+
+  sf-qwen25-72b:
+    provider: siliconflow
+    base_url: https://api.siliconflow.cn/v1
+    api_key_env: SILICONFLOW_API_KEY
+    model_id: Qwen/Qwen2.5-72B-Instruct
+    max_tokens: 2048
+    concurrency: 5
+    arms: [FULL]
+    extra_body: {}
+
+  # --- Tier 3: Open-Weight Flagship Models (DeepSeek Official + Moonshot Kimi on SiliconFlow) ---
+  sf-kimi-k26:
+    provider: siliconflow
+    base_url: https://api.siliconflow.cn/v1
+    api_key_env: SILICONFLOW_API_KEY
+    model_id: Pro/moonshotai/Kimi-K2.6
+    max_tokens: 4096
+    timeout_s: 300
+    concurrency: 5
+    arms: [FULL]
+    extra_body:
+      enable_thinking: false
+
+  deepseek-flash:
+    provider: deepseek
+    base_url: https://api.deepseek.com
+    api_key_env: DEEPSEEK_API_KEY
+    model_id: deepseek-flash
+    max_tokens: 4096
+    concurrency: 8
+    arms: [FULL, CTX_ONLY, OBS_ONLY, Q_ONLY, FULL_LOOP, FULL_CONTROL]
+    extra_body:
+      thinking:
+        type: disabled
+
+  deepseek-v4-pro:
+    provider: deepseek
+    base_url: https://api.deepseek.com
+    api_key_env: DEEPSEEK_API_KEY
+    model_id: deepseek-v4-pro
+    max_tokens: 16384
+    timeout_s: 300
+    concurrency: 8
+    arms: [FULL]
+    extra_body: {}
+
+  # --- Tier 4: Closed-Weight Frontier Models (Google Gemini Official OpenAI-Compat API) ---
+  gemini-3.8-flash:
+    provider: google-gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    model_id: gemini-3.8-flash
+    max_tokens: 16384
+    timeout_s: 300
+    concurrency: 6
+    max_retries: 5
+    backoff_s: 2.0
+    arms: [FULL, CTX_ONLY, OBS_ONLY, Q_ONLY]
+    extra_body: {}
+
+  gemini-3.1-pro:
+    provider: google-gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    model_id: gemini-3.1-pro-preview
+    max_tokens: 16384
+    timeout_s: 300
+    concurrency: 4
+    max_retries: 5
+    backoff_s: 2.0
+    arms: [FULL]
+    extra_body: {}
+
+  # --- Optional Additional Closed-Weight Frontier Models via OpenRouter ---
+  # Enable once OPENROUTER_API_KEY is set; select via --models openrouter-gpt,openrouter-claude
+  openrouter-gpt:
+    provider: openrouter
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model_id: openai/gpt-4.1-2025-04-14
+    max_tokens: 4096
+    concurrency: 5
+    arms: [FULL, CTX_ONLY, OBS_ONLY, Q_ONLY]
+    extra_body: {}
+
+  openrouter-claude:
+    provider: openrouter
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model_id: anthropic/claude-sonnet-4
+    max_tokens: 4096
+    concurrency: 5
+    arms: [FULL]
+    extra_body: {}

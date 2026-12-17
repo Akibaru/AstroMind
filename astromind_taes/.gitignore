@@ -1,0 +1,14 @@
+# Local test scratch and superseded preflight evidence; final releases remain tracked.
+__pycache__/
+.pytest_cache/
+.pytest_tmp/
+.pytest_tmp*/
+.tmp/
+.validation_tmp/
+astromind_taes/
+data/preflight_*.json
+data/determinism/
+codex_*_brief.txt
+codex_*_last_message.md
+codex_brief.txt
+codex_last_message.md
