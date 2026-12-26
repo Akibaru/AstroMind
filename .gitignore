@@ -17,7 +17,18 @@ tmp/
 .cursor/
 .agents/
 .deps/
+.licenses/
 .tmp_pytest*/
+
+# Local v1 rebuttal & temporary test scratch (local only)
+results/rebuttal/
+results/test_tmp/
+scripts/[78][0-9]_*.py
+scripts/__pycache__/
+tests/test_*second_judge*.py
+tests/test_prepare_matched_expert_scoring.py
+tests/test_audit_rebuttal_ready.py
+tests/__pycache__/
 
 # TAES local run logs & preflight drafts (local only)
 astromind_taes/runs/

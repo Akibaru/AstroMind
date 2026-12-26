@@ -1,0 +1,8 @@
+# Preserve exact LF bytes and SHA-256 hashes for all frozen datasets & code across OSes
+astromind_taes/** text eol=lf
+*.jsonl text eol=lf
+*.tiktoken binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary

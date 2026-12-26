@@ -2,14 +2,19 @@
 
 <h1>AstroMind</h1>
 
-<p><strong>A High-Fidelity Benchmark for Spacecraft Behavior Reasoning Based on Large Language Models</strong></p>
-
-<p>The first high-fidelity LLM benchmark for spacecraft behavior reasoning.</p>
+<p><strong>A Physics-Grounded Diagnostic Benchmark for Spacecraft Behavior Reasoning with Large Language Models</strong></p>
 
 <p>
   <a href="README.md"><img src="https://img.shields.io/badge/English-README-blue?style=for-the-badge" alt="English README"></a>
   <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-README-red?style=for-the-badge" alt="简体中文 README"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Frozen_Test_Split-1%2C360_Items-0f766e?style=flat-square" alt="1,360 Frozen Test Items">
+  <img src="https://img.shields.io/badge/Historical_TLE_Check-10_Real_Events_(20_Items)-1d4ed8?style=flat-square" alt="10 Real TLE Events">
+  <img src="https://img.shields.io/badge/Release_Gates-G1--G12_Verified-15803d?style=flat-square" alt="12 Release Gates">
+  <img src="https://img.shields.io/badge/Offline_Pytest-Socket--Blocked-7c3aed?style=flat-square" alt="Offline Tests">
 </p>
 
 <p>
@@ -22,169 +27,205 @@
 
 ## 🚀 Overview
 
-Understanding why a spacecraft maneuvers, rather than simply *that* it did, is an increasingly important problem for space domain awareness as Earth orbits grow crowded and contested. AstroMind is a physics-grounded benchmark designed to close that gap. It draws on high-fidelity astrodynamics simulations and real observational constraints, converting them into verifiable reasoning problems across three task types: **intent inference**, **maneuver parameter estimation**, and **threat assessment**.
+Operational Space Domain Awareness (SDA) requires more than detecting orbital impulses: decision-support systems must invert noisy mean-element trajectories, apply doctrinal governance rules, and discount unverified operator notices across **compact onboard processors** and **self-hosted ground servers**.
 
-Each scenario includes realistic sensing noise and multi-source textual intelligence at varying reliability levels. Evaluation metrics capture both semantic correctness and quantitative consistency under physical constraints.
+**AstroMind (`v2.1`, [`astromind_taes/`](astromind_taes/))** is an offline, deterministic, physics-grounded diagnostic benchmark built to isolate coupled astrodynamics–governance reasoning from single-modality shortcuts:
 
-## 🧩 Dataset Structure
-
-The benchmark contains **133 scenarios** and **399 questions** across **8 categories** and **29 subcategories**, grounded in 74+ historical space incidents.
-
-Task type breakdown: 66 intent-inference | 241 parameter-estimation | 92 threat-assessment
+- **Observability-Scoped Contrastive Families (`1,360` Frozen Test Items + `408` Dev Items):** Projects an $8 \times 29$ doctrinal SDA taxonomy through a passive external surveillance boundary (ground- or space-based) and an irreversibility-ordered rule cascade into **11 identifiable behavior classes** across **7 four-variant contrastive archetypes** (`140` families $\times$ `4` siblings = `560` variants). Sibling variants share byte-identical orbital tracks (`Same-P`) or identical authorization records (`Same-C`) so neither kinematics nor text alone determines the answer (`0.00%` family-exactness under text-only priors).
+- **Verified Orbital Physics & Historical Public TLE Check:** Self-contained circular Gauss + secular $J_2$ + exponential drag engine verified against eighth-order `DOP853` numerical integration ($\le 0.357\%$ tangential, $\le 0.068\%$ normal error across 40 stratified LEO/GEO cases), governed by **12 automated release gates (`G1`–`G12`)** across 37 SNR strata, and paired with a **10-case (`20`-item) historical public TLE check** (Shorten et al. labeled maneuver archive + CelesTrak Iridium 33 and Cosmos 2251 breakup catalogs).
+- **Perception–Inversion Decoupling & False-Notice Robustness:** Evaluating 10 LLMs across five model families (`100%` coverage, `0` API errors) reveals that direct open-weight models localize up to `75.3%` of burn epochs and thrust axes yet recover Gauss $\Delta v$ in $\le 2.5\%$ of maneuvers, whereas an open-weight reasoning flagship (`DeepSeek-V4-Pro`) solves `100%` of completed items (`1,132/1,132`) but exhausts its 16K-token budget on `16.8%` (`228/1,360`) performing text-space orbital arithmetic. Holding tracks and authorizations fixed, plausible false operator notices degrade every direct model (`-3.6` to `-11.5 pp`), a vulnerability largely neutralized when explicit reasoning cross-checks claims against orbital math (`27.2%` $\to$ `2.3%` targeted flips).
+- **Space–Ground Neuro-Symbolic Division of Labor & 4-Bit Onboard Risk Triage:** Pairing a prompt-only deterministic orbital preprocessor with brief CoT (`TOOL_CONTROL`) lifts self-hostable `DeepSeek-Flash` from `37.35%` to **`97.35%`** (`373` mean tokens, `2.05 s` median latency). Under the same pairing, compact `Qwen3-14B` remains bounded on 11-class behavior (`50.00%`) yet achieves conservative risk screening across full precision (**`92.19%`** accuracy, **`79/80` [`98.8%`]** `HIGH`-risk recall, `23/25` errors conservative) and local 4-bit `Q4_K_M` quantization (**`85.00%`** accuracy, **`75/80` [`93.8%`]** `HIGH`-risk recall), naturally separating onboard triage from ground-based attribution.
+- **Dual-Expert-Calibrated 72-Slot Blind HSNE Audit:** Blind calibration against two aerospace domain experts ($\kappa_w = 0.684\text{--}0.792$) exposes severe leniency bias in non-thinking LLM judges (`38.9%–61.1%` wrong-answer false passes) while validating a physics-recomputing thinking verifier ($\kappa_w = 0.795$, `11.1%` [`2/18`] matched wrong-answer passes).
 
 <p align="center">
-  <img src="docs/readme/taxonomy.png" alt="Hierarchical taxonomy of spacecraft behaviors in AstroMind" width="95%">
+  <img src="docs/readme/v2_teaser_stack.png" alt="Conceptual Stack of AstroMind" width="72%">
 </p>
 
-| Category | Scenarios | Questions | Subcategories |
-|---|---:|---:|---|
-| **Orbital Maneuvers** | 18 | 54 | Collision Avoidance, Orbit Raising, Constellation Deployment, Orbit Transfer, Station-keeping |
-| **On-orbit Interactions** | 20 | 60 | Rendezvous, Docking, Formation Flight, Separation |
-| **Non-cooperative Activities** | 25 | 75 | Rendezvous & Proximity Ops, On-orbit Capture, Payload Manipulation, Kinetic ASAT, EVA |
-| **Collision & Fragmentation** | 5 | 15 | Collision Events, Fragmentation Events |
-| **Attitude Adjustments** | 20 | 60 | Earth-pointing, Inertial-pointing, Target Tracking, Momentum Management |
-| **Structural Deployments** | 10 | 30 | Component Deployment, Satellite Separation |
-| **Mission Phases** | 25 | 75 | LEOP, On-orbit Testing, Operational, Extended Mission, Deorbiting |
-| **Anomalies** | 10 | 30 | Subsystem Failures, Environment-induced Faults |
+---
+
+## 🧩 Benchmark Architecture & Contrastive Design
 
 <p align="center">
-  <img src="docs/readme/dist.png" alt="AstroMind benchmark scenario distribution" width="85%">
-</p>
-
-## 🏗️ Framework
-
-AstroMind uses a four-tier pipeline from astrodynamics simulation to scored LLM tasks. The framework produces physical ground truth, injects observational uncertainty and multi-source intelligence, constructs reasoning tasks, and evaluates responses with task metrics plus reasoning-quality scores.
-
-<p align="center">
-  <img src="docs/readme/framework.png" alt="The AstroMind four-tier framework" width="95%">
-</p>
-
-## 🔁 Reasoning Loop
-
-The reasoning loop is an iterative inference scaffold for physically grounded answers. It parses explicit and implicit constraints, plans applicable equations, executes step-by-step calculations with unit checks, and reflects on physical plausibility before finalizing an answer.
-
-<p align="center">
-  <img src="docs/readme/reasoning-loop.png" alt="The AstroMind reasoning loop architecture" width="95%">
-</p>
-
-## 📊 Benchmark Results
-
-Results on 399 questions across 9 models in a zero-shot setting.
-
-<p align="center">
-  <img src="docs/readme/intent-results.png" alt="Intent inference accuracy versus model parameter size" width="80%">
-</p>
-
-| Model | Intent Acc. | Threat Acc. | Param Median RE | Parsed N | Logic | Physics | Completeness |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **Qwen3 (32B)** | **67.74%** | 49.38% | 0.0046 | 111/241 | 4.12 | 3.87 | 3.80 |
-| **GPT-OSS (20B)** | 64.62% | 59.09% | 0.0096 | **136/241** | **4.40** | **4.25** | **4.12** |
-| **QwQ (32B)** | 56.25% | **66.67%** | **0.0000** | 60/241 | 3.73 | 3.56 | 3.57 |
-| Gemma-3 (27B) | 56.92% | 46.74% | 0.8511 | 135/241 | 3.73 | 3.21 | 3.39 |
-| DeepSeek-R1 (8B) | 50.00% | 50.00% | 0.9999 | 5/241 | 2.92 | 2.66 | 2.40 |
-| Qwen3 (8B) | 38.10% | 45.45% | 0.0498 | 85/241 | 3.39 | 3.04 | 2.89 |
-| Gemma-3 (4B) | 25.76% | 26.09% | 0.9999 | 115/241 | 2.61 | 1.93 | 2.43 |
-| Llama-3 (8B) | 19.70% | 18.48% | 0.9931 | 125/241 | 2.51 | 1.71 | 2.07 |
-| Mistral-v0.1 (7B) | 13.64% | 19.57% | 0.9984 | 99/241 | 2.40 | 1.74 | 1.88 |
-
-> **Param Median RE**: Median relative error on parameter-estimation items. Lower is better.
-> **Parsed N**: Number of parseable scalar answers extracted from 241 parameter-estimation items.
-> **Logic / Physics / Completeness**: LLM-as-Judge scores on a 1-5 scale for logical coherence, physical soundness, and reasoning completeness.
-> DeepSeek-R1 (8B) produced parseable outputs on only 5/241 parameter items.
-
-<p align="center">
-  <img src="docs/readme/capability-profile.png" alt="Multi-dimensional capability profiling of representative models" width="75%">
+  <img src="docs/readme/v2_taxonomy_boundary.png" alt="Doctrinal SDA Taxonomy and Passive External Surveillance Observability Boundary" width="95%">
 </p>
 
 <p align="center">
-  <img src="docs/readme/reasoning-comparison.png" alt="Task accuracy and judged reasoning quality among reasoning-oriented models" width="75%">
+  <img src="docs/readme/v2_architecture_example.png" alt="AstroMind Architecture and Contrastive Sibling Walkthrough" width="95%">
 </p>
 
-### Impact of the Reasoning Loop on 8B Models
+### Seven Four-Variant Contrastive Archetypes (`Test Split: 140 Families / 560 Variants / 1,360 Items`)
 
-| Model | Intent (base -> loop) | Threat (base -> loop) | Median RE (base -> loop) | Logic (base -> loop) |
-|---|---:|---:|---:|---:|
-| Llama-3 (8B) | 19.70% -> 21.21% | 18.48% -> 28.26% | 0.9931 -> 0.9966 | 2.51 -> 2.54 |
-| DeepSeek-R1 (8B) | 50.00% -> 50.88% | 50.00% -> 59.38% | 0.9999 -> 0.0047 | 2.92 -> 3.86 |
-| Qwen3 (8B) | 38.10% -> 38.46% | 45.45% -> 44.71% | 0.0498 -> 0.0157 | 3.39 -> 3.44 |
+| Archetype | Group | Physical & Governance Mechanism | 4-Variant Ground-Truth Labels ($V_1$–$V_4$) | Beh. | Par. | Risk |
+|---|---|---|---|---:|---:|---:|
+| **`GEO-PROX`** | Integrated | GEO longitudinal drift + mutual RPO authorization (`Same-P` & `Same-C`) | `NONCOOP_RPO`, `COOP_RENDEZVOUS`, `STATION_KEEPING`, `NO_MANEUVER` | 80 | 80 | 80 |
+| **`LEO-PHASE`** | Integrated | LEO phasing maneuver vs. neighbor slot authorization (`Same-P` & `Same-C`) | `NONCOOP_RPO`, `RELOCATION`, `STATION_KEEPING`, `NO_MANEUVER` | 80 | 80 | 80 |
+| **`LEO-CAM`** | Integrated | Burn timing vs. active CDM conjunction window ($P_c \ge 10^{-4}$ / pre-TCA) | `COLLISION_AVOIDANCE`, `STATION_KEEPING`, `NO_MANEUVER`, `STATION_KEEPING` | 80 | 80 | 0 |
+| **`LEO-PLANE`** | Integrated | Ascending-node normal kick ($N\pm$) + secular $J_2$ RAAN distractor | `PLANE_CHANGE`, `STATION_KEEPING`, `PLANE_CHANGE`, `NO_MANEUVER` | 80 | 80 | 80 |
+| **`FRAG-CAT`** | Integrated | Co-planar breakup catalog dispersion ($\Delta P$) vs. active deployment manifest | `SATELLITE_SEPARATION`, `FRAGMENTATION`, `FRAGMENTATION`, `NO_MANEUVER` | 80 | 0 | 80 |
+| **`GEO-DISP`** | Phys. Ctrl. | GEO graveyard perigee raise ($\ge h_{\text{GEO}} + 250\,\text{km}$) vs. drift relocation | `DISPOSAL`, `RELOCATION`, `STATION_KEEPING`, `NO_MANEUVER` | 80 | 80 | 0 |
+| **`LEO-ALT`** | Phys. Ctrl. | LEO orbit raise / controlled deorbit ($h_p < 300\,\text{km}$) / storm drag | `ORBIT_RAISING`, `DISPOSAL`, `STATION_KEEPING`, `NO_MANEUVER` | 80 | 80 | 0 |
+| **Total (7)** | **5 Integ. / 2 Ctrl.** | **11 rule-identifiable classes ($20\text{ families/archetype} \times 4\text{ variants}$)** | **1,360 frozen test items** | **560** | **480** | **320** |
+
+---
+
+## 📊 Key Experimental Results
+
+### 1. Main Benchmark Evaluation (`N = 1,360` Frozen Test Items)
 
 <p align="center">
-  <img src="docs/readme/loop-impact.png" alt="Mixed effects of the reasoning loop on 8B models" width="95%">
+  <img src="docs/readme/v2_main_results.png" alt="Main 10-LLM Evaluation Results and Four-Stage Maneuver Inversion Funnel" width="95%">
 </p>
 
-## ⚡ Quick Start
+| Model | Regime | Overall (%) | Family-Exact (%) | Behavior (%) | Parameter (%) | Det. TNR (%) | MCC | Burn Loc+Dir (%) | $\Delta v$ Inv. (%) | Risk (%) | Beh. $\Delta_{\text{CF}}$ (pp) | Trunc. |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Physics Oracle (Rule)** | Deterministic | 100.00 | 100.00 | 100.00 | 100.00 | 100.0 | +1.00 | 100.0 | 100.0 | 100.00 | +0.0 | 0 |
+| **GBDT (5-fold OOF)** | Shallow ML (`OBS`) | 77.95 | 15.00 | 79.82 | — | — | — | — | — | 74.69 | +0.0 | 0 |
+| **Gemini-3.8-Flash** | Closed / Think | **100.00** | **100.00** | **100.00** | **100.00** | 100.0 | +1.00 | **100.0** | **100.0** | **100.00** | — (0% adopt) | 0 |
+| **DeepSeek-V4-Pro** | Open / Think | 83.24 | 68.82 | 98.39 | 54.37 | 100.0 | +0.37 | 39.2 | 39.2 | **100.00** | — (0% adopt) | 228 |
+| **DeepSeek-Flash** | Open / Direct | 37.35 | 4.71 | 45.36 | 9.38 | 35.0 | +0.20 | 14.4 | 0.8 | 65.31 | **-10.1** | 67 |
+| **Kimi-K2.6** | Open / Direct | 32.72 | 0.59 | 42.50 | 8.96 | 29.2 | +0.26 | **75.3** | 2.2 | 51.25 | **-4.5** | 78 |
+| **Qwen2.5-72B-Instruct** | Open / Direct | 31.10 | 0.29 | 39.46 | 7.92 | 24.2 | +0.44 | 49.2 | 2.5 | 51.25 | **-7.6** | 0 |
+| **Qwen3-32B** | Open / Direct | 30.88 | 1.76 | 28.57 | 15.00 | 55.8 | +0.57 | 31.7 | 1.4 | 58.75 | **-11.2** | 0 |
+| **Qwen2.5-7B-Instruct** | Open / Direct | 30.07 | 0.00 | 23.21 | 24.79 | 99.2 | +0.13 | 0.3 | 0.0 | 50.00 | **-3.6** | 0 |
+| **Qwen3-14B** | Open / Direct | 29.63 | 0.59 | 28.21 | 17.29 | 69.2 | +0.52 | 4.4 | 0.0 | 50.62 | **-6.7** | 0 |
+| **GLM-4-9B-0414** | Open / Direct | 26.62 | 0.00 | 23.21 | 14.37 | 57.5 | +0.45 | 1.9 | 0.0 | 50.94 | **-5.3** | 0 |
+| **GLM-4-32B-0414** | Open / Direct | 24.78 | 0.29 | 30.89 | 0.00 | 0.0 | +0.00 | 40.8 | 0.0 | 51.25 | **-11.5** | 0 |
 
-### Requirements
+### 2. Modality Complementarity, False-Notice Counterfactuals, & Space–Ground Neuro-Symbolic Partitioning
+
+<p align="center">
+  <img src="docs/readme/v2_ablations_false_notice.png" alt="Cross-Modality Ablations and Within-Item False-Notice Counterfactuals" width="95%">
+</p>
+
+<p align="center">
+  <img src="docs/readme/v2_neuro_symbolic_triage.png" alt="2x2 Tool x CoT Neuro-Symbolic Division of Labor Across Model Scales" width="95%">
+</p>
+
+| Deployment Tier & Configuration | Overall (%) | Family-Exact (%) | Behavior (%) | Parameter (%) | Risk Acc. (%) | `HIGH`-Risk Recall | `HIGH` Prec. / FPR | Mean Tokens | Median Latency |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Ground Pure-Thinking Ref.** (`DeepSeek-V4-Pro`, `FULL`) | 83.24 | 68.82 | 98.39 | 54.37 | 100.00 | — | — | 7,774 | 91.71 s |
+| **Ground Self-Hostable Server** (`DeepSeek-Flash`, `FULL`) | 37.35 | 4.71 | 45.36 | 9.38 | 65.31 | — | — | 341 | 1.34 s |
+| **Ground Self-Hostable + `TOOL_CONTROL`** (`Filter + CoT`) | **97.35** | **90.29** | **94.11** | **99.38** | **100.00** | **100.0%** (`80/80`) | **100.0%** / `0.0%` | **373** | **2.05 s** |
+| **Onboard Compact 14B** (`Qwen3-14B`, `FULL`) | 29.63 | 0.59 | 28.21 | 17.29 | 50.62 | 75.0% (`60/80`) | 38.2% / 40.4% | 62 | 7.21 s |
+| **Onboard Compact 14B + `TOOL_CONTROL`** (Full Precision) | **76.69** | **51.18** | 50.00 | **97.50** | **92.19** | **98.8%** (`79/80`) | **97.5%** / **`0.8%`** | 265 | 11.55 s |
+| **Onboard Compact 14B + `TOOL_CONTROL`** (Local **4-Bit `Q4_K_M`**) | — | — | — | — | **85.00** | **93.8%** (`75/80`) | **72.8%** / `11.7%` | 267 | — |
+
+---
+
+## ⚡ Quick Start (`astromind_taes` v2.1)
+
+### 1. Installation & Offline Verification
+
+All physics propagation, dataset validation gates (`G1`–`G12`), deterministic oracle solving, and scoring execute **100% offline** (outgoing sockets and DNS are blocked during `pytest`):
 
 ```bash
-pip install openai pandas tqdm
+pip install numpy pydantic pyyaml scipy tiktoken requests pytest
 ```
 
-AstroMind requires access to a compatible LLM inference endpoint, such as local Ollama or the SiliconFlow API.
+```powershell
+$env:PYTHONPATH = '.'
+$env:PYTHONDONTWRITEBYTECODE = '1'
 
-### Run Benchmark
+# Run the offline unit & release-gate contract test suite
+python -m pytest astromind_taes/tests -q
 
-```bash
-# Run multi-model benchmark (standard)
-python src/run_benchmark_multi_model.py
+# Verify frozen test-split SHA-256 integrity (expected: 5512a878415f6aa88789c07224af359905c110862f06dd88040cc0cbd3f39392)
+Get-FileHash astromind_taes/data/test/records.jsonl -Algorithm SHA256
 
-# Run with reasoning loop
-python src/run_benchmark_multi_model_loop.py
-
-# Grade responses with LLM-as-Judge (HSNE protocol)
-python src/batch_astromind_eval.py
-
-# Export results by model
-python src/export_results_by_model.py
+# Verify 4-bit onboard risk-triage prompt & checksum parity offline (zero network calls)
+python -m astromind_taes.quant_risk_eval --dry-run
 ```
 
-### Results Output
+### 2. Reproducing LLM Evaluations & Neuro-Symbolic Experiments
 
-```text
-exported_results/
-|-- export_<model>.json          # Raw model responses
-|-- export_<model>_eval.csv      # Graded metrics (HSNE)
-`-- export_<model>_report.txt    # Summary statistics
+API keys are read strictly from environment variables (`SILICONFLOW_API_KEY`, `DEEPSEEK_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`). See [`astromind_taes/EVAL_GUIDE.md`](astromind_taes/EVAL_GUIDE.md) for full options:
+
+```powershell
+# 1) Offline token & budget preview on dev split (no API calls)
+python -m astromind_taes.eval_api run --config astromind_taes/eval_config.example.yaml --split dev --max-families 7 --dry-run
+
+# 2) Deterministic prompt-only physics oracle & 5-fold family-grouped GBDT baselines
+python -m astromind_taes.eval_api baselines --split test --out astromind_taes/runs/test/baselines
+
+# 3) Main evaluation & modality / CoT arms (FULL, OBS_ONLY, CTX_ONLY, Q_ONLY, FULL_CONTROL, FULL_LOOP)
+python -m astromind_taes.eval_api run --config astromind_taes/eval_config.yaml --models deepseek-flash,sf-qwen3-14b --split test
+python -m astromind_taes.eval_api score-run --runs-dir astromind_taes/runs --split test --out astromind_taes/runs/test/summary
+
+# 4) Within-item false-notice counterfactuals & deterministic kinematic preprocessor (FULL_TOOL, TOOL_CONTROL)
+python -m astromind_taes.counterfactual_eval --config astromind_taes/eval_config.yaml --dry-run
+
+# 5) 10-case (20-item) historical public TLE check (Shorten et al. maneuvers + CelesTrak breakup catalogs)
+python -m astromind_taes.real_tle_bench
+
+# 6) Local 4-bit Q4_K_M onboard risk-triage check via Ollama (N = 320 frozen risk items)
+python -m astromind_taes.quant_risk_eval --ollama-url http://127.0.0.1:11434 --model qwen3:14b
+
+# 7) Stratified 72-slot blind HSNE explanation judge pipeline
+python -m astromind_taes.hsne_judge --config astromind_taes/judge_config.example.yaml --dry-run
 ```
+
+---
 
 ## 📁 Repository Structure
 
 ```text
 AstroMind/
-|-- src/
-|   |-- Anomalies/
-|   |-- Attitude_Adjustments/
-|   |-- Collision_and_Fragmentation_Events/
-|   |-- Mission_Phases/
-|   |-- Non-cooperative_Activities/
-|   |-- On-orbit_Interactions/
-|   |-- Orbital_Maneuvers/
-|   |-- Structural_Deployments/
-|   |-- simulation/                   # Astrodynamics simulation scripts
-|   |-- batch_astromind_eval.py       # HSNE evaluation pipeline
-|   |-- run_benchmark_multi_model.py
-|   |-- run_benchmark_multi_model_loop.py
-|   `-- export_results_*.py
-|-- data/                             # Sample benchmark tasks
-|-- exported_results/                 # Evaluation outputs (standard)
-|-- exported_results_loop/            # Evaluation outputs (reasoning loop)
-|-- docs/                             # Design docs and satellite descriptions
-|-- README.md                         # English README
-`-- README.zh-CN.md                   # Simplified Chinese README
+|-- astromind_taes/                  # Primary AstroMind v2.1 diagnostic benchmark package
+|   |-- config/defaults.yaml         # Master physical, SNR, and archetype configuration
+|   |-- data/
+|   |   |-- dev/                     # Frozen development split (42 families, 408 items)
+|   |   |-- test/                    # Frozen primary test split (140 families, 1,360 items)
+|   |   |-- real_tle/                # Frozen historical public TLE check (10 events, 20 items)
+|   |   |-- physics_checks.json      # 40-case DOP853 numerical integration verification report
+|   |   `-- test_gates.json          # Automated release gate (G1-G12) audit certificate
+|   |-- real_tle/raw/                # Raw public TLE archives, maneuver labels, & provenance hashes
+|   |-- resources/                   # Checksum-verified offline cl100k_base vocabulary
+|   |-- tests/                       # Socket-blocked offline pytest suite
+|   |-- physics.py                   # Circular Gauss + J2 + exponential drag & DOP853 verifier
+|   |-- generate.py                  # Deterministic contrastive family generator
+|   |-- validation.py                # 12 automated release gates (G1-G12)
+|   |-- oracle.py                    # Prompt-only deterministic physics & governance solver
+|   |-- scoring.py                   # Four-stage funnel, dual-anchor 2.5-sigma, & cluster bootstrap
+|   |-- eval_api.py                  # Multi-provider OpenAI-compatible evaluation harness
+|   |-- counterfactual_eval.py       # False-notice counterfactuals & Tool x CoT preprocessor arms
+|   |-- quant_risk_eval.py           # Local 4-bit (Q4_K_M) Ollama onboard risk-triage evaluator
+|   |-- real_tle_bench.py            # Historical public TLE benchmark builder & evaluator
+|   |-- hsne_judge.py                # 72-slot blind HSNE multi-rater judge calibration harness
+|   |-- README.md                    # Package & offline CLI specification
+|   `-- EVAL_GUIDE.md                # Step-by-step API & local reproduction guide
+|-- docs/readme/                     # Benchmark architecture & evaluation figures
+|-- src/, data/, exported_results*/  # Legacy AstroMind v1 exploratory suite (preserved for archive)
+|-- README.md                        # English README
+`-- README.zh-CN.md                  # Simplified Chinese README
 ```
+
+<details>
+<summary><strong>📦 Legacy AstroMind v1 Archive (Exploratory 133-Scenario / 399-Question Suite)</strong></summary>
+
+The initial exploratory v1 scripts and outputs remain archived under `src/`, `data/`, `exported_results/`, and `exported_results_loop/` for backward compatibility:
+
+```bash
+python src/run_benchmark_multi_model.py
+python src/run_benchmark_multi_model_loop.py
+python src/batch_astromind_eval.py
+```
+
+For all new evaluations, please use **`astromind_taes/` (v2.1)** above.
+
+</details>
+
+---
 
 ## 📚 Citation
 
 ```bibtex
-@article{astromind2025,
-  title   = {AstroMind: A High-Fidelity Benchmark for Spacecraft Behavior Reasoning
-             Based on Large Language Models},
-  year    = {2025},
-  note    = {Preprint}
+@misc{liu2026astromind,
+  title  = {AstroMind: A Physics-Grounded Diagnostic Benchmark for Spacecraft Behavior Reasoning with Large Language Models},
+  author = {Liu, Hao and Yang, Siyuan and Hu, Qinglei and Li, Dongyu},
+  year   = {2026},
+  note   = {Preprint}
 }
 ```
-
-> Full citation will be updated upon publication.
 
 ## 📄 License
 
